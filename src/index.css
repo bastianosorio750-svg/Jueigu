@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Cinzel", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --aeter-canvas: #030712;
+    --aeter-surface-0: rgba(4, 9, 19, 0.96);
+    --aeter-surface-1: rgba(8, 16, 32, 0.96);
+    --aeter-surface-2: rgba(13, 24, 46, 0.94);
+    --aeter-border: rgba(148, 163, 184, 0.18);
+    --aeter-border-gold: rgba(251, 191, 36, 0.34);
+    --aeter-border-cyan: rgba(56, 189, 248, 0.32);
+    --aeter-gold: #fbbf24;
+    --aeter-cyan: #22d3ee;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--aeter-canvas);
+    color: #e2e8f0;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Architectural obsidian-glass panel accents (no expensive backdrop-blur over WebGL) */
+  .aeter-panel {
+    background: linear-gradient(170deg, rgba(10, 18, 34, 0.985) 0%, rgba(4, 8, 18, 0.995) 100%);
+    border: 1px solid var(--aeter-border-cyan);
+    box-shadow:
+      0 20px 56px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(226, 232, 240, 0.09);
+  }
+
+  .aeter-gold-hairline {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(251, 191, 36, 0.45) 22%,
+      rgba(34, 211, 238, 0.52) 55%,
+      rgba(251, 191, 36, 0.45) 82%,
+      transparent 100%
+    );
+  }
+
+  .aeter-card {
+    background: linear-gradient(180deg, rgba(10, 19, 36, 0.94) 0%, rgba(6, 11, 22, 0.97) 100%);
+    border: 1px solid var(--aeter-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .aeter-surface-subtle {
+    background: rgba(7, 14, 28, 0.88);
+    border: 1px solid var(--aeter-border);
+  }
+
+  /* Modern Mobile App & Game Bottom Navigation Dock */
+  .mobile-dock-bar {
+    background: linear-gradient(180deg, rgba(8, 15, 29, 0.97) 0%, rgba(3, 7, 16, 0.995) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+      0 -8px 28px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(251, 191, 36, 0.16);
+  }
+
+  .mobile-sheet-surface {
+    background: linear-gradient(178deg, rgba(8, 16, 31, 0.995) 0%, rgba(3, 6, 14, 1) 100%);
+    box-shadow:
+      0 -18px 50px rgba(0, 0, 0, 0.84),
+      inset 0 1px 0 rgba(226, 232, 240, 0.12);
+  }
+
+  .touch-hit {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+  }
+
+  /* Precision scientific range slider styling */
+  input[type="range"].sci-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #16223d;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"].sci-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #22d3ee;
+    border: 2px solid #040814;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55);
+    transition: transform 0.15s ease;
+  }
+
+  input[type="range"].sci-range::-webkit-slider-thumb:hover {
+    transform: scale(1.14);
+  }
+
+  input[type="range"].sci-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #22d3ee;
+    border: 2px solid #040814;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.55);
+  }
+
+  /* Ergonomic HUD controls (defined crisp obsidian over WebGL) */
+  .aeter-pill {
+    background: linear-gradient(170deg, rgba(9, 17, 32, 0.96) 0%, rgba(4, 9, 18, 0.985) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 0.75rem;
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(226, 232, 240, 0.08);
+  }
+
+  .ergo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 32px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .ergo-btn:active {
+    transform: scale(0.96);
+  }
+
+  .ergo-btn:focus-visible {
+    outline: 2px solid var(--aeter-cyan);
+    outline-offset: 2px;
+  }
+
+  .edge-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 0.65rem;
+    background: linear-gradient(170deg, rgba(9, 17, 32, 0.95) 0%, rgba(4, 9, 18, 0.98) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 rgba(226, 232, 240, 0.08);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .edge-icon-btn:active {
+    transform: scale(0.94);
+  }
+
+  .edge-icon-btn:focus-visible {
+    outline: 2px solid var(--aeter-cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle custom scrollbars for event logs & drawers */
+.sci-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.sci-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sci-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+@keyframes aeterPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aeterMobileSheetUp {
+  from {
+    opacity: 0.65;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-reveal {
+  animation: aeterPanelReveal 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-mobile-sheet {
+  animation: aeterMobileSheetUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1024px) {
+  .animate-mobile-sheet {
+    animation: aeterPanelReveal 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ergo-btn {
+    transition: none;
+  }
+  .animate-panel-reveal,
+  .animate-mobile-sheet,
+  .animate-float-toast-1s {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes aeterFloatToast1s {
+  0% {
+    opacity: 0;
+    margin-top: 6px;
+  }
+  14% {
+    opacity: 1;
+    margin-top: 0px;
+  }
+  74% {
+    opacity: 1;
+    margin-top: -3px;
+  }
+  100% {
+    opacity: 0;
+    margin-top: -14px;
+  }
+}
+
+.animate-float-toast-1s {
+  animation: aeterFloatToast1s 1000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

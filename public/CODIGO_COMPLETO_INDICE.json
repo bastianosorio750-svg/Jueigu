@@ -1,0 +1,154 @@
+{
+  "totalParts": 8,
+  "totalFiles": 71,
+  "totalLines": 84560,
+  "totalBytes": 3219380,
+  "unifiedFileName": "CODIGO_COMPLETO_UNIFICADO.txt",
+  "unifiedBytes": 3219380,
+  "parts": [
+    {
+      "partNumber": 1,
+      "fileName": "CODIGO_COMPLETO_PARTE_1.txt",
+      "title": ".env.example → src/components/GlobalMapMenu.tsx",
+      "lines": 6618,
+      "bytes": 270131,
+      "filesIncluded": [
+        ".env.example",
+        "index.html",
+        "metadata.json",
+        "package.json",
+        "server.ts",
+        "tsconfig.json",
+        "vite.config.ts",
+        "src/App.tsx",
+        "src/components/EdgeMenuRails.tsx",
+        "src/components/ElectromagnetismRoom.tsx",
+        "src/components/FloatingStatsPanel.tsx",
+        "src/components/GameCodexModal.tsx",
+        "src/components/GeminiLiveVoiceHub.tsx",
+        "src/components/GlobalMapMenu.tsx",
+        "src/components/EnvoyTreatyChamber.tsx",
+        "src/components/ArcanoGrimoireModal.tsx"
+      ]
+    },
+    {
+      "partNumber": 2,
+      "fileName": "CODIGO_COMPLETO_PARTE_2.txt",
+      "title": "src/components/GlobalMapRoom.tsx (1/2)",
+      "lines": 12517,
+      "bytes": 456530,
+      "filesIncluded": [
+        "src/components/GlobalMapRoom.tsx (1/2)"
+      ]
+    },
+    {
+      "partNumber": 3,
+      "fileName": "CODIGO_COMPLETO_PARTE_3.txt",
+      "title": "src/components/GlobalMapRoom.tsx (2/2)",
+      "lines": 12517,
+      "bytes": 519928,
+      "filesIncluded": [
+        "src/components/GlobalMapRoom.tsx (2/2)"
+      ]
+    },
+    {
+      "partNumber": 4,
+      "fileName": "CODIGO_COMPLETO_PARTE_4.txt",
+      "title": "src/components/GlobalUI.tsx → src/components/QuantumRoom.tsx",
+      "lines": 9971,
+      "bytes": 381624,
+      "filesIncluded": [
+        "src/components/GlobalUI.tsx",
+        "src/components/GuiaPersonalPanel.tsx",
+        "src/components/KingdomManagementPanel.tsx",
+        "src/components/LorePanel.tsx",
+        "src/components/MechanicsRoom.tsx",
+        "src/components/MiniatureFloatingRoomModal.tsx",
+        "src/components/MobileGameDock.tsx",
+        "src/components/MusicPlayerWidget.tsx",
+        "src/components/NewWorldMenu.tsx",
+        "src/components/OpenWorldRoom.tsx",
+        "src/components/PhysicsLogPanel.tsx",
+        "src/components/QuantumRoom.tsx"
+      ]
+    },
+    {
+      "partNumber": 5,
+      "fileName": "CODIGO_COMPLETO_PARTE_5.txt",
+      "title": "src/components/RearDropdownMenu.tsx → src/components/StrategicDecisionHub.tsx",
+      "lines": 10196,
+      "bytes": 409421,
+      "filesIncluded": [
+        "src/components/RearDropdownMenu.tsx",
+        "src/components/ReincarnationCouncilModal.tsx",
+        "src/components/RoadConstructionMarketModal.tsx",
+        "src/components/StadiumCardDuelPanel.tsx",
+        "src/components/StadiumChallengeModal.tsx",
+        "src/components/StadiumRoom.tsx",
+        "src/components/StrategicDecisionHub.tsx"
+      ]
+    },
+    {
+      "partNumber": 6,
+      "fileName": "CODIGO_COMPLETO_PARTE_6.txt",
+      "title": "src/components/SynthesisMatrixModal.tsx → src/components/UnifiedCommandCenter.tsx",
+      "lines": 7686,
+      "bytes": 383970,
+      "filesIncluded": [
+        "src/components/SynthesisMatrixModal.tsx",
+        "src/components/TechTreePanel.tsx",
+        "src/components/ThermodynamicsRoom.tsx",
+        "src/components/TopTelemetryBar.tsx",
+        "src/components/UnifiedCommandCenter.tsx"
+      ]
+    },
+    {
+      "partNumber": 7,
+      "fileName": "CODIGO_COMPLETO_PARTE_7.txt",
+      "title": "src/hooks/useGeminiLiveSession.ts → src/utils/roadsAndVehicles.ts",
+      "lines": 12133,
+      "bytes": 411484,
+      "filesIncluded": [
+        "src/hooks/useGeminiLiveSession.ts",
+        "src/index.css",
+        "src/main.tsx",
+        "src/types/lab.ts",
+        "src/utils/aeterChronicles.ts",
+        "src/utils/aiWorldDirector.ts",
+        "src/utils/audio.ts",
+        "src/utils/canvasBackdrop.ts",
+        "src/utils/consejoReincarnation.ts",
+        "src/utils/diplomacyLore.ts",
+        "src/utils/diplomacySimulator.ts",
+        "src/utils/directCommands.ts",
+        "src/utils/dynamicMarket.ts",
+        "src/utils/floatingCities.ts",
+        "src/utils/fullGameCodex.ts",
+        "src/utils/globeTerrain.ts",
+        "src/utils/horizonScenery.ts",
+        "src/utils/kingdomAchievements.ts",
+        "src/utils/multiCriteriaDecision.ts",
+        "src/utils/quantumProcessor.ts",
+        "src/utils/quantumTech100.ts",
+        "src/utils/roadsAndVehicles.ts"
+      ]
+    },
+    {
+      "partNumber": 8,
+      "fileName": "CODIGO_COMPLETO_PARTE_8.txt",
+      "title": "src/utils/stadium3d.ts → src/utils/worldInstancing.ts",
+      "lines": 12929,
+      "bytes": 386292,
+      "filesIncluded": [
+        "src/utils/stadium3d.ts",
+        "src/utils/stadiumCardDuel.ts",
+        "src/utils/strategicDecisionEngine.ts",
+        "src/utils/techTree.ts",
+        "src/utils/worldInstancing.ts",
+        "src/utils/envoyTreatyMind.ts",
+        "src/utils/aiGuideNpc.ts",
+        "src/utils/stadiumCards50.ts"
+      ]
+    }
+  ]
+}

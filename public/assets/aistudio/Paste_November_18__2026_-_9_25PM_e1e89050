@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#010010">
+<title>⚔️ PIARA ETERNO — Conquista del Aéter</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{width:100%;height:100%;background:#010010;font-family:'Segoe UI',sans-serif;overflow:hidden;color:#d0eaff}
+body{position:fixed;inset:0}
+canvas#gameCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+
+/* ── LOADING ─────────────────────────────────────────── */
+#loadScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#010010 0%,#041028 60%,#010010 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.ls-title{font-size:52px;font-weight:900;color:#00e5ff;text-shadow:0 0 30px #00e5ff,0 0 60px #0055ff;letter-spacing:2px;margin-bottom:6px;animation:glow 2s infinite alternate}
+.ls-sub{font-size:13px;color:#00ff99;letter-spacing:4px;margin-bottom:28px}
+.ls-bar-wrap{width:240px;height:8px;background:rgba(0,229,255,.12);border-radius:4px;border:1px solid rgba(0,229,255,.3);overflow:hidden;margin-bottom:14px}
+.ls-bar{height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#00ff99,#00e5ff);background-size:200%;animation:shimmer 1.5s linear infinite;border-radius:4px}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes glow{0%{text-shadow:0 0 20px #00e5ff}100%{text-shadow:0 0 50px #00e5ff,0 0 90px #0055ff}}
+.ls-msg{font-size:12px;color:#4ac8e0;letter-spacing:1px}
+
+/* ── HUD TOP ─────────────────────────────────────────── */
+#hudTop{position:fixed;top:0;left:0;right:0;z-index:200;background:linear-gradient(180deg,rgba(1,4,22,.97) 0%,rgba(1,4,22,.85) 100%);border-bottom:1.5px solid rgba(0,229,255,.25);padding:max(5px,env(safe-area-inset-top)) 10px 5px;backdrop-filter:blur(14px)}
+.hud-row1{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.game-title{font-size:14px;font-weight:800;color:#00e5ff;text-shadow:0 0 8px #00e5ff;white-space:nowrap}
+.world-clock{display:flex;align-items:center;gap:4px;background:rgba(0,100,160,.35);border:1px solid rgba(0,229,255,.25);border-radius:10px;padding:3px 8px;font-size:10px;color:#00e5ff;font-weight:700}
+.hud-btns{display:flex;gap:4px}
+.hud-btn{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);border-radius:12px;padding:3px 8px;font-size:11px;color:#00e5ff;cursor:pointer;transition:all .15s;font-weight:700}
+.hud-btn:active{background:rgba(0,229,255,.35);transform:scale(.93)}
+
+.stats-strip{display:flex;gap:3px}
+.stat-box{flex:1;background:rgba(0,0,0,.45);border:1px solid rgba(0,229,255,.2);border-radius:6px;padding:2px 4px;text-align:center}
+.stat-lbl{display:block;font-size:7px;color:#6ab8cc;margin-bottom:1px;text-transform:uppercase;letter-spacing:.3px}
+.stat-val{display:block;font-size:11px;font-weight:800;color:#00ffaa}
+
+.xp-track{margin-top:4px;height:5px;background:rgba(255,180,0,.1);border-radius:3px;overflow:hidden;border:1px solid rgba(255,180,0,.2)}
+.xp-fill{height:100%;background:linear-gradient(90deg,#ffaa00,#ffe066);width:0%;transition:width .4s ease;box-shadow:0 0 6px #ffaa00}
+
+/* ── HUD BOTTOM ──────────────────────────────────────── */
+#hudBot{position:fixed;bottom:0;left:0;right:0;z-index:200;background:linear-gradient(0deg,rgba(1,4,22,.97) 0%,rgba(1,4,22,.85) 100%);border-top:1.5px solid rgba(0,229,255,.25);padding:5px 4px max(6px,env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+.action-row{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.abtn{background:linear-gradient(160deg,rgba(0,80,130,.85),rgba(0,50,90,.9));border:1.5px solid rgba(0,229,255,.38);border-radius:10px;padding:5px 2px;cursor:pointer;transition:all .1s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-height:48px;position:relative;box-shadow:0 0 10px rgba(0,229,255,.12)}
+.abtn:active{transform:scale(.91);background:rgba(0,130,180,.9);box-shadow:0 0 18px rgba(0,229,255,.5)}
+.abtn.locked{opacity:.38;pointer-events:none}
+.abtn-icon{font-size:20px;line-height:1}
+.abtn-lbl{font-size:7px;font-weight:700;color:#c8e8ff}
+.abtn-cost{font-size:6px;color:#ffaa44;margin-top:1px}
+.badge{position:absolute;top:-4px;right:-4px;background:#ff2255;color:#fff;font-size:8px;font-weight:800;border-radius:8px;padding:1px 4px;animation:pop .8s infinite alternate;box-shadow:0 0 8px #ff2255;display:none}
+@keyframes pop{0%{transform:scale(1)}100%{transform:scale(1.25)}}
+
+/* ── D-PAD ───────────────────────────────────────────── */
+#dpad{position:fixed;bottom:64px;left:8px;width:122px;height:122px;display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px);gap:4px;z-index:190}
+.dp{background:rgba(0,60,110,.75);border:1.5px solid rgba(0,229,255,.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#90ddff;cursor:pointer;transition:background .07s,transform .07s;box-shadow:0 0 10px rgba(0,180,255,.15)}
+.dp:active{background:rgba(0,180,255,.85);transform:scale(.88);box-shadow:inset 0 0 12px rgba(255,255,255,.3),0 0 18px #00e5ff}
+.dp.empty{visibility:hidden}
+.dp.center{font-size:17px;background:rgba(255,140,0,.25);border-color:rgba(255,160,0,.5);color:#ffc87a}
+.dp.center:active{background:rgba(255,140,0,.85);box-shadow:inset 0 0 12px rgba(255,255,255,.3),0 0 18px #ffaa00}
+
+/* ── MINIMAP ─────────────────────────────────────────── */
+#minimapWrap{position:fixed;top:60px;right:8px;width:86px;height:86px;background:rgba(0,10,28,.9);border:2px solid rgba(0,229,255,.4);border-radius:10px;z-index:190;padding:3px;box-shadow:0 0 12px rgba(0,229,255,.25)}
+#minimap{width:100%;height:100%;border-radius:6px}
+
+/* ── PANEL IZQUIERDO (IMPERIO) ───────────────────────── */
+#empirePanel{position:fixed;top:60px;left:8px;width:112px;max-height:145px;background:rgba(0,10,28,.9);border:2px solid rgba(0,229,255,.4);border-radius:10px;z-index:180;padding:6px;overflow-y:auto;box-shadow:0 0 12px rgba(0,229,255,.25)}
+.panel-hd{font-size:10px;font-weight:800;color:#00e5ff;text-align:center;border-bottom:1px solid rgba(0,229,255,.2);padding-bottom:3px;margin-bottom:4px}
+.terr-item{background:rgba(0,80,120,.28);border-left:2px solid #00ff99;border-radius:3px;padding:3px 4px;margin-bottom:3px;font-size:8px;color:#b8d8e8;display:flex;justify-content:space-between}
+.terr-lv{color:#ffaa00;font-weight:800}
+
+/* ── PANEL BANCOS ────────────────────────────────────── */
+#banksPanel{position:fixed;top:60px;right:8px;margin-top:94px;width:86px;background:rgba(0,10,28,.9);border:2px solid rgba(0,229,255,.4);border-radius:10px;z-index:180;padding:6px;box-shadow:0 0 12px rgba(0,229,255,.25)}
+.bank-row{display:flex;align-items:center;gap:3px;margin-bottom:4px}
+.bank-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.bank-track{flex:1;height:5px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden}
+.bank-fill{height:100%;border-radius:3px;transition:width .4s}
+.bank-lbl{font-size:7px;color:#9ab5c5;width:28px;text-align:right}
+
+/* ── INFO TILE ───────────────────────────────────────── */
+#tileInfo{position:fixed;left:8px;z-index:185;background:rgba(0,10,28,.9);border:2px solid rgba(0,229,255,.35);border-radius:10px;padding:5px 8px;font-size:9px;color:#9ab5c5;min-width:112px}
+.tile-coord{color:#00e5ff;font-weight:800;font-size:10px}
+.tile-status{margin-top:2px;font-weight:700}
+.tile-status.free{color:#ffaa44}
+.tile-status.owned{color:#00ff99}
+.tile-prod{color:#ffd055;font-size:8px;margin-top:1px}
+
+/* ── EVENTO FLASH ────────────────────────────────────── */
+#eventFlash{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:800;background:linear-gradient(145deg,rgba(0,20,50,.97),rgba(0,10,30,.95));border:2px solid rgba(0,229,255,.6);border-radius:16px;padding:16px 20px;text-align:center;max-width:82vw;display:none;box-shadow:0 0 40px rgba(0,229,255,.4);animation:zoomIn .3s ease}
+@keyframes zoomIn{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.ef-icon{font-size:36px;margin-bottom:8px}
+.ef-title{font-size:15px;font-weight:800;color:#00e5ff;margin-bottom:6px}
+.ef-body{font-size:11px;color:#b8d8e8;line-height:1.5;margin-bottom:12px}
+.ef-close{background:rgba(0,100,160,.6);border:1px solid rgba(0,229,255,.4);border-radius:12px;padding:7px 20px;color:#00e5ff;font-weight:700;font-size:12px;cursor:pointer;width:100%}
+.ef-close:active{background:rgba(0,180,255,.7)}
+
+/* ── LEVEL UP ────────────────────────────────────────── */
+#levelUp{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center}
+#levelUp.show{display:flex;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lu-box{background:linear-gradient(145deg,#0a2a0a,#041a04);border:3px solid #ffd700;border-radius:20px;padding:24px 28px;text-align:center;box-shadow:0 0 60px #ffd700;animation:bounceIn .4s ease}
+@keyframes bounceIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.lu-star{font-size:40px;margin-bottom:6px}
+.lu-title{font-size:22px;font-weight:900;color:#ffd700;text-shadow:0 0 15px #ffd700;margin-bottom:4px}
+.lu-lv{font-size:44px;font-weight:900;color:#fff;margin-bottom:10px}
+.lu-rewards{font-size:12px;color:#00ff99;line-height:1.7}
+.lu-btn{margin-top:14px;background:linear-gradient(135deg,#4a8a00,#2a5a00);border:2px solid #ffd700;border-radius:14px;padding:10px 24px;color:#ffd700;font-size:13px;font-weight:800;cursor:pointer;width:100%}
+.lu-btn:active{transform:scale(.95)}
+
+/* ── NOTIFICACIÓN QUEUE ──────────────────────────────── */
+#notifArea{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:600;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:90vw;max-width:340px}
+.notif{background:rgba(0,20,50,.95);border:1px solid rgba(0,229,255,.4);border-radius:12px;padding:7px 14px;font-size:11px;font-weight:700;text-align:center;box-shadow:0 0 16px rgba(0,229,255,.3);opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s}
+.notif.in{opacity:1;transform:translateY(0)}
+.notif.success{border-color:rgba(0,255,120,.5);box-shadow:0 0 14px rgba(0,255,120,.3)}
+.notif.error{border-color:rgba(255,60,60,.5);box-shadow:0 0 14px rgba(255,60,60,.3)}
+.notif.warn{border-color:rgba(255,170,0,.5);box-shadow:0 0 14px rgba(255,170,0,.3)}
+.notif.artifact{border-color:rgba(255,200,0,.6);box-shadow:0 0 18px rgba(255,200,0,.4);background:rgba(20,15,0,.95)}
+
+/* ── MODAL ───────────────────────────────────────────── */
+#modal{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(8px)}
+#modal.open{display:flex}
+.modal-box{background:linear-gradient(145deg,#050f20,#020810);border:2px solid rgba(0,229,255,.5);border-radius:18px;padding:16px 14px;max-width:92vw;width:100%;max-height:84vh;overflow-y:auto;box-shadow:0 0 50px rgba(0,229,255,.35);position:relative}
+.modal-title{font-size:17px;font-weight:800;color:#00e5ff;text-align:center;border-bottom:1.5px solid rgba(0,229,255,.25);padding-bottom:8px;margin-bottom:12px}
+.modal-close{position:absolute;top:8px;right:10px;background:rgba(0,60,100,.6);border:1.5px solid rgba(0,229,255,.4);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#00e5ff;font-size:18px;font-weight:700;cursor:pointer;transition:all .15s}
+.modal-close:active{background:#00e5ff;color:#000}
+
+/* bank card */
+.bcard{background:rgba(0,20,45,.7);border-left:4px solid;border-radius:12px;padding:10px;margin-bottom:10px}
+.bcard-name{font-size:13px;font-weight:800;margin-bottom:4px}
+.bcard-desc{font-size:10px;color:#9ab5c5;line-height:1.4;margin-bottom:6px}
+.bcard-row{display:flex;justify-content:space-between;font-size:10px;margin:2px 0;color:#7a9fb8}
+.bcard-vote{width:100%;padding:8px;background:rgba(0,60,100,.55);border:1px solid rgba(0,229,255,.4);border-radius:14px;color:#00e5ff;font-weight:700;font-size:10px;margin-top:8px;cursor:pointer;transition:all .2s}
+.bcard-vote:active{background:rgba(0,180,255,.7);box-shadow:0 0 15px cyan}
+.bcard-vote.voted{background:rgba(0,80,40,.6);border-color:rgba(0,255,120,.4);color:#00ff88}
+
+/* artifact card */
+.acard{background:rgba(0,20,45,.7);border:1px solid rgba(255,180,0,.3);border-radius:12px;padding:10px;margin-bottom:10px}
+.acard.locked{opacity:.38;border-color:rgba(100,100,120,.3)}
+.acard-name{font-size:12px;font-weight:800;color:#ffd055;margin-bottom:3px}
+.acard-desc{font-size:10px;color:#9ab5c5;line-height:1.35;margin-bottom:5px}
+.acard-story{font-size:9px;color:#6a8ca8;font-style:italic;border-left:2px solid rgba(0,229,255,.25);padding-left:6px;margin-bottom:5px;line-height:1.4}
+.acard-reward{font-size:9px;color:#00ff88}
+.acard-lock{font-size:10px;color:#4a6a7a;font-style:italic}
+
+/* production table */
+.prod-table{width:100%;border-collapse:collapse;font-size:10px;margin-top:6px}
+.prod-table th{color:#00e5ff;padding:3px 4px;text-align:left;border-bottom:1px solid rgba(0,229,255,.2);font-size:9px}
+.prod-table td{color:#b8d8e8;padding:3px 4px;border-bottom:1px solid rgba(0,229,255,.08)}
+.prod-table tr:last-child td{border-bottom:none}
+
+/* historia */
+.lore-section{background:rgba(0,20,45,.5);border-left:3px solid rgba(0,229,255,.4);border-radius:6px;padding:10px;margin-bottom:10px;font-size:11px;color:#9ab5c5;line-height:1.6}
+.lore-section h3{color:#00e5ff;font-size:13px;margin-bottom:6px}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:rgba(0,229,255,.08)}
+::-webkit-scrollbar-thumb{background:rgba(0,229,255,.35);border-radius:2px}
+
+@media(max-height:700px){.abtn{min-height:42px}.dpad{bottom:56px}#hudBot{padding-bottom:4px}}
+@media(max-width:360px){#dpad{width:110px;height:110px;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px)}#empirePanel{width:98px}#banksPanel,#minimapWrap{width:76px}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadScreen">
+  <div class="ls-title">⚔️ PIARA ETERNO</div>
+  <div class="ls-sub">CONQUISTA DEL AÉTER</div>
+  <div class="ls-bar-wrap"><div class="ls-bar" id="lsBar"></div></div>
+  <div class="ls-msg" id="lsMsg">Tejiendo dimensiones...</div>
+</div>
+
+<!-- LEVEL UP -->
+<div id="levelUp">
+  <div class="lu-box">
+    <div class="lu-star">⭐</div>
+    <div class="lu-title">¡NIVEL ALCANZADO!</div>
+    <div class="lu-lv" id="luLv">2</div>
+    <div class="lu-rewards" id="luRewards"></div>
+    <button class="lu-btn" onclick="closeLU()">¡CONTINUAR!</button>
+  </div>
+</div>
+
+<!-- EVENT FLASH -->
+<div id="eventFlash">
+  <div class="ef-icon" id="efIcon">⚡</div>
+  <div class="ef-title" id="efTitle">Evento Mundial</div>
+  <div class="ef-body" id="efBody"></div>
+  <button class="ef-close" onclick="closeEF()">Continuar</button>
+</div>
+
+<!-- NOTIFICACIONES -->
+<div id="notifArea"></div>
+
+<!-- CANVAS 3D -->
+<canvas id="gameCanvas"></canvas>
+
+<!-- HUD TOP -->
+<div id="hudTop">
+  <div class="hud-row1">
+    <div class="game-title">⚔️ PIARA ETERNO</div>
+    <div class="world-clock">🌍 <span id="clockDisp">12:00</span> <span id="clockPhase">☀️</span></div>
+    <div class="hud-btns">
+      <div class="hud-btn" id="btnHist">📜</div>
+      <div class="hud-btn" id="btnGuide">📖</div>
+      <div class="hud-btn" id="btnSave">💾</div>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-box"><span class="stat-lbl">TURNO</span><span class="stat-val" id="svTurn">1</span></div>
+    <div class="stat-box"><span class="stat-lbl">💛 ORO</span><span class="stat-val" id="svGold">5000</span></div>
+    <div class="stat-box"><span class="stat-lbl">⚔️ PODER</span><span class="stat-val" id="svPower">100</span></div>
+    <div class="stat-box"><span class="stat-lbl">✨ AURA</span><span class="stat-val" id="svAura">250</span></div>
+    <div class="stat-box"><span class="stat-lbl">📊 LVL</span><span class="stat-val" id="svLvl">1</span></div>
+    <div class="stat-box"><span class="stat-lbl">🏰 TERR</span><span class="stat-val" id="svTerr">1</span></div>
+  </div>
+  <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+</div>
+
+<!-- MINIMAP -->
+<div id="minimapWrap"><canvas id="minimap" width="82" height="82"></canvas></div>
+
+<!-- EMPIRE PANEL -->
+<div id="empirePanel">
+  <div class="panel-hd">🏰 IMPERIO</div>
+  <div id="terrList"></div>
+</div>
+
+<!-- BANKS PANEL -->
+<div id="banksPanel">
+  <div class="panel-hd" style="font-size:9px;">🏦 BANCOS</div>
+  <div id="banksMini"></div>
+</div>
+
+<!-- TILE INFO -->
+<div id="tileInfo" style="bottom:200px;">
+  <div class="tile-coord" id="tileCoord">0, 0</div>
+  <div class="tile-status free" id="tileStatus">Territorio libre</div>
+  <div class="tile-prod" id="tileProd"></div>
+</div>
+
+<!-- D-PAD -->
+<div id="dpad">
+  <div class="dp empty"></div>
+  <div class="dp" id="dpUp">▲</div>
+  <div class="dp empty"></div>
+  <div class="dp" id="dpLeft">◀</div>
+  <div class="dp center" id="dpCtr">⚡</div>
+  <div class="dp" id="dpRight">▶</div>
+  <div class="dp empty"></div>
+  <div class="dp" id="dpDown">▼</div>
+  <div class="dp empty"></div>
+</div>
+
+<!-- HUD BOTTOM -->
+<div id="hudBot">
+  <div class="action-row">
+    <button class="abtn" id="aConq">
+      <span class="abtn-icon">🏰</span>
+      <span class="abtn-lbl">Conquistar</span>
+      <span class="abtn-cost">500💛 50⚔️ +2T</span>
+    </button>
+    <button class="abtn" id="aFort">
+      <span class="abtn-icon">🔩</span>
+      <span class="abtn-lbl">Fortalecer</span>
+      <span class="abtn-cost">300💛 30⚔️</span>
+    </button>
+    <button class="abtn" id="aRit">
+      <span class="abtn-icon">✨</span>
+      <span class="abtn-lbl">Ritual</span>
+      <span class="abtn-cost">400💛 60⚔️</span>
+    </button>
+    <button class="abtn" id="aBanks">
+      <span class="abtn-icon">🏦</span>
+      <span class="abtn-lbl">Bancos</span>
+    </button>
+    <button class="abtn" id="aArts">
+      <span class="abtn-icon">🎁</span>
+      <span class="abtn-lbl">Crónicas</span>
+      <span class="badge" id="artBadge">!</span>
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+// ╔══════════════════════════════════════════════════════════╗
+// ║          PIARA ETERNO — Motor Completo                  ║
+// ╚══════════════════════════════════════════════════════════╝
+
+// ── DATOS ─────────────────────────────────────────────────
+const BANKS_DATA = {
+  paz:       {name:'PAZ',       full:'🏛️ Banco de la Paz',       col:'#b0b0c8', desc:'El Orden perfecto como base de la paz. Cada cosa en su lugar, cada ley obedecida, cada caos extirpado.', poder:'Orden Absoluto', bonus:'+20% Defensa imperial', lider:'Gobernador Eterno',   filo:'Sin Orden no hay Paz. Sin Paz no hay futuro.'},
+  fe:        {name:'FE',        full:'✨ Banco de la Fe',          col:'#c070e0', desc:'La fe ciega en lo incognoscible es el mayor poder. Creer sin prueba es el acto más valiente del universo.', poder:'Fe Desconfiada',  bonus:'+25% a Poder por turno', lider:'Veridian Primero',    filo:'Creer es crear. Dudar es morir.'},
+  mundi:     {name:'MUNDI',     full:'🌐 Banco Mundi',             col:'#00e5ff', desc:'Todo dato es poder. La verdad surge del análisis frío. El universo es matemática pura esperando ser descifrada.', poder:'Verdad Datos',   bonus:'+15% velocidad conquista', lider:'Computador Central', filo:'Datos = Verdad = Dominio.'},
+  serenidad: {name:'SER',       full:'🌿 Banco Serenidad',         col:'#66d988', desc:'La paz verdadera viene de aceptar lo que no puedes cambiar. Rendirse al flujo es la forma más elevada de poder.', poder:'Aceptación',     bonus:'+30% regeneración Aura', lider:'Callista Guardiana', filo:'Rendirse conscientemente es ganar eternamente.'},
+  logos:     {name:'LOGOS',     full:'🔮 Banco de Logos',          col:'#9966dd', desc:'La realidad es fundamentalmente paradójica. La contradicción no es enemiga de la verdad, es su forma más profunda.', poder:'Paradoja',        bonus:'+20% producción cristal', lider:'Supremo Lógico',    filo:'La contradicción revela. La paradoja libera.'}
+};
+
+const ARTIFACTS = [
+  {id:'capital',       icon:'🏛️', name:'La Capital Eterna',      desc:'Posees tu Capital Imperial.',                                  story:'En el centro del Aéter, tu Capital brilla como el último faro de un mundo roto. De aquí nació todo.',                                                              reward:{gold:100,exp:25},         cond:gs=>gs.terr.size>=1},
+  {id:'firstConq',     icon:'🏰', name:'El Primer Paso',          desc:'Conquistaste tu primer territorio externo.',                   story:'Cuando tu estandarte ondeó por primera vez en tierras ajenas, el Aéter contuvo el aliento. Un Conquistador había nacido.',                                      reward:{gold:200,exp:50,aura:30}, cond:gs=>gs.terr.size>=2},
+  {id:'explorer',      icon:'🧭', name:'Caminante del Aéter',     desc:'Visitaste 15 ubicaciones diferentes.',                         story:'Tus pasos han trazado nuevas rutas entre los fragmentos. El mapa del Aéter se reescribe con cada movimiento tuyo.',                                              reward:{gold:250,exp:60},         cond:gs=>gs.visited.size>=15},
+  {id:'fiveTerr',      icon:'🗺️', name:'Señor de Cinco Tierras',  desc:'Tu imperio alcanza 5 territorios.',                            story:'Cinco banderas en cinco cielos distintos. Los Bancos te nombran en sus reuniones. Tu leyenda crece.',                                                              reward:{gold:350,exp:75,power:25},cond:gs=>gs.terr.size>=5},
+  {id:'tenTerr',       icon:'👑', name:'Experto Conquistador',     desc:'Has conquistado 10 territorios.',                              story:'Tu imperio se extiende como una red sobre los fragmentos de Piara. Los Cinco Bancos ya no pueden ignorarte.',                                                       reward:{gold:600,exp:120,power:50},cond:gs=>gs.terr.size>=10},
+  {id:'firstRitual',   icon:'✨', name:'Eco del Ritual',          desc:'Realizaste tu primer Ritual Sagrado.',                         story:'La energía fluyó a través de ti hacia los Bancos. Por un instante sentiste la voluntad colectiva de Piara entera.',                                                reward:{exp:40,aura:60},          cond:gs=>gs.rituals>=1},
+  {id:'tenRituals',    icon:'🌀', name:'Maestro del Ritual',      desc:'Realizaste 10 rituales.',                                      story:'Tu conexión con el Aéter se ha profundizado más allá de lo ordinario. Los Sacerdotes te llaman "Eco Viviente".',                                                  reward:{gold:400,exp:100,aura:100},cond:gs=>gs.rituals>=10},
+  {id:'bankVoter',     icon:'🗳️', name:'Votante de los Bancos',   desc:'Influiste en un Banco por primera vez.',                       story:'Tu voto resonó en el Aéter, sumándose al coro eterno que decide el destino de los cinco poderes.',                                                                reward:{exp:50,gold:100},         cond:gs=>Object.values(gs.banks).some(b=>b.votes>0)},
+  {id:'allBanks',      icon:'⚖️', name:'Equilibrio de los Cinco', desc:'Influiste en los cinco Bancos al menos una vez.',              story:'Paz, Fe, Mundi, Serenidad y Logos. Todos reconocen tu influencia. Eres el único nexo que los conecta.',                                                           reward:{exp:200,gold:700,power:50},cond:gs=>Object.values(gs.banks).every(b=>b.votes>0)},
+  {id:'richEmpire',    icon:'💰', name:'Tesoro del Imperio',       desc:'Acumulaste 10.000 Oro simultáneamente.',                       story:'Las arcas de tu imperio rebosan de oro conquistado. Los Bancos calculan con cuidado el peso de tu fortuna.',                                                       reward:{exp:80,power:30},         cond:gs=>gs.gold>=10000},
+  {id:'powermaster',   icon:'💪', name:'Maestro del Poder',        desc:'Alcanzaste 300 de Poder.',                                     story:'El poder corre por tu ser como la energía del propio Aéter. Las fronteras temen tu nombre.',                                                                        reward:{gold:400,aura:80},        cond:gs=>gs.power>=300},
+  {id:'level5',        icon:'⭐', name:'Ascensión',                desc:'Alcanzaste el nivel 5.',                                       story:'Tu transformación es evidente. Ya no eres el mismo Conquistador que llegó al Aéter fragmentado. Algo mayor habita en ti.',                                         reward:{gold:800,exp:0,power:40}, cond:gs=>gs.level>=5},
+  {id:'level10',       icon:'🌟', name:'Iluminado del Aéter',     desc:'Alcanzaste el nivel 10.',                                      story:'Pocos Conquistadores han llegado tan lejos. Los antiguos textos de los Bancos mencionan tu nombre. Eres leyenda.',                                                  reward:{gold:2000,power:100},     cond:gs=>gs.level>=10},
+  {id:'strengthFort',  icon:'🔩', name:'Arquitecto Imperial',      desc:'Fortaleciste un territorio hasta nivel 5.',                    story:'Tus ingenieros han construido maravillas. Tus muros desafían al tiempo. Tu fortaleza es palabra que inspira miedo.',                                                reward:{gold:500,exp:90},         cond:gs=>Array.from(gs.terr.values()).some(t=>t.level>=5)},
+];
+
+const RANDOM_EVENTS = [
+  {icon:'💥', title:'Tormenta de Entropía', body:'Una Tormenta Dimensional barre el Aéter. Pierdes 200 Oro pero ganas +30 Aura por resistir.', effect:gs=>{gs.gold=Math.max(0,gs.gold-200);gs.aura+=30}},
+  {icon:'🌅', title:'Aurora Dimensional',   body:'Una Aurora de Convergencia ilumina tus territorios. Todos producen el doble por 3 turnos.', effect:gs=>{gs.bonusProd=3;notify('🌅 Producción doble por 3 turnos','success')}},
+  {icon:'🏦', title:'Mensaje del Banco',    body:'Un enviado de los Bancos trae un tributo de 300 Oro y solicita tu alianza.', effect:gs=>{gs.gold+=300;notify('🏦 +300 Oro del Banco','success')}},
+  {icon:'⚔️', title:'Incursión Enemiga',    body:'Fuerzas desconocidas atacan tu capital. Pierdes 100 de Poder pero tu reputación sube.', effect:gs=>{gs.power=Math.max(10,gs.power-100);gs.exp+=40}},
+  {icon:'💎', title:'Veta de Cristal',      body:'Tus exploradores encuentran una veta de Cristal Dimensional. +25 Aura y +150 Oro.', effect:gs=>{gs.aura+=25;gs.gold+=150;notify('💎 Veta encontrada','success')}},
+  {icon:'✨', title:'Eco Ancestral',        body:'Un Eco Ancestral visita tu imperio. Otorga sabiduría: +60 EXP y activa la filosofía de un Banco.', effect:gs=>{addExp(60);const bk=rndKey(gs.banks);gs.banks[bk].value+=20;notify(`✨ Eco activa ${BANKS_DATA[bk].name}`,'success')}},
+];
+
+// ── GAME STATE ────────────────────────────────────────────
+const GS = {
+  turn:1, posX:0, posZ:0,
+  gold:5000, power:100, aura:250,
+  level:1, exp:0, expReq:100,
+  worldTime:12,
+  rituals:0, bonusProd:0,
+  visited: new Set(['0,0']),
+  terr: new Map([['0,0',{name:'Capital Imperial',x:0,z:0,level:5,power:100,prod:50,type:'capital'}]]),
+  banks:{paz:{value:0,votes:0},fe:{value:0,votes:0},mundi:{value:0,votes:0},serenidad:{value:0,votes:0},logos:{value:0,votes:0}},
+  discovered: new Set(),
+  history:[],
+  eventCooldown:0,
+  terrCache: new Map(),
+  markers: []
+};
+
+// ── THREE.JS ──────────────────────────────────────────────
+let scene, camera, renderer, playerMesh, sunLight;
+const clock3 = {t:0};
+
+function initThree(){
+  const cv = document.getElementById('gameCanvas');
+  const W=window.innerWidth, H=window.innerHeight;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x010010);
+  scene.fog = new THREE.FogExp2(0x010010, 0.0010);
+  camera = new THREE.PerspectiveCamera(58, W/H, 0.5, 3000);
+  camera.position.set(70,100,70);
+  renderer = new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+  renderer.setSize(W,H);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFShadowShadowMap;
+
+  scene.add(new THREE.AmbientLight(0x3a5880,0.85));
+  sunLight = new THREE.DirectionalLight(0xfff2cc,1.2);
+  sunLight.position.set(150,220,100);
+  sunLight.castShadow=true;
+  sunLight.shadow.mapSize.set(1024,1024);
+  sunLight.shadow.camera.far=700;
+  [-320,320].forEach(v=>{sunLight.shadow.camera.left=v;sunLight.shadow.camera.right=-v;sunLight.shadow.camera.top=v;sunLight.shadow.camera.bottom=-v;});
+  scene.add(sunLight);
+  scene.add(new THREE.GridHelper(1000,50,0x003355,0x001a2a));
+
+  // PLAYER
+  const pg=new THREE.SphereGeometry(3.8,32,32);
+  const pm=new THREE.MeshStandardMaterial({color:0x33ffff,emissive:0x0088aa,emissiveIntensity:1.2,metalness:.6,roughness:.2});
+  playerMesh=new THREE.Mesh(pg,pm);
+  playerMesh.castShadow=true;
+  scene.add(playerMesh);
+  playerMesh.add(new THREE.PointLight(0x00aaff,1.6,55));
+
+  // CAPITAL MARKER
+  addTerrMarker(0,0);
+  renderTerrainAround();
+  raf();
+}
+
+function addTerrMarker(x,z){
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(12,12,1,32),new THREE.MeshStandardMaterial({color:0xffaa00,emissive:0xffaa00,emissiveIntensity:.7}));
+  ring.position.set(x,.5,z); ring.castShadow=true; scene.add(ring);
+  const flagPole=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,12,8),new THREE.MeshStandardMaterial({color:0xcccccc}));
+  flagPole.position.set(x+6,6,z); scene.add(flagPole);
+  const flag=new THREE.Mesh(new THREE.BoxGeometry(6,4,.3),new THREE.MeshStandardMaterial({color:0xff4488,emissive:0xff2266}));
+  flag.position.set(x+9,12,z); scene.add(flag);
+  GS.markers.push({ring,x,z});
+}
+
+function renderTerrainAround(){
+  const range=270,step=48;
+  for(let x=GS.posX-range;x<=GS.posX+range;x+=step){
+    for(let z=GS.posZ-range;z<=GS.posZ+range;z+=step){
+      const k=`${Math.floor(x/step)},${Math.floor(z/step)}`;
+      if(GS.terrCache.has(k))continue;
+      const n=Math.sin(x*.022)*Math.cos(z*.022)+Math.sin(x*.07)*.35;
+      const h=Math.max(2,Math.abs(n)*22+4);
+      const type=n>.42?'mont':(n<-.22?'agua':'llano');
+      const col=type==='mont'?0x7a6854:(type==='agua'?0x1e4a70:0x4a7a4a);
+      const tile=new THREE.Mesh(new THREE.BoxGeometry(step,h,step),new THREE.MeshStandardMaterial({color:col,roughness:.75}));
+      tile.position.set(x,h/2,z);
+      tile.receiveShadow=true;tile.castShadow=true;
+      scene.add(tile);
+      GS.terrCache.set(k,{h,type});
+      // recursos decorativos
+      if(Math.random()<.1 && type!=='agua'){
+        const rc=[0xffdd00,0x88ffcc,0xccaa88][Math.floor(Math.random()*3)];
+        const r=new THREE.Mesh(new THREE.BoxGeometry(5,5,5),new THREE.MeshStandardMaterial({color:rc,emissive:rc,emissiveIntensity:.4}));
+        r.position.set(x+8,h+2.5,z+6); scene.add(r);
+      }
+    }
+  }
+}
+
+function updatePlayerPos(){
+  if(playerMesh) playerMesh.position.set(GS.posX,3.8,GS.posZ);
+  camera.position.x=GS.posX+70; camera.position.z=GS.posZ+70;
+  camera.lookAt(GS.posX,0,GS.posZ);
+}
+
+function raf(){
+  requestAnimationFrame(raf);
+  clock3.t+=.01;
+  if(playerMesh) playerMesh.rotation.y+=.012;
+  // ciclo día-noche suave
+  const phase=(GS.worldTime/24)*Math.PI*2;
+  const lum=(.5+.5*Math.sin(phase-Math.PI/2));
+  sunLight.intensity=.3+lum*1.2;
+  scene.fog.color.setHex(lum>.5?0x020420:0x000008);
+  renderer.render(scene,camera);
+}
+
+// ── MOVIMIENTO D-PAD ──────────────────────────────────────
+const STEP=38;
+function move(dx,dz){
+  GS.posX+=dx; GS.posZ+=dz;
+  GS.turn++;
+  GS.gold+=18; GS.power+=10; GS.aura+=3;
+  // producción de territorios por turno
+  const prod=calcProd();
+  GS.gold+=prod.gold;
+  if(GS.bonusProd>0){GS.gold+=prod.gold;GS.bonusProd--;}
+  addExp(6);
+  GS.visited.add(`${Math.floor(GS.posX)},${Math.floor(GS.posZ)}`);
+  updatePlayerPos();
+  renderTerrainAround();
+  drawMinimap();
+  updateUI();
+  checkArtifacts();
+  maybeEvent();
+  vibrate(20);
+}
+
+function calcProd(){
+  let gold=0;
+  GS.terr.forEach(t=>gold+=t.prod);
+  return {gold};
+}
+
+// ── ACCIONES ──────────────────────────────────────────────
+function doConquesta(){
+  const k=posKey();
+  if(GS.terr.has(k)){notify('⚠️ Territorio ya conquistado — regresar aquí NO cuesta turnos','warn');return;}
+  if(GS.gold<500||GS.power<50){notify('❌ Necesitas 500💛 y 50⚔️','error');return;}
+  GS.gold-=500; GS.power-=50; GS.turn+=2;
+  const idx=GS.terr.size;
+  const t={name:`Fuerte ${idx}`,x:GS.posX,z:GS.posZ,level:1,power:60,prod:30,type:'fortress'};
+  GS.terr.set(k,t);
+  addTerrMarker(GS.posX,GS.posZ);
+  const bk=rndKey(GS.banks); GS.banks[bk].value+=15; GS.banks[bk].votes++;
+  GS.history.push({turn:GS.turn,event:'conquest',pos:k});
+  addExp(55);
+  notify(`🏰 ¡${t.name} conquistado! ${BANKS_DATA[bk].full} gana influencia.`,'success');
+  updateUI(); drawMinimap(); checkArtifacts(); vibrate([30,20,30]);
+}
+
+function doFortify(){
+  const k=posKey();
+  const t=GS.terr.get(k);
+  if(!t){notify('⚠️ Solo puedes fortalecer territorios propios','warn');return;}
+  if(GS.gold<300||GS.power<30){notify('❌ Necesitas 300💛 y 30⚔️','error');return;}
+  GS.gold-=300; GS.power-=30;
+  t.level++; t.power+=40; t.prod+=18;
+  addExp(22);
+  notify(`🔩 ${t.name} → Nivel ${t.level} — Producción +18 (sin costo de turno)`,'success');
+  updateUI(); checkArtifacts(); vibrate(25);
+}
+
+function doRitual(){
+  if(GS.gold<400||GS.power<60){notify('❌ Necesitas 400💛 y 60⚔️','error');return;}
+  GS.gold-=400; GS.power-=60; GS.rituals++;
+  const bk=rndKey(GS.banks); GS.banks[bk].value+=28; GS.banks[bk].votes++;
+  addExp(32);
+  notify(`✨ Ritual Sagrado completado — ${BANKS_DATA[bk].full} +28 (sin costo de turno)`,'success');
+  updateUI(); checkArtifacts(); vibrate([25,15,25]);
+}
+
+function doCenterBtn(){
+  GS.power+=18; GS.aura+=12;
+  notify('⚡ Energía restaurada: +18⚔️ +12✨ (sin costo)','success');
+  updateUI(); vibrate(15);
+}
+
+// ── SISTEMA DE NIVEL ──────────────────────────────────────
+function addExp(n){
+  GS.exp+=n;
+  while(GS.exp>=GS.expReq){
+    GS.exp-=GS.expReq;
+    GS.level++;
+    GS.expReq=Math.floor(GS.expReq*1.5);
+    const bonus={gold:500+GS.level*100,power:50+GS.level*10,aura:30+GS.level*5};
+    GS.gold+=bonus.gold; GS.power+=bonus.power; GS.aura+=bonus.aura;
+    showLevelUp(GS.level,bonus);
+    checkArtifacts();
+  }
+}
+
+function showLevelUp(lv,b){
+  document.getElementById('luLv').innerText=`NIVEL ${lv}`;
+  document.getElementById('luRewards').innerHTML=`💛 +${b.gold} Oro &nbsp; ⚔️ +${b.power} Poder &nbsp; ✨ +${b.aura} Aura`;
+  document.getElementById('levelUp').classList.add('show');
+  vibrate([40,30,40,30,40]);
+}
+window.closeLU=()=>document.getElementById('levelUp').classList.remove('show');
+
+// ── ARTEFACTOS ────────────────────────────────────────────
+function checkArtifacts(){
+  let gained=false;
+  ARTIFACTS.forEach(a=>{
+    if(!GS.discovered.has(a.id)&&a.cond(GS)){
+      GS.discovered.add(a.id);
+      if(a.reward.gold) GS.gold+=a.reward.gold;
+      if(a.reward.power) GS.power+=a.reward.power;
+      if(a.reward.aura) GS.aura+=a.reward.aura;
+      if(a.reward.exp) addExp(a.reward.exp);
+      gained=true;
+      notify(`${a.icon} Crónica desbloqueada: "${a.name}"`,'artifact');
+    }
+  });
+  if(gained){document.getElementById('artBadge').style.display='block';updateUI();}
+}
+
+// ── EVENTOS ALEATORIOS ────────────────────────────────────
+function maybeEvent(){
+  if(GS.eventCooldown>0){GS.eventCooldown--;return;}
+  if(Math.random()>.12)return;
+  GS.eventCooldown=8;
+  const ev=RANDOM_EVENTS[Math.floor(Math.random()*RANDOM_EVENTS.length)];
+  ev.effect(GS);
+  showEventFlash(ev);
+  updateUI();
+}
+
+function showEventFlash(ev){
+  document.getElementById('efIcon').innerText=ev.icon;
+  document.getElementById('efTitle').innerText=ev.title;
+  document.getElementById('efBody').innerText=ev.body;
+  document.getElementById('eventFlash').style.display='block';
+}
+window.closeEF=()=>{document.getElementById('eventFlash').style.display='none';};
+
+// ── RELOJ MUNDIAL ─────────────────────────────────────────
+function startClock(){
+  setInterval(()=>{
+    GS.worldTime+=1/60;
+    if(GS.worldTime>=24){
+      GS.worldTime=0;
+      // bono diario
+      const total=calcProd().gold*3;
+      GS.gold+=total;
+      notify(`🌅 Nuevo día — Producción diaria: +${total}💛`,'success');
+    }
+    const h=Math.floor(GS.worldTime);
+    const m=Math.floor((GS.worldTime%1)*60);
+    document.getElementById('clockDisp').innerText=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+    const phase=GS.worldTime>=6&&GS.worldTime<20?'☀️':(GS.worldTime>=20||GS.worldTime<6?'🌙':'🌅');
+    document.getElementById('clockPhase').innerText=phase;
+  },1000);
+}
+
+// ── BANCOS MODAL ──────────────────────────────────────────
+function openBanks(){
+  let html=`<div class="modal-title">🏦 LOS CINCO BANCOS DEL AÉTER</div>`;
+  const dominant=getDominantBank();
+  if(dominant){html+=`<div style="text-align:center;font-size:10px;color:#00ff88;margin-bottom:10px;">Banco dominante: ${BANKS_DATA[dominant].full}</div>`;}
+  Object.entries(BANKS_DATA).forEach(([k,b])=>{
+    const d=GS.banks[k];
+    const pct=Math.min(100,(d.value/300)*100);
+    const voted=d.votes>0;
+    html+=`<div class="bcard" style="border-left-color:${b.col}">
+      <div class="bcard-name" style="color:${b.col}">${b.full}</div>
+      <div class="bcard-desc">${b.desc}</div>
+      <div style="margin:6px 0;height:6px;background:rgba(0,0,0,.4);border-radius:3px;overflow:hidden;border:1px solid rgba(255,255,255,.08)">
+        <div style="height:100%;width:${pct}%;background:${b.col};border-radius:3px;box-shadow:0 0 8px ${b.col};transition:width .4s"></div>
+      </div>
+      <div class="bcard-row"><span>Poder:</span><span style="color:${b.col}">${b.poder}</span></div>
+      <div class="bcard-row"><span>Bono:</span><span>${b.bonus}</span></div>
+      <div class="bcard-row"><span>Líder:</span><span>${b.lider}</span></div>
+      <div class="bcard-row"><span>Filosofía:</span><span style="font-style:italic">${b.filo}</span></div>
+      <div class="bcard-row"><span>Influencia:</span><span style="color:${b.col}">${d.value} pts · ${d.votes} votos</span></div>
+      <button class="bcard-vote ${voted?'voted':''}" onclick="voteBank('${k}')">
+        ${voted?'✓ Aliado':'🗳️ Votar (+20 influencia)'}
+      </button>
+    </div>`;
+  });
+  document.getElementById('modalBody').innerHTML=html;
+  document.getElementById('modal').classList.add('open');
+}
+window.voteBank=function(k){
+  GS.banks[k].value+=20; GS.banks[k].votes++;
+  notify(`🗳️ Voto registrado — ${BANKS_DATA[k].full}`,'success');
+  closeModal(); updateUI(); checkArtifacts();
+};
+
+function getDominantBank(){
+  let top=null,max=0;
+  Object.entries(GS.banks).forEach(([k,b])=>{if(b.value>max){max=b.value;top=k;}});
+  return max>0?top:null;
+}
+
+// ── ARTEFACTOS MODAL ──────────────────────────────────────
+function openArtifacts(){
+  document.getElementById('artBadge').style.display='none';
+  const found=GS.discovered.size;
+  const total=ARTIFACTS.length;
+  let html=`<div class="modal-title">🎁 CRÓNICAS DEL AÉTER</div>
+  <div style="text-align:center;font-size:11px;color:#00ffaa;margin-bottom:12px">
+    Descubiertas: ${found} / ${total}
+    <div style="margin-top:6px;height:6px;background:rgba(0,255,170,.1);border-radius:3px;border:1px solid rgba(0,255,170,.2);overflow:hidden">
+      <div style="height:100%;width:${(found/total)*100}%;background:linear-gradient(90deg,#00ffaa,#00e5ff);border-radius:3px"></div>
+    </div>
+  </div>`;
+  ARTIFACTS.forEach(a=>{
+    const unlocked=GS.discovered.has(a.id);
+    html+=`<div class="acard${unlocked?'':' locked'}">
+      <div class="acard-name">${a.icon} ${unlocked?a.name:'???'}</div>
+      <div class="acard-desc">${unlocked?a.desc:'Completa tu avance para descubrir esta crónica...'}</div>
+      ${unlocked?`<div class="acard-story">"${a.story}"</div>
+      <div class="acard-reward">Recompensa: ${fmtReward(a.reward)}</div>`
+      :`<div class="acard-lock">Crónica bloqueada</div>`}
+    </div>`;
+  });
+  document.getElementById('modalBody').innerHTML=html;
+  document.getElementById('modal').classList.add('open');
+}
+
+function fmtReward(r){
+  const p=[];
+  if(r.gold)p.push(`💛${r.gold}`);
+  if(r.power)p.push(`⚔️${r.power}`);
+  if(r.aura)p.push(`✨${r.aura}`);
+  if(r.exp)p.push(`📊${r.exp}XP`);
+  return p.join(' · ');
+}
+
+// ── HISTORIA MODAL ────────────────────────────────────────
+function openHistory(){
+  const html=`<div class="modal-title">📜 CRÓNICAS DEL PIARA ETERNO</div>
+  <div class="lore-section"><h3>La Gran Convergencia</h3>
+  Hace treinta mil años, el Banco Mundi intentó acceder al Código Fuente — el conjunto de instrucciones que rigen toda la realidad. El experimento salió mal. Una ola de energía dimensional destrozó el planeta Piara en exactamente 100,014 fragmentos flotantes, cada uno con su propio cielo y sus propias leyes físicas locales. Billones murieron en segundos.
+  </div>
+  <div class="lore-section"><h3>Los Cinco Bancos</h3>
+  Solo cinco instituciones sobrevivieron intactas a la Convergencia porque no existían en lugares físicos: existían en <em>ideas</em>. El Banco de la Paz, la Fe, Mundi, Serenidad y Logos se replicaron en cada fragmento, convirtiéndose en los únicos poderes estables del Aéter fragmentado. Hoy compiten por la lealtad de los Conquistadores.
+  </div>
+  <div class="lore-section"><h3>El Conquistador</h3>
+  Tú eres un Conquistador del Aéter: un ser capaz de caminar entre los fragmentos de Piara y reclamar territorios. Cada conquista inclina la balanza de los Bancos. Cada ritual conecta tu voluntad con fuerzas más antiguas que los propios Bancos. Tu destino aún no está escrito.
+  </div>
+  <div class="lore-section"><h3>El Sistema de Turnos</h3>
+  El tiempo en el Aéter funciona por <strong>turnos</strong>. Cada movimiento consume 1 turno. Conquistar territorio nuevo consume 2 turnos adicionales. Sin embargo, <strong>los territorios ya conquistados no cuestan turnos al visitarlos</strong>: son parte permanente de tu Imperio. Fortalecer y ritualizar no consume turnos.
+  </div>`;
+  document.getElementById('modalBody').innerHTML=html;
+  document.getElementById('modal').classList.add('open');
+}
+
+// ── GUÍA MODAL ────────────────────────────────────────────
+function openGuide(){
+  const prodTotal=calcProd().gold;
+  let terrTable=`<table class="prod-table"><tr><th>Territorio</th><th>Nivel</th><th>Prod/T</th></tr>`;
+  GS.terr.forEach(t=>{terrTable+=`<tr><td>${t.name}</td><td>${t.level}</td><td>+${t.prod}💛</td></tr>`;});
+  terrTable+=`<tr style="border-top:1px solid rgba(0,229,255,.2)"><td><strong>TOTAL</strong></td><td></td><td><strong>+${prodTotal}💛</strong></td></tr></table>`;
+
+  const html=`<div class="modal-title">📖 GUÍA DEL CONQUISTADOR</div>
+  <div class="lore-section"><h3>🕹️ D-PAD (Controles)</h3>
+  ▲▼◀▶ mueven a Eco un tile. Cada movimiento = <strong>1 turno</strong>, +18💛 +10⚔️ +3✨ +producción de todos tus territorios.<br>
+  ⚡ centro = recarga +18⚔️ +12✨ <strong>sin turno</strong>.
+  </div>
+  <div class="lore-section"><h3>🏰 Conquistar</h3>
+  Coste: 500💛 + 50⚔️ + <strong>2 turnos extra</strong>.<br>
+  ✅ Una vez conquistado, volver a ese territorio <strong>nunca cuesta turnos</strong>.<br>
+  ✅ El territorio comienza produciendo 30💛 por turno.
+  </div>
+  <div class="lore-section"><h3>🔩 Fortalecer</h3>
+  Solo disponible en tu propio territorio. Coste: 300💛 + 30⚔️. <strong>Sin costo de turno.</strong><br>
+  Sube nivel, +40⚔️ al territorio, +18💛/turno de producción extra.
+  </div>
+  <div class="lore-section"><h3>✨ Ritual Sagrado</h3>
+  Coste: 400💛 + 60⚔️. <strong>Sin costo de turno.</strong><br>
+  Activa un Banco aleatorio (+28 influencia). Desbloquea Crónicas más rápido.
+  </div>
+  <div class="lore-section"><h3>📊 Producción actual</h3>${terrTable}</div>
+  <div class="lore-section"><h3>🌍 Reloj Mundial</h3>
+  El tiempo avanza cada segundo. Al completar un día (24h) recibes 3× producción total como bono. Los ciclos día/noche afectan la iluminación del mundo 3D.
+  </div>`;
+  document.getElementById('modalBody').innerHTML=html;
+  document.getElementById('modal').classList.add('open');
+}
+
+// ── SAVE / LOAD ───────────────────────────────────────────
+function saveGame(){
+  try{
+    const data={
+      turn:GS.turn,posX:GS.posX,posZ:GS.posZ,
+      gold:GS.gold,power:GS.power,aura:GS.aura,
+      level:GS.level,exp:GS.exp,expReq:GS.expReq,
+      worldTime:GS.worldTime,rituals:GS.rituals,
+      banks:GS.banks,
+      discovered:[...GS.discovered],
+      visited:[...GS.visited],
+      terr:[...GS.terr.entries()],
+      history:GS.history.slice(-50)
+    };
+    localStorage.setItem('piara_save',JSON.stringify(data));
+    notify('💾 Partida guardada correctamente','success');
+  }catch(e){notify('❌ Error al guardar','error');}
+}
+
+function loadGame(){
+  try{
+    const raw=localStorage.getItem('piara_save');
+    if(!raw)return false;
+    const d=JSON.parse(raw);
+    GS.turn=d.turn||1; GS.posX=d.posX||0; GS.posZ=d.posZ||0;
+    GS.gold=d.gold||5000; GS.power=d.power||100; GS.aura=d.aura||250;
+    GS.level=d.level||1; GS.exp=d.exp||0; GS.expReq=d.expReq||100;
+    GS.worldTime=d.worldTime||12; GS.rituals=d.rituals||0;
+    if(d.banks)Object.assign(GS.banks,d.banks);
+    if(d.discovered)GS.discovered=new Set(d.discovered);
+    if(d.visited)GS.visited=new Set(d.visited);
+    if(d.terr)GS.terr=new Map(d.terr);
+    if(d.history)GS.history=d.history;
+    return true;
+  }catch(e){return false;}
+}
+
+// ── MINIMAP ───────────────────────────────────────────────
+function drawMinimap(){
+  const cv=document.getElementById('minimap');
+  const ctx=cv.getContext('2d');
+  cv.width=82;cv.height=82;
+  ctx.fillStyle='#010010'; ctx.fillRect(0,0,82,82);
+  const sc=82/460;
+  for(let x=GS.posX-230;x<GS.posX+230;x+=40){
+    for(let z=GS.posZ-230;z<GS.posZ+230;z+=40){
+      const n=Math.sin(x*.022)*Math.cos(z*.022);
+      ctx.fillStyle=n>.42?'#7a6854':(n<-.22?'#1e4a70':'#3a6a3a');
+      ctx.fillRect((x-GS.posX+230)*sc,(z-GS.posZ+230)*sc,7,7);
+    }
+  }
+  GS.terr.forEach(t=>{
+    ctx.fillStyle='#ffaa00';
+    ctx.beginPath();
+    ctx.arc((t.x-GS.posX+230)*sc,(t.z-GS.posZ+230)*sc,4.5,0,Math.PI*2);
+    ctx.fill();
+  });
+  ctx.fillStyle='#00e5ff';
+  ctx.beginPath();
+  ctx.arc(41,41,6,0,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,229,255,.5)';
+  ctx.lineWidth=1.5;
+  ctx.strokeRect(0,0,82,82);
+}
+
+// ── UI ACTUALIZACIÓN ──────────────────────────────────────
+function updateUI(){
+  document.getElementById('svTurn').innerText=GS.turn;
+  document.getElementById('svGold').innerText=fmt(GS.gold);
+  document.getElementById('svPower').innerText=fmt(GS.power);
+  document.getElementById('svAura').innerText=fmt(GS.aura);
+  document.getElementById('svLvl').innerText=GS.level;
+  document.getElementById('svTerr').innerText=GS.terr.size;
+  document.getElementById('xpFill').style.width=Math.min(100,(GS.exp/GS.expReq)*100)+'%';
+
+  // tile info
+  const k=posKey();
+  const t=GS.terr.get(k);
+  document.getElementById('tileCoord').innerText=`${Math.floor(GS.posX)}, ${Math.floor(GS.posZ)}`;
+  const statusEl=document.getElementById('tileStatus');
+  const prodEl=document.getElementById('tileProd');
+  if(t){statusEl.className='tile-status owned';statusEl.innerText=`✓ ${t.name} · Lv${t.level}`;prodEl.innerText=`+${t.prod}💛/turno`;}
+  else{statusEl.className='tile-status free';statusEl.innerText='Territorio libre — conquistable';prodEl.innerText='';}
+
+  // empire panel
+  let ep='';
+  GS.terr.forEach(t=>ep+=`<div class="terr-item"><span>${t.name}</span><span class="terr-lv">L${t.level}</span></div>`);
+  document.getElementById('terrList').innerHTML=ep;
+
+  // banks mini
+  let bm='';
+  Object.entries(BANKS_DATA).forEach(([k,b])=>{
+    const val=GS.banks[k].value;
+    const pct=Math.min(100,(val/300)*100);
+    bm+=`<div class="bank-row">
+      <div class="bank-dot" style="background:${b.col}"></div>
+      <div class="bank-track"><div class="bank-fill" style="width:${pct}%;background:${b.col}"></div></div>
+      <div class="bank-lbl">${val}</div>
+    </div>`;
+  });
+  document.getElementById('banksMini').innerHTML=bm;
+
+  // tileInfo position
+  const dpadEl=document.getElementById('dpad');
+  const dpadBot=dpadEl.getBoundingClientRect().height;
+  document.getElementById('tileInfo').style.bottom=(dpadBot+82)+'px';
+}
+
+// ── NOTIFICACIONES (cola) ─────────────────────────────────
+const notifQ=[];
+let notifRunning=false;
+function notify(msg,type='info'){
+  notifQ.push({msg,type});
+  if(!notifRunning)processNotif();
+}
+function processNotif(){
+  if(notifQ.length===0){notifRunning=false;return;}
+  notifRunning=true;
+  const {msg,type}=notifQ.shift();
+  const div=document.createElement('div');
+  div.className=`notif ${type}`;
+  div.innerText=msg;
+  const area=document.getElementById('notifArea');
+  area.appendChild(div);
+  requestAnimationFrame(()=>{
+    div.classList.add('in');
+    setTimeout(()=>{
+      div.style.transition='opacity .3s';
+      div.style.opacity='0';
+      setTimeout(()=>{div.remove();processNotif();},320);
+    },2600);
+  });
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+function posKey(){return `${Math.floor(GS.posX)},${Math.floor(GS.posZ)}`;}
+function rndKey(obj){const ks=Object.keys(obj);return ks[Math.floor(Math.random()*ks.length)];}
+function fmt(n){return n>=1000?Math.floor(n/100)/10+'k':Math.floor(n);}
+function vibrate(p){if(navigator.vibrate)navigator.vibrate(p);}
+window.closeModal=()=>document.getElementById('modal').classList.remove('open');
+
+// ── INIT ──────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  const loadTexts=['Invocando Bancos...','Tejiendo el Aéter...','Forjando artefactos...','Preparando la conquista...','Calibrando territorios...','Sincronizando Ecos...'];
+  let prog=0;
+  const iv=setInterval(()=>{
+    prog+=Math.random()*22;
+    if(prog>=100){prog=100;clearInterval(iv);}
+    document.getElementById('lsBar').style.width=prog+'%';
+    document.getElementById('lsMsg').innerText=loadTexts[Math.floor(Math.random()*loadTexts.length)];
+    if(prog>=100){
+      const saved=loadGame();
+      setTimeout(()=>{
+        document.getElementById('loadScreen').style.display='none';
+        initThree();
+        updatePlayerPos();
+        startClock();
+        updateUI();
+        drawMinimap();
+        checkArtifacts();
+        // Reconstruir marcadores de territorios guardados
+        if(saved){
+          GS.terr.forEach((t,k)=>{if(k!=='0,0')addTerrMarker(t.x,t.z);});
+          renderTerrainAround();
+          notify('💾 Partida cargada','success');
+        }
+      },200);
+    }
+  },90);
+
+  // D-PAD
+  document.getElementById('dpUp').addEventListener('click',()=>move(0,-STEP));
+  document.getElementById('dpDown').addEventListener('click',()=>move(0,STEP));
+  document.getElementById('dpLeft').addEventListener('click',()=>move(-STEP,0));
+  document.getElementById('dpRight').addEventListener('click',()=>move(STEP,0));
+  document.getElementById('dpCtr').addEventListener('click',doCenterBtn);
+
+  // Acciones
+  document.getElementById('aConq').addEventListener('click',doConquesta);
+  document.getElementById('aFort').addEventListener('click',doFortify);
+  document.getElementById('aRit').addEventListener('click',doRitual);
+  document.getElementById('aBanks').addEventListener('click',openBanks);
+  document.getElementById('aArts').addEventListener('click',openArtifacts);
+  document.getElementById('btnHist').addEventListener('click',openHistory);
+  document.getElementById('btnGuide').addEventListener('click',openGuide);
+  document.getElementById('btnSave').addEventListener('click',saveGame);
+
+  // Teclado
+  window.addEventListener('keydown',e=>{
+    if(e.key==='ArrowUp'||e.key==='w')move(0,-STEP);
+    else if(e.key==='ArrowDown'||e.key==='s')move(0,STEP);
+    else if(e.key==='ArrowLeft'||e.key==='a')move(-STEP,0);
+    else if(e.key==='ArrowRight'||e.key==='d')move(STEP,0);
+  });
+
+  // Resize
+  window.addEventListener('resize',()=>{
+    if(renderer&&camera){
+      const W=window.innerWidth,H=window.innerHeight;
+      camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);
+    }
+  });
+
+  // Auto-save cada 60 segundos
+  setInterval(saveGame,60000);
+});
+</script>
+</body>
+</html>

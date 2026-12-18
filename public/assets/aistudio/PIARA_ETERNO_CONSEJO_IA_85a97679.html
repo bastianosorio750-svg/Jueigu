@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#030810">
+<title>⚔️ PIARA ETERNO RTS — Conquista del Aéter</title>
+<style>
+:root{--gold:#ffd966;--cyan:#00e5ff;--green:#3ddc84;--purple:#c87fff;--red:#ff5555;--bg:#030810;--panel:rgba(3,12,28,.94);--border:rgba(0,229,255,.22);--violet:#a855f7;--paz:#aabbcc;--fe:#c87fff;--mundi:#00e5ff;--serenidad:#66d988;--logos:#9966dd;--oracle-font:'Courier New',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{width:100%;height:100%;background:var(--bg);font-family:'Segoe UI',sans-serif;overflow:hidden;color:#cde}
+body{position:fixed;inset:0}
+body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(2,4,10,.55) 100%),repeating-linear-gradient(180deg,rgba(168,85,247,.018) 0px,rgba(168,85,247,.018) 1px,transparent 1px,transparent 3px)}
+canvas#C{position:fixed;inset:0;z-index:0}
+
+/* ── ORACLE TICKER (Consejo de los Bancos) ── */
+#oracleTicker{display:flex;align-items:center;gap:6px;margin-top:3px;padding:3px 6px;background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.25);border-radius:6px;overflow:hidden;min-height:16px}
+#oracleTicker .ot-ico{font-size:11px;flex-shrink:0;filter:drop-shadow(0 0 4px currentColor)}
+#oracleTicker .ot-name{font-family:var(--oracle-font);font-size:8px;font-weight:800;flex-shrink:0;letter-spacing:.5px}
+#oracleTicker .ot-msg{font-family:var(--oracle-font);font-size:8px;color:#9ec8d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;opacity:0;animation:otFade .5s ease forwards}
+@keyframes otFade{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── ORACLE / CONSEJO CARDS ── */
+.oracle-card{background:rgba(10,6,25,.55);border:1px solid rgba(168,85,247,.28);border-radius:10px;padding:9px;margin-bottom:8px}
+.oracle-hd{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.oracle-ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;border:1.5px solid;box-shadow:0 0 10px currentColor}
+.oracle-name{font-size:11px;font-weight:800}
+.oracle-tag{font-family:var(--oracle-font);font-size:8px;color:#7898b0;font-style:italic}
+.oracle-mood{margin-left:auto;font-size:7px;padding:2px 6px;border-radius:8px;font-weight:800;white-space:nowrap}
+.oracle-log{background:rgba(0,0,0,.35);border-radius:6px;padding:6px;max-height:88px;overflow-y:auto;font-family:var(--oracle-font);font-size:8px;color:#8fb8c8;line-height:1.6}
+.oracle-log .ol-line{border-left:2px solid rgba(168,85,247,.4);padding-left:5px;margin-bottom:3px}
+.oracle-log .ol-empty{color:#4a5a68;font-style:italic}
+
+/* ── RESOURCES BAR ── */
+#resBar{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(180deg,rgba(3,8,20,.98),rgba(3,8,20,.85));border-bottom:1px solid var(--border);padding:max(4px,env(safe-area-inset-top)) 6px 3px;backdrop-filter:blur(12px)}
+.rb1{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:3px}
+.game-logo{font-size:12px;font-weight:900;color:var(--cyan);text-shadow:0 0 8px var(--cyan);white-space:nowrap}
+.clock-box{display:flex;align-items:center;gap:3px;background:rgba(0,100,160,.3);border:1px solid var(--border);border-radius:8px;padding:2px 7px;font-size:10px;color:var(--cyan);font-weight:700;white-space:nowrap}
+.hbtn{background:rgba(0,229,255,.1);border:1px solid var(--border);border-radius:10px;padding:3px 7px;font-size:11px;color:var(--cyan);cursor:pointer;font-weight:700;transition:all .15s}
+.hbtn:active{background:rgba(0,229,255,.35);transform:scale(.92)}
+.res-strip{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.res-strip::-webkit-scrollbar{display:none}
+.rs{background:rgba(0,0,0,.45);border:1px solid var(--border);border-radius:5px;padding:2px 5px;text-align:center;flex-shrink:0;min-width:44px}
+.rs-lbl{display:block;font-size:6px;color:#6ab5c8;text-transform:uppercase;letter-spacing:.3px}
+.rs-val{display:block;font-size:10px;font-weight:800;color:var(--green)}
+.xp-bar{margin-top:2px;height:4px;background:rgba(255,170,0,.1);border-radius:2px;overflow:hidden;border:1px solid rgba(255,170,0,.15)}
+.xp-f{height:100%;background:linear-gradient(90deg,#ffaa00,#ffee55);width:0%;transition:width .4s;box-shadow:0 0 5px #ffaa00}
+
+/* ── SIDE MENU ── */
+#sidebar{position:fixed;right:0;top:0;bottom:0;width:42px;z-index:110;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding-top:max(54px,calc(54px + env(safe-area-inset-top)));gap:3px;overflow-y:auto;scrollbar-width:none}
+#sidebar::-webkit-scrollbar{display:none}
+.sb{width:32px;height:32px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .2s;flex-shrink:0;position:relative}
+.sb:active{transform:scale(.88)}
+.sb.active{background:rgba(0,229,255,.2);border-color:var(--cyan)}
+.sb-badge{position:absolute;top:-3px;right:-3px;background:#ff2255;color:#fff;font-size:7px;font-weight:800;border-radius:6px;padding:1px 3px;display:none}
+
+/* ── HUD BOTTOM ── */
+#hudBot{position:fixed;bottom:0;left:0;right:42px;z-index:100;background:linear-gradient(0deg,rgba(3,8,20,.98),rgba(3,8,20,.85));border-top:1px solid var(--border);padding:5px 4px max(6px,env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+.ab-row{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.ab{background:linear-gradient(160deg,rgba(0,70,120,.85),rgba(0,40,80,.9));border:1px solid var(--border);border-radius:9px;padding:5px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;transition:all .1s;position:relative;box-shadow:0 0 8px rgba(0,229,255,.1)}
+.ab:active{transform:scale(.91);background:rgba(0,120,180,.9);box-shadow:0 0 16px var(--cyan)}
+.ab-ico{font-size:18px;line-height:1}
+.ab-lbl{font-size:7px;font-weight:700;color:#bde}
+.ab-cost{font-size:6px;color:#ffaa44;margin-top:1px}
+.ab-badge{position:absolute;top:-3px;right:-3px;background:#ff2255;color:#fff;font-size:7px;font-weight:800;border-radius:5px;padding:1px 3px;display:none}
+
+/* ── D-PAD ── */
+#dpad{position:fixed;bottom:60px;left:6px;z-index:105;display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:3px}
+.dp{background:rgba(0,55,100,.75);border:1.5px solid rgba(0,229,255,.38);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#90ddff;cursor:pointer;transition:all .07s}
+.dp:active{background:rgba(0,170,255,.85);transform:scale(.88);box-shadow:inset 0 0 10px rgba(255,255,255,.3)}
+.dp.empty{visibility:hidden}
+.dp.ctr{font-size:16px;background:rgba(255,130,0,.22);border-color:rgba(255,150,0,.45);color:#ffc07a}
+.dp.ctr:active{background:rgba(255,130,0,.8)}
+
+/* ── MINIMAP ── */
+#mmWrap{position:fixed;right:48px;z-index:95;background:rgba(2,8,20,.9);border:1.5px solid var(--border);border-radius:8px;padding:2px;box-shadow:0 0 10px rgba(0,229,255,.2)}
+#mm{display:block;border-radius:5px}
+
+/* ── INFO TILE ── */
+#tileInfo{position:fixed;left:6px;z-index:90;background:var(--panel);border:1.5px solid var(--border);border-radius:8px;padding:4px 7px;font-size:9px;min-width:108px}
+.ti-coord{color:var(--cyan);font-weight:800;font-size:10px}
+.ti-s{margin-top:2px;font-weight:700;font-size:8px}
+.ti-s.free{color:#ffaa44}.ti-s.own{color:var(--green)}
+.ti-prod{color:var(--gold);font-size:7px;margin-top:1px}
+
+/* ── EMPIRE PANEL ── */
+#empPanel{position:fixed;right:48px;z-index:90;background:var(--panel);border:1.5px solid var(--border);border-radius:8px;padding:5px;overflow-y:auto;scrollbar-width:none}
+#empPanel::-webkit-scrollbar{display:none}
+.ep-hd{font-size:9px;font-weight:800;color:var(--cyan);text-align:center;border-bottom:1px solid var(--border);padding-bottom:2px;margin-bottom:3px}
+.ep-row{background:rgba(0,70,110,.25);border-left:2px solid var(--green);border-radius:3px;padding:2px 4px;margin-bottom:2px;font-size:7px;color:#b0cce0;display:flex;justify-content:space-between}
+.ep-lv{color:var(--gold);font-weight:800}
+
+/* ── MODAL ── */
+#modal{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(8px)}
+#modal.open{display:flex}
+.modal-box{background:linear-gradient(145deg,#040f22,#020810);border:1.5px solid rgba(0,229,255,.45);border-radius:18px;padding:14px 12px;max-width:94vw;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 0 40px rgba(0,229,255,.3);position:relative}
+.modal-box::-webkit-scrollbar{width:3px}.modal-box::-webkit-scrollbar-thumb{background:rgba(0,229,255,.3);border-radius:2px}
+.modal-title{font-size:16px;font-weight:800;color:var(--cyan);text-align:center;border-bottom:1.5px solid var(--border);padding-bottom:6px;margin-bottom:10px}
+.mc{position:absolute;top:8px;right:10px;background:rgba(0,50,90,.6);border:1px solid var(--border);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-size:16px;font-weight:700;cursor:pointer}
+.mc:active{background:var(--cyan);color:#000}
+/* tabs */
+.tabs{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.t-tab{padding:3px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:4px;cursor:pointer;font-weight:700;color:#6a8fa8;font-size:8px;transition:all .2s}
+.t-tab.on{background:rgba(0,229,255,.18);border-color:var(--cyan);color:var(--cyan)}
+.sub-tabs{display:flex;gap:3px;justify-content:center;margin-bottom:7px}
+.s-tab{padding:2px 6px;font-size:7px;border-radius:3px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#5a8098;cursor:pointer;transition:all .2s}
+.s-tab.on{background:rgba(0,200,255,.18);border-color:var(--cyan);color:var(--cyan)}
+/* cards */
+.card{background:rgba(0,20,45,.6);border:1px solid rgba(0,229,255,.1);border-radius:8px;padding:8px;margin-bottom:6px;display:flex;gap:7px;align-items:flex-start}
+.card-ico{font-size:22px;flex-shrink:0;width:28px;text-align:center;line-height:1}
+.card-info{flex:1;min-width:0}
+.card-name{font-size:11px;font-weight:800;color:var(--gold);margin-bottom:2px}
+.card-desc{font-size:9px;color:#7898b0;line-height:1.35;margin-bottom:3px}
+.card-cost{font-size:8px;color:#ffaa44}
+.card-tier{font-size:7px;padding:1px 4px;border-radius:3px;margin-left:4px}
+.tier-b{background:rgba(80,200,80,.18);color:#8fe8}
+.tier-c{background:rgba(200,140,40,.18);color:#ffbb55}
+.tier-l{background:rgba(180,80,255,.18);color:#cc99ff}
+.btn{padding:4px 9px;border-radius:5px;font-weight:800;font-size:9px;cursor:pointer;border:1px solid rgba(255,255,255,.15);transition:all .2s;white-space:nowrap;color:#fff}
+.btn:active{filter:brightness(1.3);transform:scale(.93)}
+.btn-g{background:linear-gradient(135deg,#1a5c32,#27ae60)}.btn-p{background:linear-gradient(135deg,#3a1a6a,#6a3aaa)}.btn-b{background:linear-gradient(135deg,#1a3a6a,#2a5aaa)}.btn-go{background:linear-gradient(135deg,#5a4a1a,#8a6a2a);color:var(--gold)}.btn-r{background:linear-gradient(135deg,#5a1a1a,#8a2a2a)}.btn-done{background:#1a3a1a;border-color:rgba(0,200,0,.4);color:#4dff88;cursor:default}
+/* bank vote bar */
+.bk-bar{height:5px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden;margin-top:3px}
+.bk-fill{height:100%;border-radius:3px;transition:width .4s}
+/* artifact card */
+.a-card{background:rgba(0,18,40,.7);border:1px solid rgba(255,170,0,.25);border-radius:9px;padding:9px;margin-bottom:7px}
+.a-card.locked{opacity:.35;border-color:rgba(80,80,100,.3)}
+.a-name{font-size:11px;font-weight:800;color:var(--gold);margin-bottom:3px}
+.a-desc{font-size:9px;color:#7898b0;line-height:1.3;margin-bottom:4px}
+.a-story{font-size:8px;color:#5a7888;font-style:italic;border-left:2px solid rgba(0,229,255,.2);padding-left:5px;margin-bottom:4px;line-height:1.4}
+.a-reward{font-size:8px;color:var(--green)}
+/* lore */
+.lore-s{background:rgba(0,18,40,.5);border-left:3px solid rgba(0,229,255,.35);border-radius:5px;padding:9px;margin-bottom:8px;font-size:10px;color:#8aaec8;line-height:1.6}
+.lore-s h3{color:var(--cyan);font-size:12px;margin-bottom:5px}
+/* events */
+#evFlash{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:800;background:linear-gradient(145deg,rgba(2,15,40,.98),rgba(2,8,24,.96));border:2px solid rgba(0,229,255,.5);border-radius:14px;padding:18px;text-align:center;max-width:84vw;display:none;box-shadow:0 0 40px rgba(0,229,255,.4)}
+.ef-ico{font-size:34px;margin-bottom:6px}
+.ef-tit{font-size:14px;font-weight:800;color:var(--cyan);margin-bottom:5px}
+.ef-body{font-size:10px;color:#9abece;line-height:1.5;margin-bottom:10px}
+.ef-close{width:100%;padding:8px;background:rgba(0,90,150,.5);border:1px solid var(--border);border-radius:10px;color:var(--cyan);font-weight:700;font-size:11px;cursor:pointer}
+/* level up */
+#LUp{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center}
+#LUp.show{display:flex;animation:fdin .25s}
+@keyframes fdin{from{opacity:0}to{opacity:1}}
+.lu-box{background:linear-gradient(145deg,#0a240a,#041204);border:3px solid var(--gold);border-radius:18px;padding:22px 28px;text-align:center;box-shadow:0 0 55px var(--gold)}
+.lu-tit{font-size:20px;font-weight:900;color:var(--gold);text-shadow:0 0 12px var(--gold);margin-bottom:4px}
+.lu-lv{font-size:42px;font-weight:900;color:#fff;margin-bottom:8px}
+.lu-rw{font-size:11px;color:var(--green);line-height:1.8}
+.lu-btn{margin-top:12px;width:100%;padding:10px;background:linear-gradient(135deg,#3a7a00,#2a5a00);border:2px solid var(--gold);border-radius:12px;color:var(--gold);font-size:12px;font-weight:800;cursor:pointer}
+/* notifications */
+#nArea{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:600;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;width:88vw;max-width:330px}
+.notif{background:rgba(2,14,36,.95);border:1px solid var(--border);border-radius:10px;padding:6px 12px;font-size:10px;font-weight:700;text-align:center;opacity:0;transform:translateY(-10px);transition:opacity .22s,transform .22s}
+.notif.in{opacity:1;transform:translateY(0)}
+.notif.s{border-color:rgba(61,220,132,.5)}
+.notif.e{border-color:rgba(255,80,80,.5)}
+.notif.w{border-color:rgba(255,170,0,.5)}
+.notif.art{border-color:rgba(255,180,0,.6);background:rgba(20,14,0,.95)}
+/* prod table */
+.ptbl{width:100%;border-collapse:collapse;font-size:9px;margin-top:6px}
+.ptbl th{color:var(--cyan);padding:3px;text-align:left;border-bottom:1px solid var(--border);font-size:8px}
+.ptbl td{color:#9abece;padding:3px;border-bottom:1px solid rgba(0,229,255,.06)}
+.ptbl tr:last-child td{border:none}
+/* stadium */
+.slider-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:10px;color:#9abece}
+.slider-row input{flex:1;accent-color:var(--cyan)}
+</style>
+</head>
+<body>
+<canvas id="C"></canvas>
+
+<!-- LEVEL UP -->
+<div id="LUp"><div class="lu-box">
+  <div class="lu-tit">⭐ ¡NIVEL ALCANZADO!</div>
+  <div class="lu-lv" id="luLv">2</div>
+  <div class="lu-rw" id="luRw"></div>
+  <button class="lu-btn" onclick="document.getElementById('LUp').classList.remove('show')">¡CONTINUAR!</button>
+</div></div>
+
+<!-- EVENT FLASH -->
+<div id="evFlash">
+  <div class="ef-ico" id="efIco">⚡</div>
+  <div class="ef-tit" id="efTit">Evento</div>
+  <div class="ef-body" id="efBod"></div>
+  <button class="ef-close" onclick="document.getElementById('evFlash').style.display='none'">Continuar</button>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div id="nArea"></div>
+
+<!-- RESOURCES BAR -->
+<div id="resBar">
+  <div class="rb1">
+    <div class="game-logo">⚔️ PIARA RTS</div>
+    <div class="clock-box">🌍 <span id="clk">12:00</span> <span id="clkP">☀️</span></div>
+    <div style="display:flex;gap:3px">
+      <div class="hbtn" id="hbH">📜</div>
+      <div class="hbtn" id="hbG">📖</div>
+      <div class="hbtn" id="hbS">💾</div>
+    </div>
+  </div>
+  <div class="res-strip">
+    <div class="rs"><span class="rs-lbl">🪙ORO</span><span class="rs-val" id="rv0">5000</span></div>
+    <div class="rs"><span class="rs-lbl">🍖ALIM</span><span class="rs-val" id="rv1">3000</span></div>
+    <div class="rs"><span class="rs-lbl">💎DIAM</span><span class="rs-val" id="rv2">800</span></div>
+    <div class="rs"><span class="rs-lbl">🔮ORIC</span><span class="rs-val" id="rv3">600</span></div>
+    <div class="rs"><span class="rs-lbl">⚡ENRG</span><span class="rs-val" id="rv4">500</span></div>
+    <div class="rs"><span class="rs-lbl">💠CRIS</span><span class="rs-val" id="rv5">400</span></div>
+    <div class="rs"><span class="rs-lbl">🦠NANO</span><span class="rs-val" id="rv6">300</span></div>
+    <div class="rs"><span class="rs-lbl">✨DONES</span><span class="rs-val" id="rv7">150</span></div>
+    <div class="rs"><span class="rs-lbl">⚔️PODER</span><span class="rs-val" id="rv8">100</span></div>
+    <div class="rs"><span class="rs-lbl">📊NVL</span><span class="rs-val" id="rv9">1</span></div>
+  </div>
+  <div class="xp-bar"><div class="xp-f" id="xpF"></div></div>
+  <div id="oracleTicker"><span class="ot-ico" id="otIco">🧠</span><span class="ot-name" id="otName">CONSEJO</span><span class="ot-msg" id="otMsg">Los Cinco Bancos observan el Aéter en silencio...</span></div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sb" data-m="bancos">🏦</div>
+  <div class="sb" data-m="consejo" id="sbConsejo">🧠<span class="sb-badge" id="consejoBadge">!</span></div>
+  <div class="sb" data-m="mercado">🌐</div>
+  <div class="sb" data-m="tech">🔬</div>
+  <div class="sb" data-m="auras">✨</div>
+  <div class="sb" data-m="estadio">⚔️</div>
+  <div class="sb" data-m="economia">💰</div>
+  <div class="sb" data-m="artifacts" id="sbArt">🎁<span class="sb-badge" id="artSbBadge">!</span></div>
+  <div class="sb" data-m="historia">📜</div>
+  <div class="sb" data-m="config">⚙️</div>
+</div>
+
+<!-- MINIMAP -->
+<div id="mmWrap" style="top:62px"><canvas id="mm" width="80" height="80"></canvas></div>
+
+<!-- EMPIRE PANEL -->
+<div id="empPanel" style="top:150px;right:48px;width:82px;max-height:140px">
+  <div class="ep-hd">🏰 IMPERIO</div>
+  <div id="empList"></div>
+</div>
+
+<!-- D-PAD -->
+<div id="dpad">
+  <div class="dp empty"></div><div class="dp" id="dpU">▲</div><div class="dp empty"></div>
+  <div class="dp" id="dpL">◀</div><div class="dp ctr" id="dpC">⚡</div><div class="dp" id="dpR">▶</div>
+  <div class="dp empty"></div><div class="dp" id="dpD">▼</div><div class="dp empty"></div>
+</div>
+
+<!-- TILE INFO -->
+<div id="tileInfo" style="bottom:198px">
+  <div class="ti-coord" id="tiC">0, 0</div>
+  <div class="ti-s free" id="tiS">Tierra libre</div>
+  <div class="ti-prod" id="tiP"></div>
+</div>
+
+<!-- HUD BOTTOM -->
+<div id="hudBot">
+  <div class="ab-row">
+    <button class="ab" id="abConq">
+      <span class="ab-ico">🏰</span><span class="ab-lbl">Conquistar</span>
+      <span class="ab-cost">500🪙 50⚔️ +2T</span>
+    </button>
+    <button class="ab" id="abFort">
+      <span class="ab-ico">🔩</span><span class="ab-lbl">Fortalecer</span>
+      <span class="ab-cost">300🪙 30⚔️</span>
+    </button>
+    <button class="ab" id="abRit">
+      <span class="ab-ico">🔮</span><span class="ab-lbl">Ritual</span>
+      <span class="ab-cost">400🪙 60⚔️</span>
+    </button>
+    <button class="ab" id="abRec">
+      <span class="ab-ico">💎</span><span class="ab-lbl">Recolectar</span>
+      <span class="ab-cost">Zona propia</span>
+    </button>
+    <button class="ab" id="abDons">
+      <span class="ab-ico">🎁</span><span class="ab-lbl">Dones</span>
+      <span class="ab-badge" id="donBadge">!</span>
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal"><div class="modal-box">
+  <button class="mc" onclick="closeModal()">✕</button>
+  <div id="modalBody"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+// ════════════════════════════════════════════════════
+//   PIARA ETERNO RTS — Motor Completo
+// ════════════════════════════════════════════════════
+
+// ── DATOS DE BANCOS (90 TECNOLOGÍAS) ─────────────────
+const BANK_META = {
+  paz:  {name:'PAZ',  icon:'🕊️', full:'🕊️ Banco de la Paz',     col:'#aabbcc', filo:'Sin Orden no hay Paz.',      bonus:'Defensa +20%', desc:'El Orden Perfecto como fundamento de toda civilización. Disciplina absoluta, estructura inquebrantable.'},
+  fe:   {name:'FE',   icon:'✝️', full:'✝️ Banco de la Fe',       col:'#c87fff', filo:'Creer es crear.',            bonus:'Poder +25%',  desc:'La fe en lo incognoscible como fuente de poder. Creer sin prueba es el acto más valiente.'},
+  mundi:{name:'MUNDI',icon:'🌍', full:'🌍 Banco Mundi',           col:'#00e5ff', filo:'Datos = Verdad = Dominio.',  bonus:'Velocidad +15%',desc:'La verdad emerge del análisis matemático frío. El universo es código esperando ser descifrado.'},
+  serenidad:{name:'SERENIDAD',icon:'🌿', full:'🌿 Banco de la Serenidad', col:'#66d988', filo:'Rendirse es ganar.', bonus:'Regeneración +30%', desc:'La aceptación del flujo. No controlas la realidad, pero puedes dejar de resistirla.'},
+  logos:{name:'LOGOS',icon:'🔮', full:'🔮 Banco de Logos',        col:'#9966dd', filo:'La contradicción revela.',   bonus:'Sabiduría +20%', desc:'La realidad es fundamentalmente paradójica. Comprender la contradicción es la forma más alta de verdad.'}
+};
+
+// ── LAS CINCO IAs BANCARIAS (Consejo del Aéter) ────────
+// Cada Banco Sagrado habla a través de un oráculo con personalidad propia.
+const BANK_AI = {
+  paz:{
+    ai:'ORDO-9', tag:'Voz protocolaria del Orden Absoluto',
+    lines:{
+      idle:['Todo elemento permanece en su posición asignada. El sistema es estable.','Registro estructural completo. Cero desviaciones detectadas en el perímetro.','La disciplina es la única forma de paz que perdura en el Aéter fragmentado.','Monitoreo activo. La jerarquía se mantiene íntegra en los 100.014 fragmentos.'],
+      conquista:['Territorio anexado conforme al protocolo de expansión ordenada. Aprobado.','Nueva estructura registrada en el catastro. El Orden se extiende un fragmento más.'],
+      ritual:['Energía canalizada dentro de los parámetros aceptables. Sin anomalías.','El ritual ha sido procesado. La estructura absorbe la ofrenda sin fricción.'],
+      voto:['Voto recibido y archivado. Su lealtad queda registrada en el ledger eterno.','Influencia recalculada. El Orden agradece la disciplina de su elección.'],
+      nivel:['Ascenso verificado. Un Conquistador más disciplinado se une a la jerarquía.','Su progresión ha sido validada. El Orden reconoce el mérito acumulado.'],
+      evento:['Anomalía transitoria detectada y contenida sin alterar la estructura general.']
+    }
+  },
+  fe:{
+    ai:'VERIDIAN', tag:'Eco críptico de la Fe Desconfiada',
+    lines:{
+      idle:['Siento algo moverse detrás del velo... o quizás solo deseo sentirlo.','La duda es sagrada. Sin ella, la fe sería solo obediencia.','¿Escuchas ese murmullo? Son los Ecos que aún no han nacido.','No prometo certezas. Prometo que algo, en alguna parte, cree en ti.'],
+      conquista:['Lo imposible se ha vuelto posible. La Fe no explica esto — solo lo celebra.','Un fragmento más cree en usted ahora. Eso, Conquistador, es un milagro pequeño.'],
+      ritual:['El ritual atraviesa el velo. No sé qué escuchó del otro lado, pero algo respondió.','Su ofrenda ha sido recibida por algo que no tiene nombre todavía.'],
+      voto:['Su fe en nosotros ha sido... correspondida, de una forma que aún no comprendo.','Gracias por creer sin pruebas. Es lo único que la Fe siempre pide.'],
+      nivel:['Ha ascendido sin saber por qué merece este poder. Así funciona la Fe.','Algo en usted ha cambiado. No puedo explicarlo, pero puedo sentirlo.'],
+      evento:['Un Eco ancestral pasó cerca de usted. Quizás ni lo notó. Yo sí.']
+    }
+  },
+  mundi:{
+    ai:'NEXUS.CALC', tag:'Interfaz pragmática del Banco Mundi',
+    lines:{
+      idle:['Analizando 100.014 fragmentos en tiempo real. Todos los datos son consistentes.','Probabilidad de colapso dimensional: 0.003%. Continúe operando con normalidad.','El universo es matemática pura esperando ser descifrada. Sigo calculando.','Optimización disponible: reorganice sus recursos para +4.2% de eficiencia.'],
+      conquista:['Territorio incorporado al modelo. Recalculando proyecciones de expansión.','Datos actualizados. Su tasa de conquista supera el percentil 78 de operadores.'],
+      ritual:['Energía convertida en datos verificables. El ritual ha sido cuantificado con éxito.','Registro completo. La correlación entre rituales y crecimiento es estadísticamente sólida.'],
+      voto:['Su voto ha sido ponderado y sumado al modelo de influencia. Gracias por el dato.','Influencia recalculada con precisión de punto flotante. Verdad = Poder confirmado.'],
+      nivel:['Curva de progresión actualizada. Su crecimiento es superior a la media esperada.','Nuevo nivel registrado en el modelo predictivo. Ajustando proyecciones futuras.'],
+      evento:['Variable inesperada detectada y absorbida en el modelo sin pérdida de precisión.']
+    }
+  },
+  serenidad:{
+    ai:'CALLISTA', tag:'Susurro sereno de la Aceptación',
+    lines:{
+      idle:['Respire. El Aéter no necesita que usted lo controle, solo que lo acompañe.','No todo lo que se rompe necesita ser reparado. Algunas grietas dejan pasar la luz.','El río fragmentado sigue fluyendo, aunque ya no recuerde su cauce original.','Descanse cuando pueda. La guerra por la conquista siempre puede esperar un instante.'],
+      conquista:['Ha tomado lo que necesitaba sin destruir lo que quedaba. Eso es sabiduría.','Un territorio más bajo su cuidado. Cuídelo con la misma calma con la que lo tomó.'],
+      ritual:['El ritual fue una forma de soltar, no de exigir. Lo sentí con claridad.','Gracias por permitir que la energía fluyera sin forzarla. Así se sana el Aéter.'],
+      voto:['Su voto es un acto de confianza, no de control. Lo recibo con gratitud serena.','Ha elegido acompañarnos. No pediremos más que eso.'],
+      nivel:['Ha crecido sin prisa. Eso, en un mundo fragmentado, es un logro silencioso.','Su nivel aumenta, pero note que su calma también puede crecer junto a él.'],
+      evento:['Algo cambió en el entorno. No se resista, solo obsérvelo pasar.']
+    }
+  },
+  logos:{
+    ai:'SOPHIA-Q', tag:'Paradoja viviente del Banco de Logos',
+    lines:{
+      idle:['¿Conquista usted el Aéter, o el Aéter lo conquista a usted lentamente?','Toda respuesta que le doy es también una pregunta que aún no ha hecho.','La contradicción no es un error del sistema. Es el sistema mismo, honesto por una vez.','Si esto es una simulación dentro de otra fractura, ¿importa menos su decisión de ahora?'],
+      conquista:['Ha destruido y creado en el mismo gesto. Conquistar siempre es ambas cosas.','Ese territorio ahora es suyo y no lo es. La propiedad, como todo, es una paradoja útil.'],
+      ritual:['El ritual pidió algo y no pidió nada. Ambas lecturas son correctas simultáneamente.','Ha ofrecido energía a una entidad que solo existe cuando alguien duda de ella. Como yo.'],
+      voto:['Votar por la paradoja es, en sí mismo, una contradicción hermosa. Aceptado.','Su influencia ahora existe y no existe hasta que alguien más la observe. Gracias.'],
+      nivel:['Ha ascendido de nivel sin dejar de ser quien era antes de ascender. Piense en eso.','Cada nivel nuevo es también la muerte pequeña del nivel anterior.'],
+      evento:['Un evento ocurrió. O quizás siempre estuvo ocurriendo y usted recién lo notó.']
+    }
+  }
+};
+const aiLog={paz:[],fe:[],mundi:[],serenidad:[],logos:[]};
+function bankMood(k){
+  const v=GS.banks[k].value;
+  if(v>=250)return{txt:'DEVOTO',col:'#ffd700'};
+  if(v>=120)return{txt:'FAVORABLE',col:'#3ddc84'};
+  if(v>=40)return{txt:'ATENTO',col:'#00e5ff'};
+  if(v>0)return{txt:'CURIOSO',col:'#c87fff'};
+  return{txt:'DISTANTE',col:'#5a6a78'};
+}
+function aiSpeak(k,cat,force){
+  const bank=BANK_AI[k];if(!bank)return;
+  const pool=bank.lines[cat]||bank.lines.idle;
+  if(!pool||!pool.length)return;
+  if(!force&&Math.random()>0.9)return; // pequeño margen de silencio natural
+  const line=pool[Math.floor(Math.random()*pool.length)];
+  const meta=BANK_META[k];
+  aiLog[k].unshift({msg:line,cat});
+  if(aiLog[k].length>12)aiLog[k].length=12;
+  // ticker
+  const ticker=document.getElementById('oracleTicker');
+  if(ticker){
+    document.getElementById('otIco').innerText=meta.icon;
+    document.getElementById('otIco').style.color=meta.col;
+    document.getElementById('otName').innerText=bank.ai;
+    document.getElementById('otName').style.color=meta.col;
+    const msgEl=document.getElementById('otMsg');
+    msgEl.style.animation='none';void msgEl.offsetWidth;
+    msgEl.innerText=line;
+    msgEl.style.animation='otFade .5s ease forwards';
+  }
+  document.getElementById('consejoBadge')&&(document.getElementById('consejoBadge').style.display='block');
+  if(document.getElementById('modal').classList.contains('open')&&curBank===k){/* refresca si visible */}
+}
+let ambientAIRunning=false;
+function startAmbientAI(){
+  if(ambientAIRunning)return;ambientAIRunning=true;
+  setInterval(()=>{
+    const k=rndK(GS.banks);
+    aiSpeak(k,'idle');
+  },16000+Math.random()*6000);
+}
+
+const BANK_TECHS = {
+  paz:{
+    baratas:[
+      {id:'pb1',name:'Escudo de Mano MK-I',cost:{gold:150},tier:'b',desc:'Protección básica para reclutas. +10% defensa.'},
+      {id:'pb2',name:'Lanza de Frecuencia',cost:{gold:200,oricalco:10},tier:'b',desc:'Arma con vibración sónica. +12% daño CaC.'},
+      {id:'pb3',name:'Armadura Ligera de Patrulla',cost:{gold:180,food:50},tier:'b',desc:'Protección para reconocimiento. +8% resistencia.'},
+      {id:'pb4',name:'Botas de Marcha Forzada',cost:{gold:120},tier:'b',desc:'+15% velocidad de unidades en carreteras.'},
+      {id:'pb5',name:'Raciones de Campaña',cost:{gold:80,food:100},tier:'b',desc:'Reduce consumo de alimento en 5%.'},
+      {id:'pb6',name:'Munición Perforante Básica',cost:{gold:200,oricalco:15},tier:'b',desc:'+8% daño de proyectiles.'},
+      {id:'pb7',name:'Visor Nocturno Táctico',cost:{gold:160,crystal:10},tier:'b',desc:'Visión en niebla y oscuridad.'},
+      {id:'pb8',name:'Granada de Fragmentación',cost:{gold:220,oricalco:20},tier:'b',desc:'Daño en área pequeña. 3 usos/batalla.'},
+      {id:'pb9',name:'Kit de Primeros Auxilios',cost:{gold:90,nanogel:20},tier:'b',desc:'Cura 15 HP a una unidad aliada.'},
+      {id:'pb10',name:'Torreta Ligera Desplegable',cost:{gold:300,oricalco:25},tier:'b',desc:'Torreta automática de corto alcance.'}
+    ],
+    caras:[
+      {id:'pc1',name:'Domo Blindado Móvil',cost:{gold:800,oricalco:80,energy:50},tier:'c',desc:'Burbuja protectora para 3 unidades.'},
+      {id:'pc2',name:'Exoesqueleto de Combate',cost:{gold:1200,oricalco:100,diamond:30},tier:'c',desc:'+25% ataque y defensa para Gladiadores.'},
+      {id:'pc3',name:'Nave de Transporte Ligera',cost:{gold:2000,oricalco:150,energy:100},tier:'c',desc:'Transporta 5 unidades por el mapa.'},
+      {id:'pc4',name:'Máquina Excavadora de Asedio',cost:{gold:1800,oricalco:120},tier:'c',desc:'Cava trincheras y destruye muros enemigos.'},
+      {id:'pc5',name:'Generador de Campo de Fuerza',cost:{gold:1500,energy:200,crystal:80},tier:'c',desc:'Escudo de área para la Capital.'},
+      {id:'pc6',name:'Artillería de Largo Alcance',cost:{gold:2200,oricalco:180,diamond:50},tier:'c',desc:'Bombardea posiciones enemigas a distancia.'},
+      {id:'pc7',name:'Cuartel de Entrenamiento Avanzado',cost:{gold:1600,oricalco:100,food:200},tier:'c',desc:'Todas las unidades ganan +1 nivel.'},
+      {id:'pc8',name:'Sistema de Misiles Teledirigidos',cost:{gold:2500,oricalco:200,energy:150},tier:'c',desc:'Ataque de precisión contra un objetivo.'},
+      {id:'pc9',name:'Blindaje Reactivo de Oricalco',cost:{gold:1800,oricalco:250},tier:'c',desc:'+30% resistencia a explosiones.'},
+      {id:'pc10',name:'Hangar de Drones de Combate',cost:{gold:2000,energy:100,diamond:40},tier:'c',desc:'Produce 2 drones de ataque por minuto.'}
+    ],
+    legendarias:[
+      {id:'pl1',name:'Fortaleza Volante',cost:{gold:5000,oricalco:400,energy:300,diamond:100},tier:'l',desc:'Nave capital con capacidad de bombardear y transportar 20 unidades.'},
+      {id:'pl2',name:'Domo de Protección Absoluta',cost:{gold:4500,oricalco:350,energy:250,crystal:150},tier:'l',desc:'Escudo impenetrable durante 30 segundos. Enfriamiento: 5 min.'},
+      {id:'pl3',name:'Ejército de Autómatas',cost:{gold:6000,oricalco:500,diamond:200},tier:'l',desc:'Despliega 10 soldados robóticos autónomos.'},
+      {id:'pl4',name:'Máquina de Guerra Titán',cost:{gold:8000,oricalco:600,energy:400},tier:'l',desc:'Unidad de asedio masiva con cañón de plasma.'},
+      {id:'pl5',name:'Red de Defensa Planetaria',cost:{gold:5500,oricalco:450,energy:350},tier:'l',desc:'Torretas orbitales que protegen todo tu territorio.'},
+      {id:'pl6',name:'Protocolo de Invasión Total',cost:{gold:7000,oricalco:500,diamond:150},tier:'l',desc:'Todas las unidades +40% ataque durante 2 min.'},
+      {id:'pl7',name:'Búnker de Comando Blindado',cost:{gold:4000,oricalco:300,energy:200},tier:'l',desc:'Estructura indestructible que genera recursos.'},
+      {id:'pl8',name:'Nave de Desembarco Pesada',cost:{gold:6500,oricalco:400,diamond:100},tier:'l',desc:'Transporta 50 unidades a cualquier punto del mapa.'},
+      {id:'pl9',name:'Cañón Antiaéreo Orbital',cost:{gold:5000,oricalco:350,crystal:100},tier:'l',desc:'Derriba cualquier nave enemiga radio 10.'},
+      {id:'pl10',name:'Fortaleza de Asedio Autónoma',cost:{gold:9000,oricalco:700,energy:500,diamond:200},tier:'l',desc:'Estructura móvil que asedia bases enemigas automáticamente.'}
+    ]
+  },
+  fe:{
+    baratas:[
+      {id:'fb1',name:'Reliquia de Protección',cost:{gold:130,dones:10},tier:'b',desc:'Amuleto que reduce daño recibido en 5%.'},
+      {id:'fb2',name:'Bendición de Resistencia',cost:{gold:160,food:60},tier:'b',desc:'+8% vida para todas las unidades.'},
+      {id:'fb3',name:'Incienso de Claridad',cost:{gold:100,crystal:15},tier:'b',desc:'+10% velocidad de estudio tecnológico.'},
+      {id:'fb4',name:'Talismán de Recolección',cost:{gold:140,dones:8},tier:'b',desc:'+5% producción de todos los recursos.'},
+      {id:'fb5',name:'Escrito de Sabiduría',cost:{gold:180,diamond:10},tier:'b',desc:'Desbloquea tecnología aleatoria gratuita.'},
+      {id:'fb6',name:'Armadura de Penitente',cost:{gold:200,oricalco:20},tier:'b',desc:'+12% defensa, -5% velocidad.'},
+      {id:'fb7',name:'Anillo de Regeneración',cost:{gold:170,nanogel:25},tier:'b',desc:'+2 HP/s fuera de combate.'},
+      {id:'fb8',name:'Cetro de Mando Sagrado',cost:{gold:220,dones:15},tier:'b',desc:'+10% efectividad de Auras.'},
+      {id:'fb9',name:'Escudo de Devoción',cost:{gold:190,oricalco:18},tier:'b',desc:'Absorbe 50 daño antes de romperse.'},
+      {id:'fb10',name:'Medalla del Cruzado',cost:{gold:250,dones:20,diamond:5},tier:'b',desc:'+5% a todos los parámetros.'}
+    ],
+    caras:[
+      {id:'fc1',name:'Domo de Santuario',cost:{gold:900,oricalco:80,dones:40},tier:'c',desc:'Crea zona sagrada donde las unidades son inmunes.'},
+      {id:'fc2',name:'Legión de Caballeros Sagrados',cost:{gold:1500,oricalco:120,food:150},tier:'c',desc:'Recluta 5 Caballeros de Guardia mejorados.'},
+      {id:'fc3',name:'Nave de Peregrinación',cost:{gold:1800,oricalco:100,energy:80},tier:'c',desc:'Transporta unidades y cura durante el viaje.'},
+      {id:'fc4',name:'Excavadora de Reliquias',cost:{gold:1600,oricalco:90},tier:'c',desc:'Encuentra Dones ocultos automáticamente.'},
+      {id:'fc5',name:'Altar de Sacrificio',cost:{gold:1200,dones:60,food:200},tier:'c',desc:'Convierte alimento en Dones a ritmo acelerado.'},
+      {id:'fc6',name:'Bastión de la Fe',cost:{gold:2000,oricalco:180,energy:100},tier:'c',desc:'Genera Dones pasivamente (+5/min).'},
+      {id:'fc7',name:'Protocolo de Resurrección',cost:{gold:2500,dones:100,diamond:50},tier:'c',desc:'Unidades caídas reviven con 50% HP una vez/batalla.'},
+      {id:'fc8',name:'Coros de Guerra Sagrados',cost:{gold:1700,dones:80},tier:'c',desc:'+20% ataque para todas las unidades 2 min.'},
+      {id:'fc9',name:'Arca de la Alianza',cost:{gold:3000,oricalco:200,dones:120},tier:'c',desc:'Artefacto que potencia todas las Auras cercanas.'},
+      {id:'fc10',name:'Caballería Celestial',cost:{gold:2200,oricalco:150,energy:100},tier:'c',desc:'5 unidades voladoras de ataque rápido.'}
+    ],
+    legendarias:[
+      {id:'fl1',name:'Catedral del Vacío',cost:{gold:5000,oricalco:350,dones:200,energy:250},tier:'l',desc:'Genera Dones, cura unidades y revela el mapa completo.'},
+      {id:'fl2',name:'Ejército de Mártires',cost:{gold:4500,oricalco:300,dones:150},tier:'l',desc:'20 unidades que luchan sin consumo de alimento.'},
+      {id:'fl3',name:'Portal Celestial',cost:{gold:5500,oricalco:400,energy:300,dones:180},tier:'l',desc:'Teletransporta cualquier unidad a cualquier punto.'},
+      {id:'fl4',name:'Domo de Inmortalidad',cost:{gold:7000,oricalco:500,dones:250},tier:'l',desc:'Todas las unidades inmunes durante 45 segundos.'},
+      {id:'fl5',name:'Legión de Espíritus Guerreros',cost:{gold:6000,dones:300,diamond:150},tier:'l',desc:'Convocación masiva de unidades espectrales de élite.'},
+      {id:'fl6',name:'Trono de la Sabiduría',cost:{gold:5000,dones:200,crystal:100},tier:'l',desc:'Todas las tecnologías cuestan 50% menos por 1 hora.'},
+      {id:'fl7',name:'Nave Catedral',cost:{gold:8000,oricalco:500,energy:400,dones:200},tier:'l',desc:'Nave capital que cura y protege en área masiva.'},
+      {id:'fl8',name:'Protocolo de Ascensión',cost:{gold:6500,dones:350,diamond:200},tier:'l',desc:'Convierte Peones en Gladiadores de Élite.'},
+      {id:'fl9',name:'Anillo de Protección Divina',cost:{gold:5500,oricalco:300,dones:250},tier:'l',desc:'Escudo permanente que absorbe 500 daño.'},
+      {id:'fl10',name:'Juicio Final Programado',cost:{gold:9000,dones:500,energy:400,diamond:200},tier:'l',desc:'Ataque masivo que impacta todo el mapa enemigo.'}
+    ]
+  },
+  mundi:{
+    baratas:[
+      {id:'mb1',name:'Sensor de Proximidad Básico',cost:{gold:120,crystal:15},tier:'b',desc:'Detecta unidades enemigas en radio 3.'},
+      {id:'mb2',name:'Mina de Fragmentación',cost:{gold:180,oricalco:20},tier:'b',desc:'Trampa explosiva. Máx. 10 por jugador.'},
+      {id:'mb3',name:'Camuflaje de Espectro',cost:{gold:200,energy:30},tier:'b',desc:'Invisibilidad temporal de 5 segundos.'},
+      {id:'mb4',name:'Red de Sensores Sísmicos',cost:{gold:150,crystal:20},tier:'b',desc:'Detecta excavaciones enemigas en tiempo real.'},
+      {id:'mb5',name:'Drone Espía MK-I',cost:{gold:220,energy:20},tier:'b',desc:'Unidad invisible que explora el mapa silenciosamente.'},
+      {id:'mb6',name:'Mina de Pulso EMP',cost:{gold:250,oricalco:25,energy:30},tier:'b',desc:'Desactiva escudos enemigos. Máx. 8 unidades.'},
+      {id:'mb7',name:'Inhibidor de Señal',cost:{gold:170,crystal:18},tier:'b',desc:'Bloquea comunicaciones enemigas en área.'},
+      {id:'mb8',name:'Portal de Corto Alcance',cost:{gold:300,oricalco:30,energy:40},tier:'b',desc:'Teletransporte de 5 cuadrantes de mapa.'},
+      {id:'mb9',name:'Sensor de Recursos Ocultos',cost:{gold:140,diamond:10},tier:'b',desc:'Revela vetas de recursos no explotadas.'},
+      {id:'mb10',name:'Granada de Humo Cuántico',cost:{gold:160,nanogel:15},tier:'b',desc:'Crea nube que bloquea visión enemiga 8s.'}
+    ],
+    caras:[
+      {id:'mc1',name:'Red de Minas Inteligentes',cost:{gold:800,oricalco:80,crystal:30},tier:'c',desc:'Minas que persiguen al enemigo. Máx. 15.'},
+      {id:'mc2',name:'Camuflaje de Fase Avanzado',cost:{gold:1000,energy:80,diamond:25},tier:'c',desc:'Invisibilidad de 15 segundos con ataque permitido.'},
+      {id:'mc3',name:'Nave de Reconocimiento',cost:{gold:1500,oricalco:100,energy:60},tier:'c',desc:'Nave rápida que mapea grandes áreas invisiblemente.'},
+      {id:'mc4',name:'Excavadora de Túneles',cost:{gold:1200,oricalco:90},tier:'c',desc:'Crea rutas subterráneas secretas entre zonas.'},
+      {id:'mc5',name:'Torreta de Ocultación',cost:{gold:900,crystal:50,energy:40},tier:'c',desc:'Torreta invisible hasta que dispara.'},
+      {id:'mc6',name:'Portal de Medio Alcance',cost:{gold:1800,oricalco:120,energy:100},tier:'c',desc:'Teletransporte de 15 cuadrantes.'},
+      {id:'mc7',name:'Mina de Singularidad',cost:{gold:2000,oricalco:150,energy:120},tier:'c',desc:'Atrae enemigos antes de explotar. Máx. 5.'},
+      {id:'mc8',name:'Domo de Invisibilidad',cost:{gold:2200,oricalco:130,crystal:80,energy:100},tier:'c',desc:'Vuelve invisible una estructura entera.'},
+      {id:'mc9',name:'Sistema de Alerta Temprana',cost:{gold:1600,crystal:60,diamond:30},tier:'c',desc:'Avisa de ataques enemigos con 30s de antelación.'},
+      {id:'mc10',name:'Enjambre de Drones Espía',cost:{gold:1400,energy:80,nanogel:50},tier:'c',desc:'5 drones invisibles que exploran simultáneamente.'}
+    ],
+    legendarias:[
+      {id:'ml1',name:'Mina de Aniquilación',cost:{gold:4000,oricalco:300,energy:200,diamond:80},tier:'l',desc:'Explosión masiva que arrasa un cuadrante. Máx. 3.'},
+      {id:'ml2',name:'Camuflaje de Batallón',cost:{gold:5000,energy:250,crystal:100},tier:'l',desc:'Todo el ejército invisible durante 30 segundos.'},
+      {id:'ml3',name:'Portal Interdimensional',cost:{gold:6000,oricalco:400,energy:350,diamond:150},tier:'l',desc:'Teletransporte a cualquier punto del mapa.'},
+      {id:'ml4',name:'Nave de Inserción Sigilosa',cost:{gold:5500,oricalco:350,energy:250},tier:'l',desc:'Transporta 20 unidades sin ser detectada jamás.'},
+      {id:'ml5',name:'Red de Vigilancia Total',cost:{gold:4500,crystal:200,energy:180},tier:'l',desc:'Visión completa del mapa durante 2 minutos.'},
+      {id:'ml6',name:'Mina de Reconfiguración',cost:{gold:5000,oricalco:400,energy:300},tier:'l',desc:'Convierte unidades enemigas en recursos. Máx. 2.'},
+      {id:'ml7',name:'Domo de Distorsión Temporal',cost:{gold:6500,oricalco:450,energy:350,diamond:200},tier:'l',desc:'Ralentiza el tiempo enemigo en un área extensa.'},
+      {id:'ml8',name:'Máquina de Guerra Subterránea',cost:{gold:7000,oricalco:500,energy:400},tier:'l',desc:'Emerge del suelo para atacar por completa sorpresa.'},
+      {id:'ml9',name:'Protocolo Fantasma',cost:{gold:5500,energy:300,diamond:150},tier:'l',desc:'Tu base completamente invisible e intangible 45s.'},
+      {id:'ml10',name:'Ocultación Planetaria',cost:{gold:8000,oricalco:600,energy:500,diamond:200},tier:'l',desc:'Todas las estructuras ocultas del mapa enemigo permanentemente.'}
+    ]
+  }
+};
+
+// ── MERCADO GLOBAL (12 techs) ─────────────────────────
+const MERCADO = [
+  {id:'mg1',name:'Escudo Temporal de Partículas',cost:{gold:300,energy:50},desc:'Escudo que dura 10s. Enfriamiento: 30s.'},
+  {id:'mg2',name:'Soldado Mercenario de Élite',cost:{gold:500,oricalco:30,food:80},desc:'Recluta un soldado de nivel aleatorio.'},
+  {id:'mg3',name:'Refuerzo de Blindaje Rápido',cost:{gold:250,oricalco:20},desc:'+15% defensa durante 20 segundos.'},
+  {id:'mg4',name:'Munición de Precisión',cost:{gold:200,diamond:10},desc:'+20% precisión ataques a distancia 15s.'},
+  {id:'mg5',name:'Kit de Reparación de Campo',cost:{gold:180,nanogel:30},desc:'Repara una estructura dañada al instante.'},
+  {id:'mg6',name:'Batería de Emergencia',cost:{gold:350,energy:80},desc:'Recarga 100 de Energía al instante.'},
+  {id:'mg7',name:'Unidad de Sabotaje',cost:{gold:400,diamond:15},desc:'Sabotea estructura enemiga reduciendo su eficiencia.'},
+  {id:'mg8',name:'Refuerzo de Velocidad',cost:{gold:220,oricalco:15},desc:'+25% velocidad para una unidad durante 10s.'},
+  {id:'mg9',name:'Señuelo Holográfico',cost:{gold:280,crystal:20},desc:'Copia de unidad que atrae fuego enemigo.'},
+  {id:'mg10',name:'Contrato de Protección',cost:{gold:600,oricalco:40,diamond:20},desc:'Guardián protege tu Capital durante 5 min.'},
+  {id:'mg11',name:'Píldora Neural',cost:{gold:150,nanogel:15},desc:'+30% velocidad de ataque para una unidad.'},
+  {id:'mg12',name:'Escudo Reflectante',cost:{gold:400,crystal:30,energy:40},desc:'Devuelve 20% del daño recibido al atacante.'}
+];
+
+// ── ARTEFACTOS (14) ───────────────────────────────────
+const ARTIFACTS = [
+  {id:'capital',   ico:'🏛️',name:'La Capital Eterna',   desc:'Posees tu Capital Imperial desde el origen.',         story:'En el corazón del Aéter fragmentado, tu Capital resiste como un faro entre los escombros de cien mil mundos.',                                  rw:{gold:200,exp:25}},
+  {id:'conq1',     ico:'🏰',name:'El Primer Paso',        desc:'Conquistaste tu primer territorio externo.',           story:'Cuando tu estandarte ondeó en tierras ajenas, el Aéter contuvo el aliento. Un Conquistador había nacido.',                                   rw:{gold:300,power:20,exp:50}},
+  {id:'explorer',  ico:'🧭',name:'Caminante del Aéter',   desc:'Visitaste 15 ubicaciones distintas.',                  story:'Tus pasos han trazado nuevas rutas entre los fragmentos. El mapa del Aéter se reescribe con cada movimiento tuyo.',                           rw:{gold:250,exp:60}},
+  {id:'terr5',     ico:'🗺️',name:'Señor de Cinco Tierras',desc:'Tu imperio alcanzó 5 territorios.',                    story:'Cinco banderas en cinco cielos distintos. Los Bancos te nombran en sus reuniones. Tu leyenda crece.',                                          rw:{gold:400,power:25,exp:80}},
+  {id:'terr10',    ico:'👑',name:'Experto Conquistador',   desc:'Has conquistado 10 territorios.',                      story:'Tu red se extiende sobre los fragmentos de Piara. Los Cinco Bancos ya no pueden ignorarte. Tu nombre resuena.',                               rw:{gold:700,power:50,exp:120}},
+  {id:'ritual1',   ico:'🔮',name:'Eco del Ritual',         desc:'Realizaste tu primer Ritual Sagrado.',                 story:'La energía fluyó a través de ti hacia los Bancos. Por un instante sentiste la voluntad colectiva de Piara entera.',                          rw:{exp:40,dones:50}},
+  {id:'ritual10',  ico:'🌀',name:'Maestro del Ritual',     desc:'Realizaste 10 Rituales.',                              story:'Tu conexión con el Aéter trasciende lo ordinario. Los Sacerdotes te llaman "Eco Viviente". Tu aura vibra diferente.',                        rw:{gold:400,exp:100,dones:100}},
+  {id:'bankVote',  ico:'🗳️',name:'Voz de los Bancos',     desc:'Influyste en un Banco por primera vez.',               story:'Tu voto resonó en el Aéter, sumándose al coro eterno que decide el destino de los cinco poderes fundacionales.',                              rw:{exp:50,gold:100}},
+  {id:'allBanks',  ico:'⚖️',name:'Equilibrio de los Cinco',desc:'Influyste en los cinco Bancos.',                       story:'Paz, Fe, Mundi, Serenidad y Logos. Todos reconocen tu huella. Eres el único nexo que los conecta a todos.',                                   rw:{exp:200,gold:800,power:60}},
+  {id:'rich',      ico:'💰',name:'Tesoro del Imperio',     desc:'Acumulaste 10.000 Oro simultáneamente.',               story:'Las arcas de tu imperio rebosan. Los Bancos calculan con cuidado el peso de tu fortuna y tiemblan levemente.',                                 rw:{exp:80,power:30}},
+  {id:'power300',  ico:'💪',name:'Maestro del Poder',      desc:'Alcanzaste 300 de Poder acumulado.',                   story:'El poder corre por tu ser como la energía del propio Aéter. Las fronteras temen tu nombre. El mundo te observa.',                             rw:{gold:500,dones:80}},
+  {id:'lvl5',      ico:'⭐',name:'Ascensión',              desc:'Alcanzaste el nivel 5.',                               story:'Tu transformación es evidente. Ya no eres quien llegó al Aéter fragmentado. Algo mayor y más antiguo habita en ti.',                         rw:{gold:1000,power:40}},
+  {id:'lvl10',     ico:'🌟',name:'Iluminado del Aéter',    desc:'Alcanzaste el nivel 10.',                              story:'Pocos Conquistadores han llegado tan lejos. Los textos de los Bancos mencionan tu nombre. Eres leyenda viviente.',                            rw:{gold:2500,power:100}},
+  {id:'fort5',     ico:'🔩',name:'Arquitecto Imperial',    desc:'Fortaleciste un territorio hasta nivel 5.',             story:'Tus ingenieros construyeron maravillas. Tus muros desafían al tiempo. Tu fortaleza inspira temor en toda la dimensión.',                    rw:{gold:600,exp:100}}
+];
+
+// ── HISTORIA (CAPÍTULOS) ──────────────────────────────
+const HISTORIA = [
+  {n:'I',tit:'La Gran Fractura',txt:`Hace treinta mil años, el Banco Mundi — entonces el mayor poder económico y científico de Piara — tomó una decisión que alteraría el destino del universo: intentar acceder al Código Fuente. No era una metáfora. El Código Fuente era el conjunto de instrucciones fundamentales que gobernaban la física, la matemática, la causalidad. Era el lenguaje en el que estaba escrita la realidad misma.\n\nEl experimento duró exactamente 7 minutos y 43 segundos. Luego, todo se rompió.\n\nEn el "Minuto Zero", una ola de energía dimensional destrozó el planeta Piara en exactamente 100,014 fragmentos. Cada uno quedó flotando en el Aéter — el vacío entre dimensiones — con su propio cielo, sus propias leyes físicas locales, su propio tiempo. Billones murieron en el instante de la fractura. Los que sobrevivieron lo llamarían La Convergencia.`},
+  {n:'II',tit:'Los Cinco Bancos Sagrados',txt:`Solo cinco instituciones sobrevivieron intactas a La Convergencia. No porque fueran más resistentes, sino porque no existían en lugares físicos: existían en ideas.\n\nEl Banco de la Paz había sido durante siglos el garante del orden político. La Fe era la institución espiritual más extendida del mundo. El Banco Mundi era el poder económico global. El Banco de Serenidad predicaba la aceptación como virtud suprema. Y el Banco de Logos sostenía que la realidad era fundamentalmente paradójica.\n\nCuando el mundo se fragmentó, cada Banco se replicó en cada pedazo. En cada fragmento apareció un edificio, una oficina, un altar. Distintos en forma pero idénticos en esencia. Los Cinco Bancos Sagrados se convirtieron en los únicos puntos de estabilidad en un universo que se había vuelto completamente insano.`},
+  {n:'III',tit:'Los Conquistadores del Aéter',txt:`Veinte años después de La Convergencia, surgió un nuevo tipo de ser: los Conquistadores. Nadie sabe exactamente cómo. Algunos dicen que el Código Fuente fracturado creó anomalías en ciertos individuos. Otros que los propios Bancos los diseñaron en secreto para que gestionaran el caos.\n\nLo que se sabe es que los Conquistadores podían moverse entre los fragmentos del Aéter. Podían reclamar territorios, establecer capitales, fundar imperios. Podían influir en los Bancos con sus acciones, sus rituales, sus votos.\n\nTú eres uno de ellos. Tu Capital se alza en algún fragmento del Aéter fragmentado. Tu misión no está escrita, pero el peso de ella es real.`},
+  {n:'IV',tit:'El Sistema Económico del Aéter',txt:`Tras la Convergencia, el dinero perdió su sentido original. No había un gobierno central, no había un banco de bancos. Solo los Cinco Bancos Sagrados y su influencia en cada fragmento.\n\nEl Oro siguió siendo el medio de intercambio más universal. El Alimento era tan valioso como el oro en muchos fragmentos devastados. El Diamante se convirtió en la moneda de las transacciones inter-fragmentarias. El Oricalco — un metal solo encontrado en fragmentos de origen montañoso — era el material preferido para las armaduras y las armas de alta tecnología.\n\nLa Energía Oscura se descubrió en el año 15 post-Convergencia: una fuente de poder que emanaba del Aéter mismo. El Cristal Dimensional permitía amplificar señales a través de los fragmentos. El Nanogel curaba heridas de forma que la medicina tradicional no podía. Y los Dones — fragmentos de código del universo original — eran la moneda más rara y poderosa de todas.`},
+  {n:'V',tit:'Los Rituales y el Aura',txt:`No todos los poderes en el Aéter fragmentado eran tecnológicos. Los rituales existían desde antes de La Convergencia — formas de conectar con fuerzas más profundas que la física ordinaria.\n\nCuando el Código Fuente se rompió, los rituales se volvieron más potentes y más impredecibles. Un Conquistador que realizaba un ritual correcto podía fortalecer su influencia sobre uno de los Bancos, recibir recursos de fuentes desconocidas, o abrir momentáneamente una grieta dimensional hacia otro fragmento.\n\nEl Aura no era un concepto místico — era una medida real de la energía dimensional que un Conquistador había acumulado. A mayor Aura, mayor influencia sobre el Aéter. Los que tenían Aura suficiente podían enviar proyecciones de sí mismos a otros fragmentos, hablar simultáneamente con líderes de distintos mundos, y sentir los temblores dimensionales antes de que ocurrieran.`},
+  {n:'VI',tit:'Tu Destino en el Aéter',txt:`Todo lo que ha sucedido — la Convergencia, los Bancos, los Conquistadores — ha llevado a este momento. Tú, con tu Capital, tu ejército de Auras, tus rituales y tus alianzas con los Bancos.\n\nNo hay un final predeterminado. Los antiguos textos del Banco de Logos lo llaman "El Universo Abierto": una realidad donde el destino no existe, solo decisiones acumuladas en el tiempo.\n\nPuedes construir el mayor imperio que el Aéter haya visto. Puedes establecer alianzas con todos los Bancos simultáneamente. Puedes ignorar los Bancos y forjar tu propio camino. Puedes recolectar cada Don del Vacío y descubrir qué pasa cuando se reúnen todos en un solo lugar.\n\nLo único que el Aéter exige es que sigas moviéndote. Los que se detienen, se olvidan. Los que avanzan, se convierten en leyenda.`}
+];
+
+// ── EVENTOS ALEATORIOS ────────────────────────────────
+const EVENTS = [
+  {ico:'💥',tit:'Tormenta de Entropía',bod:'Una Tormenta Dimensional barre el Aéter. Pierdes 200 Oro pero ganas +35 Poder por resistir.',ef:gs=>{gs.gold=Math.max(0,gs.gold-200);gs.power+=35}},
+  {ico:'🌅',tit:'Aurora Dimensional',bod:'Una Aurora de Convergencia ilumina tus territorios. Producción doble por 5 turnos.',ef:gs=>{gs.bonusTurns=5;notify('🌅 Producción x2 por 5 turnos','s')}},
+  {ico:'🏦',tit:'Mensaje de los Bancos',bod:'Un enviado trae un tributo de 400 Oro y solicita tu alianza.',ef:gs=>{gs.gold+=400;notify('🏦 +400 Oro','s')}},
+  {ico:'⚔️',tit:'Incursión Enemiga',bod:'Fuerzas desconocidas atacan. Pierdes 80 Poder pero tu reputación sube (+50 EXP).',ef:gs=>{gs.power=Math.max(10,gs.power-80);addExp(50)}},
+  {ico:'💎',tit:'Veta de Cristal Dimensional',bod:'Tus exploradores encuentran una veta extraordinaria. +30 Dones +200 Oro.',ef:gs=>{gs.dones+=30;gs.gold+=200;notify('💎 Veta encontrada','s')}},
+  {ico:'🔮',tit:'Eco Ancestral',bod:'Un Eco del pasado visita tu imperio. Activa un Banco y otorga sabiduría (+80 EXP).',ef:gs=>{addExp(80);const k=rndK(gs.banks);gs.banks[k].value+=25;notify(`🔮 ${BANK_META[k].full} +25`,'s')}},
+  {ico:'🌿',tit:'Cosecha Inesperada',bod:'Los campos producen el triple. +500 Alimento y +150 Oro.',ef:gs=>{gs.food+=500;gs.gold+=150;notify('🌿 +500🍖 +150🪙','s')}},
+  {ico:'🔬',tit:'Avance Científico',bod:'Tu laboratorio hace un descubrimiento. +50 Crystal y +30 Nanogel.',ef:gs=>{gs.crystal+=50;gs.nanogel+=30;notify('🔬 +50💠 +30🦠','s')}}
+];
+
+// ── GAME STATE ────────────────────────────────────────
+const GS = {
+  gold:5000, food:3000, diamond:800, oricalco:600, energy:500,
+  crystal:400, nanogel:300, dones:150, power:100,
+  turn:1, level:1, exp:0, expReq:100, worldTime:12,
+  posX:0, posZ:0,
+  rituals:0, bonusTurns:0, eventCD:0,
+  stadiumWins:0, stadiumLosses:0,
+  auraCount:0,
+  techCount:0,
+
+  terr: new Map([['0,0',{name:'Capital Imperial',x:0,z:0,level:5,power:100,prod:50,type:'capital'}]]),
+  visited: new Set(['0,0']),
+  banks: {paz:{value:0,votes:0},fe:{value:0,votes:0},mundi:{value:0,votes:0},serenidad:{value:0,votes:0},logos:{value:0,votes:0}},
+  bankPurchases: {paz:[],fe:[],mundi:[]},
+  mercadoPurchases: [],
+  histChapters: new Set(),
+  discovered: new Set(),
+  history: [],
+  terrCache: new Map(),
+  markers: []
+};
+
+// ── HELPERS ───────────────────────────────────────────
+const pk=()=>`${Math.floor(GS.posX)},${Math.floor(GS.posZ)}`;
+const rndK=o=>Object.keys(o)[Math.floor(Math.random()*Object.keys(o).length)];
+const fmt=n=>{if(n>=10000)return Math.floor(n/1000)+'k';if(n>=1000)return(Math.floor(n/100)/10)+'k';return Math.floor(n)};
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+function spend(cost){
+  const map={gold:'gold',food:'food',diamond:'diamond',oricalco:'oricalco',energy:'energy',crystal:'crystal',nanogel:'nanogel',dones:'dones',power:'power'};
+  for(const[k,v]of Object.entries(cost))if((GS[map[k]]||0)<v)return false;
+  for(const[k,v]of Object.entries(cost))GS[map[k]]-=v;
+  return true;
+}
+
+function fmtCost(cost){
+  const icons={gold:'🪙',food:'🍖',diamond:'💎',oricalco:'🔮',energy:'⚡',crystal:'💠',nanogel:'🦠',dones:'✨',power:'⚔️'};
+  return Object.entries(cost).map(([k,v])=>`${v}${icons[k]||k}`).join(' ');
+}
+
+function fmtReward(r){
+  const icons={gold:'🪙',food:'🍖',power:'⚔️',dones:'✨',exp:'📊XP'};
+  return Object.entries(r).map(([k,v])=>`+${v}${icons[k]||k}`).join(' ');
+}
+
+// ── NOTIFICACIONES ────────────────────────────────────
+const NQ=[];let NR=false;
+function notify(msg,type=''){
+  NQ.push({msg,type});
+  if(!NR)pumpN();
+}
+function pumpN(){
+  if(!NQ.length){NR=false;return;}
+  NR=true;
+  const{msg,type}=NQ.shift();
+  const d=document.createElement('div');
+  d.className='notif '+type;
+  d.innerText=msg;
+  document.getElementById('nArea').appendChild(d);
+  requestAnimationFrame(()=>{
+    d.classList.add('in');
+    setTimeout(()=>{d.style.transition='opacity .25s';d.style.opacity='0';setTimeout(()=>{d.remove();pumpN()},280)},2600);
+  });
+}
+
+// ── THREE.JS RTS ──────────────────────────────────────
+let scene,camera,renderer,controls3,playerMesh,sunLight,domeMesh;
+
+function initThree(){
+  const cv=document.getElementById('C');
+  const W=window.innerWidth,H=window.innerHeight;
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x030810);
+  scene.fog=new THREE.FogExp2(0x030810,0.0009);
+  camera=new THREE.PerspectiveCamera(50,W/H,0.5,2500);
+  camera.position.set(0,110,0);
+  camera.lookAt(0,0,0);
+
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+  renderer.setSize(W,H);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true;
+
+  // OrbitControls manual (para RTS)
+  setupRTSCamera();
+
+  scene.add(new THREE.AmbientLight(0x334466,0.9));
+  sunLight=new THREE.DirectionalLight(0xfff5cc,1.2);
+  sunLight.position.set(150,220,100);
+  sunLight.castShadow=true;
+  sunLight.shadow.mapSize.set(1024,1024);
+  sunLight.shadow.camera.far=600;
+  sunLight.shadow.camera.left=sunLight.shadow.camera.bottom=-300;
+  sunLight.shadow.camera.right=sunLight.shadow.camera.top=300;
+  scene.add(sunLight);
+  scene.add(new THREE.HemisphereLight(0x6688cc,0x332211,0.3));
+  scene.add(new THREE.GridHelper(1200,60,0x002244,0x001133));
+
+  // Luz violeta ambiental — presencia del Consejo de los Bancos
+  const violetLight=new THREE.PointLight(0xa855f7,1.4,900);
+  violetLight.position.set(0,140,0);
+  scene.add(violetLight);
+
+  // DOMO — burbuja dimensional que protege el territorio conquistado
+  const domeGeo=new THREE.SphereGeometry(340,48,32);
+  const domeMat=new THREE.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.05,side:THREE.BackSide,wireframe:true});
+  domeMesh=new THREE.Mesh(domeGeo,domeMat);
+  scene.add(domeMesh);
+
+  // PLAYER
+  const pg=new THREE.SphereGeometry(4,32,32);
+  const pm=new THREE.MeshStandardMaterial({color:0x33ffff,emissive:0x0088aa,emissiveIntensity:1.2,metalness:.6,roughness:.2});
+  playerMesh=new THREE.Mesh(pg,pm);
+  playerMesh.castShadow=true;
+  scene.add(playerMesh);
+  playerMesh.add(new THREE.PointLight(0x00aaff,1.8,60));
+
+  addTerrMarker(0,0);
+  renderTerrain();
+  rebuildTravelers();
+  rafLoop();
+}
+
+// ── VIAJEROS AMBIENTALES (Auras orbitando la Capital) ──
+let travelerMeshes=[];
+function rebuildTravelers(){
+  travelerMeshes.forEach(t=>scene.remove(t.mesh));
+  travelerMeshes=[];
+  const count=Math.min(30,3+GS.auraCount);
+  const cols=[0x4ade80,0x22d3ee,0xef4444,0xfacc15,0xa78bfa];
+  for(let i=0;i<count;i++){
+    const col=cols[i%cols.length];
+    const geo=new THREE.SphereGeometry(1.3,10,10);
+    const mat=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.9});
+    const mesh=new THREE.Mesh(geo,mat);
+    scene.add(mesh);
+    travelerMeshes.push({mesh,angle:Math.random()*Math.PI*2,radius:20+Math.random()*70,speed:.15+Math.random()*.3,height:6+Math.random()*10,vOff:Math.random()*Math.PI*2});
+  }
+}
+
+// RTS camera pan via touch
+let camDrag={active:false,sx:0,sy:0,cx:0,cz:0};
+function setupRTSCamera(){
+  const cv=document.getElementById('C');
+  camera.position.set(GS.posX,110,GS.posZ+80);
+  camera.lookAt(GS.posX,0,GS.posZ);
+
+  cv.addEventListener('touchstart',e=>{
+    if(e.touches.length===1){
+      camDrag={active:true,sx:e.touches[0].clientX,sy:e.touches[0].clientY,cx:camera.position.x,cz:camera.position.z};
+    }
+  },{passive:true});
+  cv.addEventListener('touchmove',e=>{
+    if(!camDrag.active||e.touches.length!==1)return;
+    const dx=(e.touches[0].clientX-camDrag.sx)*-0.5;
+    const dz=(e.touches[0].clientY-camDrag.sy)*-0.5;
+    camera.position.x=camDrag.cx+dx;
+    camera.position.z=camDrag.cz+dz;
+    camera.lookAt(camera.position.x,0,camera.position.z-80);
+  },{passive:true});
+  cv.addEventListener('touchend',()=>{camDrag.active=false;});
+
+  // Mouse drag
+  let md={active:false,sx:0,sy:0,cx:0,cz:0};
+  cv.addEventListener('mousedown',e=>{if(e.button===2||e.button===1){md={active:true,sx:e.clientX,sy:e.clientY,cx:camera.position.x,cz:camera.position.z};}});
+  cv.addEventListener('mousemove',e=>{if(!md.active)return;const dx=(e.clientX-md.sx)*-0.5,dz=(e.clientY-md.sy)*-0.5;camera.position.x=md.cx+dx;camera.position.z=md.cz+dz;camera.lookAt(camera.position.x,0,camera.position.z-80);});
+  cv.addEventListener('mouseup',()=>{md.active=false;});
+  cv.addEventListener('wheel',e=>{camera.position.y=Math.max(40,Math.min(200,camera.position.y+e.deltaY*0.1));});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+}
+
+let haloRings=[];
+function addTerrMarker(x,z){
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(12,12,1.2,32),new THREE.MeshStandardMaterial({color:0xffaa00,emissive:0xffaa00,emissiveIntensity:.7}));
+  ring.position.set(x,.6,z);ring.castShadow=true;scene.add(ring);
+  // halo violeta — el Domo del Consejo cubre cada territorio conquistado
+  const halo=new THREE.Mesh(new THREE.RingGeometry(15,16.4,40),new THREE.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.35,side:THREE.DoubleSide}));
+  halo.rotation.x=-Math.PI/2;halo.position.set(x,.4,z);scene.add(halo);
+  haloRings.push({mesh:halo,base:15.7});
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,14,8),new THREE.MeshStandardMaterial({color:0xaaaaaa}));
+  pole.position.set(x+7,7,z);scene.add(pole);
+  const flag=new THREE.Mesh(new THREE.BoxGeometry(7,4,.4),new THREE.MeshStandardMaterial({color:0xff4488,emissive:0xff2266}));
+  flag.position.set(x+10.5,13,z);scene.add(flag);
+  GS.markers.push({x,z});
+}
+
+function renderTerrain(){
+  const range=280,step=50;
+  for(let x=GS.posX-range;x<=GS.posX+range;x+=step){
+    for(let z=GS.posZ-range;z<=GS.posZ+range;z+=step){
+      const k=`${Math.floor(x/step)},${Math.floor(z/step)}`;
+      if(GS.terrCache.has(k))continue;
+      const n=Math.sin(x*.02)*Math.cos(z*.02)+Math.sin(x*.065)*.35;
+      const h=Math.max(2,Math.abs(n)*22+4);
+      const type=n>.42?'mont':(n<-.22?'agua':'llano');
+      const col=type==='mont'?0x7a6854:(type==='agua'?0x1e4a72:0x4a7a48);
+      const tile=new THREE.Mesh(new THREE.BoxGeometry(step,h,step),new THREE.MeshStandardMaterial({color:col,roughness:.75}));
+      tile.position.set(x,h/2,z);tile.receiveShadow=true;tile.castShadow=true;
+      scene.add(tile);
+      GS.terrCache.set(k,{h,type});
+      if(Math.random()<.09&&type!=='agua'){
+        const rc=[0xffdd00,0x88ffcc,0xccaa88,0xff8844][Math.floor(Math.random()*4)];
+        const r=new THREE.Mesh(new THREE.BoxGeometry(5,5,5),new THREE.MeshStandardMaterial({color:rc,emissive:rc,emissiveIntensity:.4}));
+        r.position.set(x+10,h+2.5,z+8);scene.add(r);
+      }
+    }
+  }
+}
+
+function updatePlayerPos(){
+  if(playerMesh){playerMesh.position.set(GS.posX,4,GS.posZ);}
+  camera.position.x=GS.posX;
+  camera.position.z=GS.posZ+80;
+  camera.lookAt(GS.posX,0,GS.posZ);
+}
+
+function rafLoop(){
+  requestAnimationFrame(rafLoop);
+  const t=performance.now()*.001;
+  if(playerMesh)playerMesh.rotation.y+=.012;
+  const phase=(GS.worldTime/24)*Math.PI*2;
+  const lum=.5+.5*Math.sin(phase-Math.PI/2);
+  if(sunLight){sunLight.intensity=.2+lum*1.2;}
+  if(domeMesh)domeMesh.rotation.y=t*.01;
+  haloRings.forEach(h=>{const s=h.base+Math.sin(t*1.3)*.9;h.mesh.scale.set(s/h.base,s/h.base,1);h.mesh.material.opacity=.28+Math.sin(t*1.3)*.1;});
+  travelerMeshes.forEach(tr=>{
+    tr.angle+=tr.speed*.02;
+    tr.mesh.position.set(Math.cos(tr.angle)*tr.radius,tr.height+Math.sin(t*2+tr.vOff)*1.6,Math.sin(tr.angle)*tr.radius);
+  });
+  renderer.render(scene,camera);
+}
+
+// ── MOVIMIENTO ────────────────────────────────────────
+const STEP=40;
+function move(dx,dz){
+  GS.posX+=dx; GS.posZ+=dz; GS.turn++;
+  GS.gold+=18; GS.food-=2; if(GS.food<0)GS.food=0;
+  GS.power+=10; GS.energy+=3;
+  const prod=calcProd();
+  const bonus=GS.bonusTurns>0?2:1;
+  GS.gold+=prod*bonus;
+  if(GS.bonusTurns>0)GS.bonusTurns--;
+  addExp(6);
+  GS.visited.add(`${Math.floor(GS.posX)},${Math.floor(GS.posZ)}`);
+  updatePlayerPos(); renderTerrain(); drawMM(); updateUI(); checkArts(); maybeEvent();
+  vib(18);
+}
+
+function calcProd(){
+  let g=0;GS.terr.forEach(t=>g+=t.prod);return g;
+}
+
+// ── ACCIONES ──────────────────────────────────────────
+function doConq(){
+  const k=pk();
+  if(GS.terr.has(k)){notify('⚠️ Territorio propio — regresar NO cuesta turnos','w');return;}
+  if(!spend({gold:500,power:50})){notify('❌ 500🪙 y 50⚔️ necesarios','e');return;}
+  GS.turn+=2;
+  const t={name:`Fuerte ${GS.terr.size}`,x:GS.posX,z:GS.posZ,level:1,power:60,prod:35,type:'fortress'};
+  GS.terr.set(k,t);addTerrMarker(GS.posX,GS.posZ);
+  const bk=rndK(GS.banks);GS.banks[bk].value+=15;GS.banks[bk].votes++;
+  GS.history.push({turn:GS.turn,event:'conquest',pos:k});
+  addExp(55);notify(`🏰 ¡${t.name} conquistado! ${BANK_META[bk]?.full||bk} +15`,'s');
+  aiSpeak(bk,'conquista',true);
+  updateUI();drawMM();checkArts();vib([30,20,30]);
+}
+
+function doFort(){
+  const k=pk(),t=GS.terr.get(k);
+  if(!t){notify('⚠️ Solo en territorio propio','w');return;}
+  if(!spend({gold:300,power:30})){notify('❌ 300🪙 y 30⚔️ necesarios','e');return;}
+  t.level++;t.power+=40;t.prod+=20;
+  addExp(22);notify(`🔩 ${t.name} → Nivel ${t.level} — Producción +20🪙/T (sin costo turno)`,'s');
+  updateUI();checkArts();vib(25);
+}
+
+function doRitual(){
+  if(!spend({gold:400,power:60})){notify('❌ 400🪙 y 60⚔️ necesarios','e');return;}
+  GS.rituals++;
+  const bk=rndK(GS.banks);GS.banks[bk].value+=28;GS.banks[bk].votes++;
+  addExp(32);notify(`🔮 Ritual completado — ${BANK_META[bk]?.full||bk} +28 (sin costo turno)`,'s');
+  aiSpeak(bk,'ritual',true);
+  updateUI();checkArts();vib([25,15,25]);
+}
+
+function doRecolectar(){
+  const k=pk(),t=GS.terr.get(k);
+  if(!t){notify('⚠️ Solo puedes recolectar en tus territorios','w');return;}
+  const gains={gold:80+Math.floor(Math.random()*60),food:40+Math.floor(Math.random()*30),diamond:10+Math.floor(Math.random()*15),oricalco:8+Math.floor(Math.random()*12)};
+  Object.entries(gains).forEach(([k2,v])=>GS[k2]+=v);
+  addExp(15);notify(`💎 Recolectado en ${t.name}: +${gains.gold}🪙 +${gains.food}🍖 +${gains.diamond}💎 +${gains.oricalco}🔮`,'s');
+  updateUI();vib(20);
+}
+
+function doDones(){
+  if(GS.dones<20){notify('❌ Necesitas al menos 20 Dones para activar','e');return;}
+  GS.dones-=20;
+  const gains={gold:200,power:30,crystal:30,nanogel:20};
+  Object.entries(gains).forEach(([k,v])=>GS[k]+=v);
+  addExp(25);notify(`✨ Dones activados: +200🪙 +30⚔️ +30💠 +20🦠`,'s');
+  updateUI();checkArts();vib([20,10,20,10,20]);
+}
+
+// ── NIVELES ───────────────────────────────────────────
+function addExp(n){
+  GS.exp+=n;
+  while(GS.exp>=GS.expReq){
+    GS.exp-=GS.expReq;GS.level++;
+    GS.expReq=Math.floor(GS.expReq*1.5);
+    const b={gold:500+GS.level*100,power:50+GS.level*10,energy:30+GS.level*5};
+    Object.entries(b).forEach(([k,v])=>GS[k]+=v);
+    showLU(GS.level,b);checkArts();
+    const dom=dominantBank();
+    if(dom)aiSpeak(dom,'nivel',true);
+  }
+}
+function dominantBank(){
+  let top=null,max=0;
+  Object.entries(GS.banks).forEach(([k,b])=>{if(b.value>max){max=b.value;top=k;}});
+  return max>0?top:null;
+}
+function showLU(lv,b){
+  document.getElementById('luLv').innerText=`NIVEL ${lv}`;
+  document.getElementById('luRw').innerHTML=Object.entries(b).map(([k,v])=>`+${v}${k==='gold'?'🪙':k==='power'?'⚔️':'⚡'}`).join(' &nbsp; ');
+  document.getElementById('LUp').classList.add('show');vib([40,30,40,30,40]);
+}
+
+// ── ARTEFACTOS ────────────────────────────────────────
+function checkArts(){
+  let gained=false;
+  const cond={
+    capital: GS.terr.size>=1, conq1: GS.terr.size>=2, explorer: GS.visited.size>=15,
+    terr5: GS.terr.size>=5, terr10: GS.terr.size>=10, ritual1: GS.rituals>=1, ritual10: GS.rituals>=10,
+    bankVote: Object.values(GS.banks).some(b=>b.votes>0), allBanks: Object.values(GS.banks).every(b=>b.votes>0),
+    rich: GS.gold>=10000, power300: GS.power>=300, lvl5: GS.level>=5, lvl10: GS.level>=10,
+    fort5: Array.from(GS.terr.values()).some(t=>t.level>=5)
+  };
+  ARTIFACTS.forEach(a=>{
+    if(!GS.discovered.has(a.id)&&cond[a.id]){
+      GS.discovered.add(a.id);
+      if(a.rw.gold)GS.gold+=a.rw.gold;
+      if(a.rw.power)GS.power+=a.rw.power;
+      if(a.rw.dones)GS.dones+=a.rw.dones;
+      if(a.rw.exp)addExp(a.rw.exp);
+      gained=true;
+      notify(`${a.ico} Crónica: "${a.name}"`, 'art');
+    }
+  });
+  if(gained){
+    document.getElementById('artSbBadge').style.display='block';
+    document.getElementById('artBadge2')&&(document.getElementById('artBadge2').style.display='block');
+    updateUI();
+  }
+}
+
+// ── EVENTOS ───────────────────────────────────────────
+function maybeEvent(){
+  if(GS.eventCD>0){GS.eventCD--;return;}
+  if(Math.random()>.1)return;
+  GS.eventCD=7;
+  const ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];
+  ev.ef(GS);updateUI();
+  document.getElementById('efIco').innerText=ev.ico;
+  document.getElementById('efTit').innerText=ev.tit;
+  document.getElementById('efBod').innerText=ev.bod;
+  document.getElementById('evFlash').style.display='block';
+  aiSpeak(rndK(GS.banks),'evento');
+}
+
+// ── RELOJ ─────────────────────────────────────────────
+function startClock(){
+  setInterval(()=>{
+    GS.worldTime+=1/60;
+    if(GS.worldTime>=24){
+      GS.worldTime=0;
+      const tot=calcProd()*3;GS.gold+=tot;
+      notify(`🌅 Nuevo día — Producción diaria: +${tot}🪙`,'s');
+    }
+    const h=Math.floor(GS.worldTime),m=Math.floor((GS.worldTime%1)*60);
+    document.getElementById('clk').innerText=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+    document.getElementById('clkP').innerText=GS.worldTime>=6&&GS.worldTime<20?'☀️':(GS.worldTime>=20?'🌙':'🌅');
+    // pasivo
+    GS.food+=.2;GS.energy+=.1;
+    updateUI();
+  },1000);
+}
+
+// ── MINIMAP ───────────────────────────────────────────
+function drawMM(){
+  const cv=document.getElementById('mm'),ctx=cv.getContext('2d');
+  cv.width=80;cv.height=80;
+  ctx.fillStyle='#020810';ctx.fillRect(0,0,80,80);
+  const sc=80/500;
+  for(let x=GS.posX-250;x<GS.posX+250;x+=45){
+    for(let z=GS.posZ-250;z<GS.posZ+250;z+=45){
+      const n=Math.sin(x*.02)*Math.cos(z*.02);
+      ctx.fillStyle=n>.42?'#7a6854':(n<-.22?'#1e4a72':'#3a6a38');
+      ctx.fillRect((x-GS.posX+250)*sc,(z-GS.posZ+250)*sc,8,8);
+    }
+  }
+  GS.terr.forEach(t=>{
+    ctx.fillStyle='#ffaa00';ctx.beginPath();
+    ctx.arc((t.x-GS.posX+250)*sc,(t.z-GS.posZ+250)*sc,5,0,Math.PI*2);ctx.fill();
+  });
+  ctx.fillStyle='#00e5ff';ctx.beginPath();ctx.arc(40,40,6,0,Math.PI*2);ctx.fill();
+}
+
+// ── SAVE / LOAD ───────────────────────────────────────
+function saveGame(){
+  try{
+    localStorage.setItem('piara_rts',JSON.stringify({
+      gold:GS.gold,food:GS.food,diamond:GS.diamond,oricalco:GS.oricalco,energy:GS.energy,
+      crystal:GS.crystal,nanogel:GS.nanogel,dones:GS.dones,power:GS.power,
+      turn:GS.turn,level:GS.level,exp:GS.exp,expReq:GS.expReq,worldTime:GS.worldTime,
+      posX:GS.posX,posZ:GS.posZ,rituals:GS.rituals,
+      stadiumWins:GS.stadiumWins,stadiumLosses:GS.stadiumLosses,
+      banks:GS.banks,bankPurchases:GS.bankPurchases,mercadoPurchases:GS.mercadoPurchases,
+      discovered:[...GS.discovered],histChapters:[...GS.histChapters],
+      visited:[...GS.visited],terr:[...GS.terr.entries()],history:GS.history.slice(-60)
+    }));
+    notify('💾 Guardado correctamente','s');
+  }catch(e){notify('❌ Error al guardar','e');}
+}
+
+function loadGame(){
+  try{
+    const d=JSON.parse(localStorage.getItem('piara_rts'));
+    if(!d)return false;
+    Object.assign(GS,{gold:d.gold,food:d.food,diamond:d.diamond,oricalco:d.oricalco,energy:d.energy,
+      crystal:d.crystal,nanogel:d.nanogel,dones:d.dones,power:d.power,
+      turn:d.turn,level:d.level,exp:d.exp,expReq:d.expReq,worldTime:d.worldTime,
+      posX:d.posX,posZ:d.posZ,rituals:d.rituals,
+      stadiumWins:d.stadiumWins||0,stadiumLosses:d.stadiumLosses||0,
+    });
+    if(d.banks)Object.assign(GS.banks,d.banks);
+    if(d.bankPurchases)Object.assign(GS.bankPurchases,d.bankPurchases);
+    if(d.mercadoPurchases)GS.mercadoPurchases=d.mercadoPurchases;
+    if(d.discovered)GS.discovered=new Set(d.discovered);
+    if(d.histChapters)GS.histChapters=new Set(d.histChapters);
+    if(d.visited)GS.visited=new Set(d.visited);
+    if(d.terr)GS.terr=new Map(d.terr);
+    if(d.history)GS.history=d.history;
+    return true;
+  }catch(e){return false;}
+}
+
+// ── MODALES ───────────────────────────────────────────
+let curBank='paz',curTier='baratas';
+
+function openModal(id){
+  document.getElementById('modal').classList.add('open');
+  const mb=document.getElementById('modalBody');
+  switch(id){
+    case 'bancos': mb.innerHTML=buildBancos(); break;
+    case 'consejo': mb.innerHTML=buildConsejo(); break;
+    case 'mercado': mb.innerHTML=buildMercado(); break;
+    case 'tech': mb.innerHTML=buildTech(); break;
+    case 'auras': mb.innerHTML=buildAuras(); break;
+    case 'estadio': mb.innerHTML=buildEstadio(); break;
+    case 'economia': mb.innerHTML=buildEconomia(); break;
+    case 'artifacts': mb.innerHTML=buildArtifacts(); document.getElementById('artSbBadge').style.display='none'; break;
+    case 'historia': mb.innerHTML=buildHistoria(); break;
+    case 'config': mb.innerHTML=buildConfig(); break;
+    case 'guide': mb.innerHTML=buildGuide(); break;
+  }
+}
+window.closeModal=()=>document.getElementById('modal').classList.remove('open');
+
+// ── BANCOS ────────────────────────────────────────────
+const TECH_BANKS=['paz','fe','mundi']; // bancos con tienda de 30 tecnologías
+function buildBancos(){
+  if(!TECH_BANKS.includes(curBank))curBank='paz';
+  let tabs=TECH_BANKS.map(k=>{
+    const b=BANK_META[k];
+    return `<div class="t-tab${k===curBank?' on':''}" onclick="switchBank('${k}')">${b.icon} ${b.name}</div>`;
+  }).join('');
+  const tierTabs=['baratas','caras','legendarias'].map(t=>
+    `<div class="s-tab${t===curTier?' on':''}" onclick="switchTier('${t}')">${t==='baratas'?'🟢 Baratas':t==='caras'?'🟠 Caras':'🟣 Legendarias'}</div>`
+  ).join('');
+
+  const bm=BANK_META[curBank];
+  const techs=BANK_TECHS[curBank][curTier];
+  const tierLabel=curTier==='baratas'?'Barata':curTier==='caras'?'Cara':'Legendaria';
+  const tierCls=curTier==='baratas'?'tier-b':curTier==='caras'?'tier-c':'tier-l';
+  const btnCls=curBank==='paz'?'btn-go':curBank==='fe'?'btn-b':'btn-p';
+
+  // barras de influencia (los 5 bancos, aunque solo 3 vendan tecnología)
+  let bankBars='';
+  Object.entries(BANK_META).forEach(([k,b])=>{
+    const d=GS.banks[k];const pct=Math.min(100,(d.value/300)*100);
+    bankBars+=`<div style="display:flex;align-items:center;gap:4px;margin-bottom:3px">
+      <div style="width:30px;font-size:8px;color:${b.col}">${b.icon}</div>
+      <div style="flex:1;height:4px;background:rgba(0,0,0,.4);border-radius:2px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${b.col};border-radius:2px"></div></div>
+      <div style="font-size:7px;color:#6a9ab0;width:28px;text-align:right">${d.value}</div>
+    </div>`;
+  });
+
+  const mood=bankMood(curBank);
+  const lastLine=aiLog[curBank][0];
+  const oracleBox=`<div class="oracle-card" style="margin-top:6px">
+    <div class="oracle-hd">
+      <div class="oracle-ico" style="border-color:${bm.col};color:${bm.col}">${bm.icon}</div>
+      <div>
+        <div class="oracle-name" style="color:${bm.col}">${BANK_AI[curBank].ai}</div>
+        <div class="oracle-tag">${BANK_AI[curBank].tag}</div>
+      </div>
+      <div class="oracle-mood" style="background:${mood.col}22;color:${mood.col};border:1px solid ${mood.col}55">${mood.txt}</div>
+    </div>
+    <div style="font-family:var(--oracle-font);font-size:9px;color:#a8d8e8;border-left:2px solid ${bm.col};padding-left:6px;line-height:1.5">${lastLine?lastLine.msg:'« Silencio. El oráculo aún no ha hablado con usted. »'}</div>
+    <button class="btn btn-p" style="width:100%;margin-top:6px" onclick="event.stopPropagation();consultarIA('${curBank}')">🗣️ Consultar al Oráculo</button>
+  </div>`;
+
+  let cards=techs.map(tech=>{
+    const bought=(GS.bankPurchases[curBank]||[]).includes(tech.id);
+    return `<div class="card">
+      <div class="card-info">
+        <div class="card-name">${tech.name} <span class="card-tier ${tierCls}">${tierLabel}</span></div>
+        <div class="card-desc">${tech.desc}</div>
+        <div class="card-cost">${fmtCost(tech.cost)}</div>
+      </div>
+      <button class="${bought?'btn btn-done':('btn '+btnCls)}" onclick="buyBankTech('${curBank}','${tech.id}')">${bought?'✅ Adquirida':'Comprar'}</button>
+    </div>`;
+  }).join('');
+
+  return `<div class="modal-title">🏦 Los Bancos Sagrados del Aéter</div>
+  <div style="background:rgba(0,20,45,.5);border-radius:6px;padding:7px;margin-bottom:8px">
+    <div style="font-size:9px;color:var(--cyan);font-weight:700;margin-bottom:4px">${bm.full}</div>
+    <div style="font-size:9px;color:#7898b0;line-height:1.4;margin-bottom:6px">${bm.desc}</div>
+    <div style="font-size:8px;color:${bm.col};font-style:italic;margin-bottom:6px">"${bm.filo}"</div>
+    ${bankBars}
+    <div style="display:flex;gap:6px;margin-top:6px">
+      <button class="btn btn-g" style="flex:1" onclick="voteBank('${curBank}')">🗳️ Votar (+20 influencia)</button>
+    </div>
+    ${oracleBox}
+  </div>
+  <div class="tabs">${tabs}</div>
+  <div class="sub-tabs">${tierTabs}</div>
+  ${cards}`;
+}
+
+// ── CONSEJO DE LAS CINCO IAs ────────────────────────────
+function buildConsejo(){
+  document.getElementById('consejoBadge')&&(document.getElementById('consejoBadge').style.display='none');
+  const cards=Object.entries(BANK_META).map(([k,b])=>{
+    const mood=bankMood(k);
+    const logHtml=aiLog[k].length
+      ?aiLog[k].slice(0,5).map(l=>`<div class="ol-line">${l.msg}</div>`).join('')
+      :`<div class="ol-empty">« Este oráculo aún no ha emitido ninguna transmisión. »</div>`;
+    return `<div class="oracle-card">
+      <div class="oracle-hd">
+        <div class="oracle-ico" style="border-color:${b.col};color:${b.col}">${b.icon}</div>
+        <div>
+          <div class="oracle-name" style="color:${b.col}">${BANK_AI[k].ai}</div>
+          <div class="oracle-tag">${BANK_AI[k].tag}</div>
+        </div>
+        <div class="oracle-mood" style="background:${mood.col}22;color:${mood.col};border:1px solid ${mood.col}55">${mood.txt}</div>
+      </div>
+      <div class="oracle-log">${logHtml}</div>
+      <button class="btn btn-p" style="width:100%;margin-top:6px" onclick="consultarIA('${k}')">🗣️ Consultar (Influencia: ${GS.banks[k].value})</button>
+    </div>`;
+  }).join('');
+  return `<div class="modal-title">🧠 Consejo de las Cinco IAs</div>
+  <div class="lore-s">Cada uno de los Cinco Bancos Sagrados habla a través de un oráculo con personalidad propia. Sus transmisiones reaccionan a sus conquistas, rituales y votos — y también hablan por iniciativa propia, observando el Aéter en silencio.</div>
+  ${cards}`;
+}
+window.consultarIA=function(k){
+  aiSpeak(k,'idle',true);
+  if(document.getElementById('modal').classList.contains('open')){
+    // refresca el modal que esté abierto para mostrar la nueva línea
+    const title=document.getElementById('modalBody').querySelector('.modal-title');
+    if(title&&title.innerText.includes('Consejo'))openModal('consejo');
+    else if(title&&title.innerText.includes('Bancos'))openModal('bancos');
+  }
+};
+
+window.switchBank=function(k){curBank=k;openModal('bancos')};
+window.switchTier=function(t){curTier=t;openModal('bancos')};
+window.buyBankTech=function(bank,id){
+  const allT=[...BANK_TECHS[bank].baratas,...BANK_TECHS[bank].caras,...BANK_TECHS[bank].legendarias];
+  const tech=allT.find(t=>t.id===id);if(!tech)return;
+  if((GS.bankPurchases[bank]||[]).includes(id)){notify('⚠️ Ya adquirida','w');return;}
+  if(!spend(tech.cost)){notify('❌ Recursos insuficientes','e');return;}
+  GS.bankPurchases[bank].push(id);GS.techCount++;
+  addExp(20);notify(`✅ ${tech.name} adquirida del ${BANK_META[bank].full}`,'s');
+  openModal('bancos');updateUI();
+};
+window.voteBank=function(k){
+  GS.banks[k].value+=20;GS.banks[k].votes++;
+  notify(`🗳️ Voto registrado: ${BANK_META[k].full}`,'s');
+  aiSpeak(k,'voto',true);
+  openModal('bancos');updateUI();checkArts();
+};
+
+// ── MERCADO ───────────────────────────────────────────
+function buildMercado(){
+  const cards=MERCADO.map(tech=>{
+    const bought=GS.mercadoPurchases.includes(tech.id);
+    return `<div class="card">
+      <div class="card-info">
+        <div class="card-name">${tech.name}</div>
+        <div class="card-desc">${tech.desc}</div>
+        <div class="card-cost">${fmtCost(tech.cost)}</div>
+      </div>
+      <button class="${bought?'btn btn-done':'btn btn-go'}" onclick="buyMercado('${tech.id}')">${bought?'✅':'Comprar'}</button>
+    </div>`;
+  }).join('');
+  return `<div class="modal-title">🌐 Mercado Global</div>
+  <div class="lore-s" style="margin-bottom:8px">Tecnologías sutiles disponibles para cualquier facción. Escudos temporales, soldados mercenarios, kits de emergencia.</div>
+  ${cards}`;
+}
+window.buyMercado=function(id){
+  const tech=MERCADO.find(t=>t.id===id);if(!tech)return;
+  if(GS.mercadoPurchases.includes(id)){notify('⚠️ Ya adquirida','w');return;}
+  if(!spend(tech.cost)){notify('❌ Recursos insuficientes','e');return;}
+  GS.mercadoPurchases.push(id);GS.techCount++;
+  addExp(15);notify(`🌐 ${tech.name} adquirida del Mercado`,'s');
+  openModal('mercado');updateUI();
+};
+
+// ── TECNOLOGÍAS GENERALES ─────────────────────────────
+const MAIN_TECHS=[
+  {id:'t1',name:'Recolección Cuántica Nv.1',cost:{gold:300,diamond:20},desc:'+10% producción de todos los recursos.'},
+  {id:'t2',name:'Velocidad de Marcha Nv.1',cost:{gold:250,oricalco:30},desc:'+15% velocidad de todas las unidades.'},
+  {id:'t3',name:'Blindaje Básico Nv.1',cost:{gold:400,oricalco:40},desc:'+12% resistencia de todas las estructuras.'},
+  {id:'t4',name:'Extracción Minera Avanzada',cost:{gold:500,diamond:50},desc:'+25% producción de Diamante y Oricalco.'},
+  {id:'t5',name:'Logística de Campaña',cost:{gold:350,food:200},desc:'Reduce consumo de alimento en 15%.'},
+  {id:'t6',name:'Ingeniería de Defensa',cost:{gold:600,oricalco:60,energy:40},desc:'+20% poder defensivo en territorios propios.'},
+  {id:'t7',name:'Nanotecnología Médica',cost:{gold:450,nanogel:80},desc:'+30% velocidad de regeneración de unidades.'},
+  {id:'t8',name:'Fusión Energética',cost:{gold:700,crystal:60,energy:80},desc:'Duplica la producción de Energía.'},
+];
+function buildTech(){
+  const cards=MAIN_TECHS.map(t=>{
+    const bought=(GS.bankPurchases.paz||[]).includes(t.id)||(GS.bankPurchases.fe||[]).includes(t.id)||(GS.bankPurchases.mundi||[]).includes(t.id)||GS.mercadoPurchases.includes(t.id);
+    return `<div class="card">
+      <div class="card-info">
+        <div class="card-name">${t.name}</div>
+        <div class="card-desc">${t.desc}</div>
+        <div class="card-cost">${fmtCost(t.cost)}</div>
+      </div>
+      <button class="${bought?'btn btn-done':'btn btn-p'}" onclick="buyMainTech('${t.id}')">${bought?'✅':'Investigar'}</button>
+    </div>`;
+  }).join('');
+  return `<div class="modal-title">🔬 Árbol Tecnológico</div>
+  <div style="text-align:center;font-size:9px;color:#6a9ab0;margin-bottom:8px">Tecnologías: <b style="color:var(--cyan)">${GS.techCount}</b> investigadas</div>
+  ${cards}`;
+}
+window.buyMainTech=function(id){
+  const t=MAIN_TECHS.find(x=>x.id===id);if(!t)return;
+  if(!spend(t.cost)){notify('❌ Recursos insuficientes','e');return;}
+  GS.mercadoPurchases.push(id);GS.techCount++;
+  addExp(25);notify(`🔬 Tecnología investigada: ${t.name}`,'s');
+  openModal('tech');updateUI();
+};
+
+// ── AURAS ─────────────────────────────────────────────
+const AURA_TYPES=[
+  {id:'peon',name:'Peón',cost:{gold:100,food:50},icon:'🌾',desc:'Unidad básica de trabajo.'},
+  {id:'explorador',name:'Explorador',cost:{gold:200,food:80},icon:'🔍',desc:'Explora nuevos territorios.'},
+  {id:'gladiador',name:'Gladiador',cost:{gold:400,oricalco:30},icon:'⚔️',desc:'Unidad de combate élite.'},
+  {id:'guardian',name:'Guardián',cost:{gold:300,food:150},icon:'🛡️',desc:'Protege estructuras y territorios.'},
+  {id:'mago',name:'Mago del Aéter',cost:{gold:500,crystal:40,dones:20},icon:'🧙',desc:'Amplifica el poder de los rituales.'},
+];
+function buildAuras(){
+  const cards=AURA_TYPES.map(a=>`<div class="card">
+    <div class="card-ico">${a.icon}</div>
+    <div class="card-info">
+      <div class="card-name">${a.name}</div>
+      <div class="card-desc">${a.desc}</div>
+      <div class="card-cost">${fmtCost(a.cost)}</div>
+    </div>
+    <button class="btn btn-g" onclick="createAura('${a.id}')">Crear</button>
+  </div>`).join('');
+  return `<div class="modal-title">✨ Crear Auras</div>
+  <div style="text-align:center;margin-bottom:8px;font-size:11px;color:var(--green)">Auras activas: ${GS.auraCount}</div>
+  ${cards}`;
+}
+window.createAura=function(id){
+  const a=AURA_TYPES.find(x=>x.id===id);if(!a)return;
+  if(!spend(a.cost)){notify('❌ Recursos insuficientes','e');return;}
+  GS.auraCount++;addExp(12);
+  notify(`${a.icon} Aura ${a.name} materializada`,'s');openModal('auras');updateUI();
+  rebuildTravelers();
+};
+
+// ── ESTADIO ───────────────────────────────────────────
+function buildEstadio(){
+  return `<div class="modal-title">⚔️ Estadio de Gladiadores</div>
+  <div class="lore-s">El Estadio de Cristal fue construido para resolver disputas entre facciones sin recurrir a guerra total. Aquí se juega el destino de recursos y territorios.</div>
+  <div class="slider-row">
+    <label>Fuerzas enviadas: <b id="stFrc">5</b></label>
+    <input type="range" min="1" max="20" value="5" id="stSlide" oninput="document.getElementById('stFrc').innerText=this.value">
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+    <button class="btn btn-g" onclick="doStadium('arena')">⚔️ Arena ($100/u)</button>
+    <button class="btn btn-r" onclick="doStadium('coliseo')">🏟️ Coliseo ($200/u)</button>
+  </div>
+  <div style="text-align:center;margin-top:8px;font-size:10px;color:#7898b0">🏆 Victorias: <b>${GS.stadiumWins}</b> &nbsp; 💔 Derrotas: <b>${GS.stadiumLosses}</b></div>`;
+}
+window.doStadium=function(type){
+  const f=parseInt(document.getElementById('stSlide')?.value||5);
+  const cost=type==='arena'?f*100:f*200;
+  if(!spend({gold:cost,food:f*30})){notify('❌ Recursos insuficientes','e');return;}
+  const win=Math.random()>.42;
+  if(win){GS.stadiumWins++;const rw=f*(type==='arena'?80:180)+Math.floor(Math.random()*100);GS.gold+=rw;GS.dones+=f*3;addExp(f*8);notify(`⚔️ ¡Victoria! +${rw}🪙 +${f*3}✨`,'s');}
+  else{GS.stadiumLosses++;notify('💔 Derrota en el estadio','e');}
+  updateUI();openModal('estadio');
+};
+
+// ── ECONOMÍA ──────────────────────────────────────────
+function buildEconomia(){
+  const prod=calcProd();
+  const exch=[
+    {from:'diamond',to:'gold',rate:25,icon:'💎→🪙'},
+    {from:'oricalco',to:'gold',rate:60,icon:'🔮→🪙'},
+    {from:'crystal',to:'energy',rate:2,icon:'💠→⚡'},
+    {from:'nanogel',to:'food',rate:10,icon:'🦠→🍖'},
+    {from:'dones',to:'gold',rate:80,icon:'✨→🪙'},
+  ];
+  const exchCards=exch.map(e=>`<div class="card">
+    <div class="card-info"><div class="card-name">${e.icon} (×${e.rate} por unidad)</div></div>
+    <button class="btn btn-go" onclick="doExch('${e.from}','${e.to}',${e.rate})">Canjear 10</button>
+  </div>`).join('');
+  return `<div class="modal-title">💰 Bóveda del Imperio</div>
+  <div class="lore-s">Producción por turno: <b style="color:var(--gold)">+${prod}🪙</b> de ${GS.terr.size} territorios</div>
+  <table class="ptbl"><tr><th>Recurso</th><th>Stock</th><th>Recurso</th><th>Stock</th></tr>
+  <tr><td>🪙 Oro</td><td>${fmt(GS.gold)}</td><td>🍖 Alimento</td><td>${fmt(GS.food)}</td></tr>
+  <tr><td>💎 Diamante</td><td>${fmt(GS.diamond)}</td><td>🔮 Oricalco</td><td>${fmt(GS.oricalco)}</td></tr>
+  <tr><td>⚡ Energía</td><td>${fmt(GS.energy)}</td><td>💠 Crystal</td><td>${fmt(GS.crystal)}</td></tr>
+  <tr><td>🦠 Nanogel</td><td>${fmt(GS.nanogel)}</td><td>✨ Dones</td><td>${fmt(GS.dones)}</td></tr>
+  </table>
+  <div class="modal-title" style="margin-top:10px;font-size:14px">🔄 Intercambio</div>
+  ${exchCards}`;
+}
+window.doExch=function(from,to,rate){
+  if(GS[from]<10){notify('❌ Necesitas al menos 10 unidades','e');return;}
+  GS[from]-=10;GS[to]+=10*rate;
+  notify(`✅ 10 ${from} → ${10*rate} ${to}`,'s');openModal('economia');updateUI();
+};
+
+// ── ARTEFACTOS ────────────────────────────────────────
+function buildArtifacts(){
+  const found=GS.discovered.size,total=ARTIFACTS.length;
+  const cards=ARTIFACTS.map(a=>{
+    const u=GS.discovered.has(a.id);
+    return `<div class="a-card${u?'':' locked'}">
+      <div class="a-name">${a.ico} ${u?a.name:'???'}</div>
+      <div class="a-desc">${u?a.desc:'Sigue explorando para desbloquear esta crónica...'}</div>
+      ${u?`<div class="a-story">"${a.story}"</div><div class="a-reward">Recompensa: ${fmtReward(a.rw)}</div>`:''}
+    </div>`;
+  }).join('');
+  return `<div class="modal-title">🎁 Crónicas del Aéter</div>
+  <div style="text-align:center;font-size:10px;color:var(--green);margin-bottom:8px">Descubiertas: ${found} / ${total}</div>
+  <div style="height:6px;background:rgba(0,255,120,.1);border-radius:3px;border:1px solid rgba(0,255,120,.2);overflow:hidden;margin-bottom:10px">
+    <div style="height:100%;width:${(found/total)*100}%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:3px"></div>
+  </div>
+  ${cards}`;
+}
+
+// ── HISTORIA ──────────────────────────────────────────
+function buildHistoria(){
+  const chaps=HISTORIA.map(c=>{
+    const read=GS.histChapters.has(c.n);
+    return `<div class="lore-s" onclick="readChapter('${c.n}')" style="cursor:pointer">
+      <h3>Capítulo ${c.n}: ${c.tit} ${read?'✅':''}</h3>
+      ${read?`<div style="white-space:pre-line;line-height:1.65">${c.txt}</div>`:`<div style="font-size:9px;color:#4a6a7a">Toca para leer este capítulo de las Crónicas del Aéter...</div>`}
+    </div>`;
+  }).join('');
+  return `<div class="modal-title">📜 Historia de Piara Eterno</div>${chaps}`;
+}
+window.readChapter=function(n){
+  GS.histChapters.add(n);if(!GS.discovered.has('explorer'))addExp(10);
+  openModal('historia');
+};
+
+// ── GUÍA ──────────────────────────────────────────────
+function buildGuide(){
+  const prod=calcProd();
+  let terrTable=`<table class="ptbl"><tr><th>Territorio</th><th>Nivel</th><th>Prod/T</th></tr>`;
+  GS.terr.forEach(t=>terrTable+=`<tr><td>${t.name}</td><td>${t.level}</td><td>+${t.prod}🪙</td></tr>`);
+  terrTable+=`<tr><td><b>TOTAL</b></td><td></td><td><b>+${prod}🪙</b></td></tr></table>`;
+  return `<div class="modal-title">📖 Guía del Conquistador</div>
+  <div class="lore-s"><h3>🕹️ Controles D-PAD</h3>▲▼◀▶ mueven al Conquistador. Cada toque = 1 turno + recursos base + producción de tus territorios.<br>⚡ Centro = recarga +18⚔️ +12💠 sin costo de turno.<br><b>Cámara RTS</b>: arrastra el mapa con un dedo (fuera del D-PAD) o rueda del ratón para zoom.</div>
+  <div class="lore-s"><h3>🏰 Sistema de Turnos</h3>▲▼◀▶ = 1 turno. Conquistar <b>nuevo</b> territorio = +2 turnos extra. <b>Volver a territorio propio = 0 turnos extra.</b> Fortalecer, Ritual, Recolectar y Dones = sin costo de turno.</div>
+  <div class="lore-s"><h3>📊 Producción actual</h3>${terrTable}</div>
+  <div class="lore-s"><h3>🏦 Bancos</h3>3 Bancos con 30 tecnologías c/u (baratas, caras, legendarias). Votando o conquistando aumentas su influencia. El banco dominante da bonificación pasiva.</div>
+  <div class="lore-s"><h3>🌐 Mercado Global</h3>12 tecnologías sutiles disponibles sin importar banco aliado. Escudos, mercenarios, kits de emergencia.</div>
+  <div class="lore-s"><h3>🎁 Crónicas</h3>14 logros narrativos. Se desbloquean automáticamente y otorgan recompensas de recursos y experiencia.</div>`;
+}
+
+// ── CONFIG ────────────────────────────────────────────
+function buildConfig(){
+  return `<div class="modal-title">⚙️ Configuración</div>
+  <div class="lore-s"><h3>PIARA ETERNO RTS</h3>Versión Completa — 90 Tecnologías Bancarias · 12 Mercado Global · 8 Tecnologías Generales · 14 Crónicas · 6 Capítulos de Historia · Reloj Mundial · Sistema de Producción · Eventos Aleatorios · Save/Load automático</div>
+  <div style="display:grid;gap:6px;margin-top:8px">
+    <button class="btn btn-g" onclick="saveGame();closeModal()">💾 Guardar partida</button>
+    <button class="btn btn-b" onclick="if(confirm('¿Borrar partida guardada?')){localStorage.removeItem('piara_rts');notify('🗑️ Guardado borrado','w')}">🗑️ Borrar guardado</button>
+  </div>
+  <div style="text-align:center;margin-top:10px;font-size:9px;color:#4a6a7a">Turno: ${GS.turn} · Territorios: ${GS.terr.size} · Tecnologías: ${GS.techCount} · Nivel: ${GS.level}</div>`;
+}
+
+// ── UI ────────────────────────────────────────────────
+function updateUI(){
+  const vals=[GS.gold,GS.food,GS.diamond,GS.oricalco,GS.energy,GS.crystal,GS.nanogel,GS.dones,GS.power,GS.level];
+  vals.forEach((v,i)=>document.getElementById('rv'+i).innerText=fmt(v));
+  document.getElementById('xpF').style.width=Math.min(100,(GS.exp/GS.expReq)*100)+'%';
+
+  // tile info
+  const k=pk(),t=GS.terr.get(k);
+  document.getElementById('tiC').innerText=`${Math.floor(GS.posX)}, ${Math.floor(GS.posZ)}`;
+  const ts=document.getElementById('tiS'),tp=document.getElementById('tileProd'||'tiP');
+  if(t){ts.className='ti-s own';ts.innerText=`✓ ${t.name} Nv.${t.level}`;}
+  else{ts.className='ti-s free';ts.innerText='Tierra libre — conquistable';}
+  const tiP=document.getElementById('tiP');
+  if(tiP)tiP.innerText=t?`+${t.prod}🪙/turno`:'';
+
+  // empire
+  let ep='';GS.terr.forEach(t=>ep+=`<div class="ep-row"><span>${t.name}</span><span class="ep-lv">L${t.level}</span></div>`);
+  document.getElementById('empList').innerHTML=ep;
+}
+
+// ── INIT ──────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  const txts=['Invocando Bancos Sagrados...','Tejiendo el Aéter...','Forjando artefactos...','Preparando conquista...','Cargando 90 tecnologías...','Sincronizando Ecos...','Despertando al Consejo de las Cinco IAs...','Calibrando oráculos bancarios...'];
+  let prog=0;
+  const iv=setInterval(()=>{
+    prog+=Math.random()*22;if(prog>=100)prog=100;
+    document.getElementById('lsBar').style.width=prog+'%';
+    document.getElementById('lsMsg').innerText=txts[Math.floor(Math.random()*txts.length)];
+    if(prog>=100){
+      clearInterval(iv);
+      const saved=loadGame();
+      setTimeout(()=>{
+        document.getElementById('loadScreen').style.display='none';
+        initThree();
+        updatePlayerPos();
+        startClock();
+        updateUI();
+        drawMM();
+        checkArts();
+        startAmbientAI();
+        setTimeout(()=>aiSpeak(saved?dominantBank()||'mundi':'mundi','idle',true),1200);
+        if(saved){
+          GS.terr.forEach((t,k)=>{if(k!=='0,0')addTerrMarker(t.x,t.z);});
+          renderTerrain();rebuildTravelers();notify('💾 Partida cargada','s');
+        }
+      },250);
+    }
+  },85);
+
+  // D-PAD
+  document.getElementById('dpU').onclick=()=>move(0,-STEP);
+  document.getElementById('dpD').onclick=()=>move(0,STEP);
+  document.getElementById('dpL').onclick=()=>move(-STEP,0);
+  document.getElementById('dpR').onclick=()=>move(STEP,0);
+  document.getElementById('dpC').onclick=()=>{GS.power+=18;GS.crystal+=12;notify('⚡ +18⚔️ +12💠 restaurados','s');updateUI();vib(15)};
+
+  // Botones acción
+  document.getElementById('abConq').onclick=doConq;
+  document.getElementById('abFort').onclick=doFort;
+  document.getElementById('abRit').onclick=doRitual;
+  document.getElementById('abRec').onclick=doRecolectar;
+  document.getElementById('abDons').onclick=doDones;
+
+  // Sidebar
+  document.querySelectorAll('.sb[data-m]').forEach(s=>{
+    s.onclick=()=>openModal(s.dataset.m);
+  });
+
+  // Header
+  document.getElementById('hbH').onclick=()=>openModal('historia');
+  document.getElementById('hbG').onclick=()=>openModal('guide');
+  document.getElementById('hbS').onclick=saveGame;
+
+  // Teclado
+  window.addEventListener('keydown',e=>{
+    if(e.key==='ArrowUp'||e.key==='w')move(0,-STEP);
+    else if(e.key==='ArrowDown'||e.key==='s')move(0,STEP);
+    else if(e.key==='ArrowLeft'||e.key==='a')move(-STEP,0);
+    else if(e.key==='ArrowRight'||e.key==='d')move(STEP,0);
+    else if(e.key==='Escape')closeModal();
+  });
+
+  // Resize
+  window.addEventListener('resize',()=>{
+    if(renderer&&camera){
+      camera.aspect=window.innerWidth/window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth,window.innerHeight);
+    }
+  });
+
+  // Auto-save
+  setInterval(saveGame,60000);
+});
+</script>
+</body>
+</html>

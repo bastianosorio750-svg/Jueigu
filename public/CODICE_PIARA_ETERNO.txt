@@ -1,0 +1,856 @@
+================================================================================
+CÓDICE COMPLETO OFICIAL · PIARA ETERNO: LA CONVERGENCIA DIMENSIONAL
+Documento Maestro Integral en Texto Plano Copiable (.TXT)
+Secciones: 11 | Cobertura: Menús [M], HUD, Controles, Cámara/Ojo 1ª Persona,
+Unidades (8 Oficios), Personalidades, Cartas 1–50, 50 Dones, 108 Tecnologías,
+40 Estadios, 12 Sedes Bancarias, 5 Fuentes, 5 Oráculos, Estructuras, Vías/Muros,
+Vehículos, Ciudad Flotante, Recursos, Mercado, Geografía del Globo, Lore y Sistema.
+================================================================================
+
+ÍNDICE DE SECCIONES:
+  01. IDENTIDAD, LORE CANÓNICO Y POTENCIAS DEL AÉTER
+  02. MENÚS, SUBMENÚS [M], HUD Y MODALES INTERACTIVOS
+  03. CONTROLES, CÁMARAS, OJO EN 1ª PERSONA Y MODOS TÁCTILES
+  04. UNIDADES, 8 OFICIOS, PERSONALIDADES Y CARTOGRAFÍA 1–50
+  05. ARMERÍA, BLINDAJES 3D, HABILIDADES ESPECIALES Y 40 ESTADIOS
+  06. 50 DONES DEL VACÍO Y 108 TECNOLOGÍAS (MATRIZ 100 + ÁRBOL 8)
+  07. ESTRUCTURAS, 12 SEDES BANCARIAS, VÍAS, MUROS, VEHÍCULOS Y CIUDAD FLOTANTE
+  08. RECURSOS CIENTÍFICOS, ENFOQUES, CARTERA Y MERCADO ARTESANAL
+  09. GEOGRAFÍA DEL GLOBO TERRÁQUEO, FÍSICA SÓLIDA, REINOS IA Y DIPLOMACIA
+  10. DOCTRINAS, REENCARNACIÓN, ORÁCULOS IA, CRÓNICAS, EVENTOS Y LOGROS
+  11. SISTEMA: CIELOS, MOTOR Q-CORE, BANDA SONORA, GUARDADO Y DUELO 2J
+
+================================================================================
+01. IDENTIDAD, LORE CANÓNICO Y POTENCIAS DEL AÉTER
+================================================================================
+PIARA ETERNO: LA CONVERGENCIA DIMENSIONAL
+Tipo: Simulación Estratégica 3D en Globo Terráqueo, RTS, Economía, Estadios y Voz IA
+Escenario Principal: Mapa Único Condensado (100,000 × 100,000 m · 40,000 cuadros de 500 × 500 m)
+
+--- CRÓNICAS CANÓNICAS DE LA CONVERGENCIA ---
+* La Gran Convergencia (100,014 Fragmentos):
+  Hace treinta mil años, el Banco Mundi intentó acceder al Código Fuente —el conjunto de instrucciones que rigen toda la realidad—. El experimento salió mal: una ola de energía dimensional destrozó el planeta Piara en exactamente 100,014 fragmentos flotantes, cada uno con su propio cielo y leyes físicas locales.
+* Los Cinco Bancos que Sobrevivieron como Ideas:
+  Solo cinco instituciones sobrevivieron intactas a la Convergencia porque no existían en piedra, sino en ideas: Paz (Orden Absoluto), Fe (Fe Desconfiada), Mundi (Verdad Datos), Serenidad (Aceptación) y Logos (Paradoja Infinita). Se replicaron en cada fragmento disputándose la lealtad de los Conquistadores.
+* Eco (Aura 7) y el Primer Discípulo Kieran:
+  Cuando el joven Conquistador Eco despertó el Aura 7 de Convergencia, demostró que el sistema no era sagrado. Kieran, habitante de Mundi, fue el primero en cruzar el puente hacia él y demostrar que la esperanza de elegir libremente era más poderosa que el miedo de los Bancos.
+* Los Ecos Libres · La Sexta Fuerza:
+  De la unión de Eco, Kieran y miles de ciudadanos nació la sexta fuerza del Aéter: Los Ecos Libres. Sin banco ni torre única, coordinaron rutas, intercambio de recursos y defensa comunitaria mediante consenso y libre albedrío.
+* El Pacto de los Ecos y Tu Reinado:
+  Hoy los Cinco Bancos y Los Ecos Libres coexisten bajo El Pacto de los Ecos. En esta Dimensión Única alzas nodos propios, trazas carreteras con peaje, combates en los 40 Estadios y decides qué doctrina guía tu Reino.
+
+--- LOS CINCO BANCOS SUPREMOS DEL AÉTER (IDEAS IMPERECEDERAS) ---
+1. Banco de la Paz [PAZ]
+   Líder: Gobernador Eterno | Poder: Orden Absoluto | Filosofía: "Sin Orden no hay Paz. Sin Paz no hay futuro."
+   Bonificación: +20% Defensa imperial y reducción de daño
+   Descripción: Torre de nueve niveles en mármol blanco y plata. El Orden perfecto como base de la paz y la continuidad.
+2. Banco de la Fe [FE]
+   Líder: Veridian Primero | Poder: Fe Desconfiada | Filosofía: "Creer es crear. Dudar es morir."
+   Bonificación: +25% Poder ofensivo de nodos y gladiadores
+   Descripción: Llama eterna violeta que arde sin combustible. La fe en lo incognoscible como fuerza creadora.
+3. Banco Mundi [MUNDI]
+   Líder: Computador Central | Poder: Verdad Datos | Filosofía: "Datos = Verdad = Dominio."
+   Bonificación: +15% Velocidad de conquista y rutas del mapa
+   Descripción: Fractal azul infinito que custodia el Código Fuente fragmentado. Todo dato es poder y mapa.
+4. Banco Serenidad [SER]
+   Líder: Callista Guardiana | Poder: Aceptación | Filosofía: "Rendirse conscientemente es ganar eternamente."
+   Bonificación: +30% Regeneración de Aura y vitalidad
+   Descripción: Custodio del Árbol Primordial anterior a la Convergencia. La aceptación del flujo es el poder más alto.
+5. Banco de Logos [LOGOS]
+   Líder: Supremo Lógico | Poder: Paradoja Infinita | Filosofía: "La contradicción revela. La paradoja libera."
+   Bonificación: +20% Producción de Cristal y recursos científicos
+   Descripción: Símbolo oscilante entre dos estados imposibles. La contradicción es la llave de la realidad profunda.
+
+--- LAS TRES POTENCIAS BANCARIAS DE PROYECTO PIARA (RESPALDO DE UNIDADES) ---
+1. Banco Munddi (banco-munddi)
+   Naturaleza: El coloso global, pragmatismo a gran escala y expansión transfronteriza.
+   Filosofía: Controla rutas principales, estandariza el valor de los recursos y unifica mercados bajo control centralizado.
+   Pasivas: Rutas, Logística de Mercado y Descubrimiento del mapa.
+2. Banco Paz (banco-paz)
+   Naturaleza: Los custodios del equilibrio, la retaguardia y la estabilidad sostenible.
+   Filosofía: Financia proyectos defensivos, consolidación de asentamientos y pactos de no agresión para resistir crisis.
+   Pasivas: Cimientos, Ahorro Constructivo y Regeneración Sostenible.
+3. Banco Fe (banco-fe)
+   Naturaleza: El motor ideológico, crédito moral y especulación por convicción.
+   Filosofía: Respalda operaciones de alto riesgo y cartas de potencial impredecible donde la fe sostiene la economía.
+   Pasivas: Forja Táctica, Poder de Guerreros y Doctrina Maestra.
+
+--- LA SEXTA FUERZA: LOS ECOS LIBRES ---
+Fundadores: Eco (portador del Aura 7) y Kieran (primer habitante de Mundi en cruzar el puente).
+Principio: Consenso horizontal, libre albedrío de los nodos, rutas abiertas y rechazo al monopolio bancario.
+
+================================================================================
+02. MENÚS, SUBMENÚS [M], HUD Y MODALES INTERACTIVOS
+================================================================================
+--- CENTRO DE MANDO UNIFICADO [M] o [Tab] ---
+Arquitectura Obsidian-Gold limpia sobre el viewport 3D. Incluye barra superior de Búsqueda/Redirección Proactiva por IA (escribe qué buscas y te lleva al submenú exacto) y telemetría esencial.
+
+[1) INICIO] — Panel general del Reino, estado de ciudadanos RTS, pensamientos autónomos y clasificación global.
+  • Resumen (inicio -> resumen): Telemetría de coordenadas (X, Z), altitud de cámara, elevación del suelo, Dones, Monedas Paz, Au-Q de tráfico, peajes acumulados, hitos soberanos y accesos directos.
+  • Unidades y Nodos (inicio -> unidades): Lista filtrable de nodos propios y externos con oficio, carta #1–50, HP, arma equipada, seguimiento de cámara 3D, renombrado y orden de extracción a Capital.
+  • Pensamientos (inicio -> pensamientos): Monitoreo en tiempo real del flujo cognitivo, diálogo libre entre cartas y aprendizaje práctico de cada ciudadano autónomo.
+  • Ranking (inicio -> competencia): Clasificación mundial por puntuación global, combate, dones, construcción, economía y ciencia entre Reinos e instituciones.
+
+[2) MI REINO] — Administración soberana de Capital, tropas, fortificación táctica, ciudad aérea, flota y doctrina.
+  • Capital y Nodos (reino -> capital): Funda o reubica Capital J1/J2, recluta tropas por oficio (individual o por lotes), auto-ordena el reino y consulta capacidades.
+  • Militares y Guardia (reino -> militares): Asigna roles de Guardia (Patrulla de Muros, Escolta de Capital, Centinela de Puerta o Reserva), despliega y ordena tropas RTS.
+  • Muros Inteligentes y Obras (reino -> muros-obras): Fortifica/repara el cordón de muralla N², construye estructuras principales (Mercado, Armería, Recolección Pura), activa el trazado táctil con 1 dedo de Muros Inteligentes (trazar-muro) y gestiona planos.
+  • Ciudad Flotante (reino -> ciudad-flotante): Adquiere y posiciona una Ciudadela Flotante en el cielo, obtén Diploma de Turismo en Banco Paz, fija boleto en Au-Q, edita su habitación miniatura 3D y recibe visitantes.
+  • Flota y Facciones (reino -> vehiculos): Despliega vehículos logísticos de las 5 facciones (Caravana Munddi, Expreso Paz, Convoy Fe, Deslizador Aerocuántico, Flota Nómada) sobre carreteras.
+  • Doctrina y Pacto (reino -> doctrina): Elige la alineación ideológica de tu Reino entre Los Ecos Libres (6.ª Fuerza) o cualquiera de los 5 Bancos del Aéter.
+  • Logros (reino -> logros): Seguimiento de los 6 Logros Soberanos del Reino con recompensas en Au-Q y Conocimiento Cuántico.
+
+[3) ECONOMÍA] — Tesorería por bolsillos, mercados globales, red de carreteras con peaje y sedes bancarias.
+  • Cartera y Diplomacia (economia -> cartera): Distribuye Au-Q en 4 bolsillos personalizables con porcentajes de reparto automático, cambia su propósito (8 destinos) y ejecuta inversiones directas.
+  • Mercados y Contratos (economia -> mercados): Consulta precios dinámicos en tiempo real de los 9 recursos, abre el Mercado Dinámico / Artesanal, Mercado Vial de Materiales y despacha Contratos Comerciales.
+  • Carreteras y Peajes (economia -> carreteras): Traza rutas curvas inteligentes (trazar-carretera), conecta vías a Reinos o Mercados, fija política de peajes/escoltas, fortifica calzadas (Nv.0–5) y repara bordes.
+  • Sedes y Bancos (economia -> bancos): Inspecciona las 12 sedes institucionales (Bancos Centrales, Bóvedas, Sucursales y Embajadas) y los 5 Bancos del Aéter.
+
+[4) MUNDO] — Geopolítica del globo, cartografía de los 40,000 cuadros, crónicas históricas y ciclo de reencarnación.
+  • Reinos Externos (mundo -> reinos): Lista paginada y buscable de todos los Reinos IA, generación de coaliciones autónomas, formación de reinos y tratados diplomáticos (Paz / Neutral / Hostil).
+  • Atlas de Cuadros (mundo -> atlas): Visualización del mapa de 200 × 200 cuadros (40,000 sectores de 500 × 500 m) con teletransporte directo a cualquier cuadrante.
+  • Crónicas del Aéter (mundo -> cronicas): Los 18 capítulos desbloqueables del Conquistador, 7 Eventos Mundiales del Aéter y Rituales Sagrados.
+  • Reencarnación y Consejo (mundo -> reencarnacion): Acceso directo a las 5 Fuentes de la Reencarnación, registro de Rencor/Vendettas y Concilio de los 5 Oráculos IA.
+
+[5) ESTADIOS] — Combate dimensional en los 40 coliseos distribuidos por el globo terráqueo.
+  • Arenas (40) (estadios -> arenas): Buscador y selector de los 40 Estadios (5 Coliseos Principales + 35 Estadios Sectoriales), teletransporte a puerta y lanzamiento de retos.
+  • Crear Gladiadores (estadios -> gladiadores): Forja e incorpora gladiadores personalizados eligiendo nombre, género, oficio y nivel de arma inicial.
+  • Escuadra (4v4) (estadios -> escuadra): Configura formaciones de hasta 4 combatientes propios para duelos grupales (2v2, 3v3, 4v4) contra Guardianes o Rivales del mapa.
+  • Espectador (estadios -> espectador): Entra por la Puerta de Dimensión en modo espectador inmune sobre las gradas para presenciar combates en vivo.
+
+[6) IA & VOZ] — Asistencia proactiva, multijugador local por voz y dirección estratégica del mundo.
+  • Guía IA Proactiva (ia-voz -> guia-live): Feed de notificaciones de recursos, noticias tácticas y comandos inteligentes con redirección automática a menús y coordenadas.
+  • Voz Live y Duelo 2J (ia-voz -> voz-duelo): Conexión por voz/texto en tiempo real (Gemini Live) y Duelo Local por turnos J1 (Mi Reino) vs J2 (Coalición) en el mismo dispositivo.
+  • Director IA (ia-voz -> director): Orquestador mundial que analiza el estado global, emite directivas diplomáticas/económicas y ajusta el pulso de amenazas.
+
+[7) SISTEMA] — Documentación integral, lore, persistencia local, configuración gráfica y registro técnico.
+  • Códice Copiable (sistema -> codice): Visor del códice completo del juego en texto plano copiable y descargable en archivo CODICE_PIARA_ETERNO.txt.
+  • Lore (sistema -> lore): Archivo canónico de La Gran Convergencia, los 100,014 fragmentos, Eco (Aura 7), Kieran y El Pacto de los Ecos.
+  • Partidas y Reinicio (sistema -> partidas): 3 ranuras independientes en localStorage, exportación/importación en archivo JSON y reinicio seguro en 2 pasos.
+  • Mapa, Vista y Cielo (sistema -> mapa-vista): Tamaño dinámico de mapa (Pequeño 30k, Estándar 100k o Personalizado 10k–300k), estilos de cámara, 5 cielos PBR, 3 modos Q-CORE, velocidad, pausa, minimapa y reproductor.
+  • Bitácora (sistema -> bitacora): Registro cronológico completo de eventos del mundo, combates, construcciones y transacciones.
+
+--- HUD EN PANTALLA Y BARRAS CONTEXTUALES ---
+• Barra Superior Izquierda: Botón "Centro de Mando [M]", indicador rápido y botón ocultar/mostrar HUD [H].
+• Barra Superior Derecha: Indicador compacto de turno J1/J2 (en Duelo Local), alertas de reinos IA y botón "Ir al Reino".
+• Barra Inferior Izquierda (Responsiva): Reproductor Musical Aethelgard OST (minimizable, lista de 8 pistas, volumen, silencio, bucle de pista y botón de apagado).
+• Barra Inferior Derecha: Minimapa Táctico del Globo Terráqueo (opcional en Sistema -> Mapa, Vista y Cielo; clic para teletransportar; muestra Estadios ◎, Fuentes ◈, Reliquias ◆ y Reinos ▢) + Controles rápidos de Cámara (Orbital / Cenital / Inmersiva), Reino J1, Gravedad [G] y Zoom 16m.
+• Barra Inferior Central Contextual (Mutuamente Excluyente):
+  1) Modo Combate en Estadio: Barras de HP de Campeón/Escuadra y Guardián, estilo automático elegido y botones [1] Apoyo, [2] Descarga, [3] Guardia, [4] Pulso, cambio de cámara (1ª Persona / Sobre Combatiente) y Retirarse.
+  2) Modo Espectador: Estado inmune en gradas, marcadores en vivo y botón "Salir por Puerta de Dimensión".
+  3) Estructura Seleccionada: Coordenadas, rotación, botón "Agarrar y Mover", "Rotar 45°", "Abrir Función", "Fortificar", "Reparar", "Conectar Reino/Nodo" y "Materiales (Tráfico)".
+  4) Barra de Tropa RTS Seleccionada: Conteo de tropas seleccionadas, "Avanzar", "Extraer" y limpiar selección.
+  5) Barra de Puerta de Dimensión Cercana: Aparece al aproximarse a un Estadio para entrar como Espectador o Combatiente.
+  6) Barra Flotante Semitransparente de Inspección en 1ª Persona: Aparece automáticamente al apuntar con el centro de la vista ("ojo") en modo Inmersivo y desaparece al apartar la vista. Si el objetivo es una estructura, muestra sus botones funcionales y acceso rápido [F].
+
+--- MODALES FUNCIONALES ESPECIALIZADOS ---
+• Hub Estructural / Matriz de Síntesis (SynthesisMatrixModal) — 6 Pestañas:
+  1. Núcleo 100 Techs (10 líneas científicas × Niveles I–X)
+  2. Mercado (conversión y red económica)
+  3. Armería (forja de armas científicas T1–T10 y evolución visual de blindaje 3D T0–T10)
+  4. Recolección (8 Enfoques de extracción y Dualidad de Enfoque)
+  5. Dones 50 (catálogo de los 50 Dones del Vacío y 5 Habilidades Especiales)
+  6. Bancos (compra de 4 nodos élite bancarios, votación en los 5 Bancos del Aéter, Rituales y ataque económico)
+• Modal Reto al Estadio (StadiumChallengeModal): Selector de Estadio, Campeón/Escuadra 4v4, Guardián vs Rival, Modo Espectador o Combatiente y compra exterior de armas en herreros/comerciantes.
+• Modal Fuentes y Consejo de Reencarnación (ReincarnationCouncilModal) — 3 Pestañas: Fuentes (5 santuarios), Rencor y Venganza (romper rencores o vengar aliados) y Consejo (5 Oráculos IA con ofrendas de Dones).
+• Modal Mercado Vial de Materiales (RoadConstructionMarketModal): Compra de materiales y kits usando Au-Q generado por peajes y tráfico comercial.
+• Modal Habitación Miniatura (MiniatureFloatingRoomModal): Editor de interiores 3D en cuadrícula -5..+5 con 3 temas visuales, 10 piezas miniatura y 3 presets rápidos.
+• Centro de Voz Gemini Live (GeminiLiveVoiceHub): Interfaz de comandos por voz/texto y arbitraje por turnos J1/J2.
+
+================================================================================
+03. CONTROLES, CÁMARAS, OJO EN 1ª PERSONA Y MODOS TÁCTILES
+================================================================================
+--- ATAJOS DE TECLADO ---
+• [M] o [Tab]: Abrir / cerrar el Centro de Mando Unificado.
+• [H]: Ocultar / mostrar toda la interfaz HUD para vista cinematográfica limpia.
+• [G]: Activar / desactivar Gravedad realista sobre el relieve sólido (en modo Gravedad, las pendientes reducen o impulsan la velocidad y el terreno nunca se atraviesa).
+• [Espacio]: Saltar en modo Gravedad o ascender suavemente en vuelo libre.
+• [W / A / S / D] o Flechas: Desplazar cámara / caminar sobre el globo en dirección de la mirada.
+• [Q / E]: Descender / ascender altitud (con límite estricto de suelo sólido que impide atravesar la primera capa del terreno).
+• [Shift]: Acelerador de velocidad de desplazamiento.
+• [L]: Activar / desactivar Bloqueo de Cursor ("Ojo Libre") en 1ª Persona para mirar 360° y apuntar de -89° (suelo bajo tus pies) hasta +89° (cielo y cenit).
+• [F]: Ejecutar directamente la función principal de la estructura que estás mirando en 1ª Persona.
+• [1], [2], [3], [4] (en combate de Estadio): [1] Apoyo, [2] Descarga de Arma, [3] Guardia, [4] Pulso Especial.
+• [Esc]: Cerrar menús, limpiar selección de tropas RTS, cancelar trazado de obra o liberar cursor.
+
+--- LOS 3 ESTILOS DE CÁMARA Y ZOOM POR RAYO VISUAL ---
+1. Táctica Orbital (tactica-orbital): Vista angular estratégica sobre el globo con órbita y desplazamiento libre.
+2. Cenital de Edición (cenital-edicion): Cámara casi vertical orientada a trazar carreteras/muros, editar obras y gestionar cuadrículas.
+3. 1ª Persona Inmersiva / Ojo (primera-persona):
+   - Inclinación vertical completa de -89° (suelo) a +89° (cielo, nubes volumétricas, sol/luna y auroras).
+   - Arrastre táctil o de ratón libre en la escena para orientar la mirada, además de Modo Ojo Libre [L].
+   - Zoom inteligente por Rayo Visual: la rueda del ratón o pellizco táctil acerca/aleja exactamente en la dirección 3D hacia donde apunta el ojo (cielo o suelo), con colisión física infranqueable contra la primera capa sólida del terreno.
+
+--- INSPECCIÓN EN 1ª PERSONA (DETECCIÓN DE MIRADA) ---
+Categorías detectadas automáticamente en la barra semitransparente:
+• Bóveda Celeste (Disco Solar, Astro Lunar o Cielo/Cenit con rumbo cardinal e inclinación en grados).
+• Estructuras Soberanas y Funcionales: Núcleo Central [F], Procesador Cuántico Q-CORE [F], Capital J1/J2 [F / Fortificar / +Tropa], Bancos y Embajadas [F], 40 Estadios [F], 5 Fuentes [F], Ciudades Flotantes [F], Mercados, Armerías, Recolección Pura, Carreteras Trazadas [Fortificar / Reparar / Conectar / Materiales] y Muros Inteligentes.
+• Unidades del Mundo (Tropa Aliada / Unidad NPC con HP, oficio, reino, arma y pensamiento actual).
+• Recursos, Biomas y Mundo: Dones del Vacío, Reliquias Legendarias, Árboles (Madera/Fruta), Minas, Depósitos Científicos de Recursos, Reinos Externos, Océano Perimetral y Terreno Continental (con Bioma, Altitud en metros y Pendiente en %).
+
+--- LOS 6 MODOS DE ACCIÓN TÁCTIL / RATÓN (TouchActionMode) ---
+1. rts: Selección directa de unidades, estructuras y orden de desplazamiento con clic.
+2. caja-rts: Arrastre rectangular (Marquee) para seleccionar múltiples tropas aliadas a la vez.
+3. agarrar-obra: Agarra y reubica estructuras propias sobre el terreno y permite rotarlas 45°.
+4. trazar-carretera: Traza calzadas curvas continuas con 1 dedo o ratón; se suavizan y reparan bordes automáticamente.
+5. trazar-muro: Traza Muros Inteligentes con 1 dedo o ratón; encaja automáticamente a <=14 m de murallas existentes, con previsualización y confirmación.
+6. rotar: Modo dedicado de rotación de obras.
+
+================================================================================
+04. UNIDADES, 8 OFICIOS, PERSONALIDADES Y CARTOGRAFÍA 1–50
+================================================================================
+Inventario inicial de cada nodo: 50 Alimento · 100 Madera.
+Géneros disponibles: Masculino y Femenino (nombres independientes y renombrables en Inicio -> Unidades).
+
+--- LOS 8 OFICIOS DE UNIDADES ---
+1. Recolector de Dones (Rec. Dones · clave: recolector-dones)
+   Regla de rol: Solo busca y recolecta dones luminosos en el mapa.
+2. Constructor (Constructor · clave: constructor)
+   Regla de rol: Construye Mercado, Equipo y Mejoras de Armas, Recolección Pura y obras (no puede crear Bancos ni sucursales).
+3. Guerrero (Guerrero · clave: guerrero)
+   Regla de rol: Único oficio capaz de equipar armas, mejorarlas y combatir enemigos.
+4. Herrero (Herrero · clave: herrero)
+   Regla de rol: Forja y mejora armas usando los minerales y madera recolectados.
+5. Leñador Forestal (Leñador · clave: lenador)
+   Regla de rol: Descubre y corta árboles para obtener madera o fruta.
+6. Minero (Minero · clave: minero)
+   Regla de rol: Encuentra minas ocultas y extrae minerales metálicos.
+7. Comerciante (Comerciante · clave: comerciante)
+   Regla de rol: Opera Mercados, estandariza rutas y fomenta alianzas comerciales.
+8. Erudito Científico (Erudito · clave: erudito)
+   Regla de rol: Investiga tecnologías de los Bancos y descifra cartas 1–50.
+
+--- LAS 4 PERSONALIDADES AUTÓNOMAS ---
+• Arquitecto / Arquitecta (arquitecto): Prioriza levantar muros unidos y cubiertas de techo
+  Velocidad base: ×1 | Pesos decisión (Construir 0.54 / Social 0.24 / Explorar 0.22) | Preferencias obra: Muro 0.52, Puerta 0.18, Techo 0.3
+  Habilidades prácticas asociadas: Mampostería continua, Anclaje de techos elevados, Nivelación de pilares, Unión de esquinas 90°
+• Explorador / Exploradora (explorador): Recorre el estadio buscando dones luminosos y puertas
+  Velocidad base: ×1.32 | Pesos decisión (Construir 0.28 / Social 0.26 / Explorar 0.46) | Preferencias obra: Muro 0.28, Puerta 0.48, Techo 0.24
+  Habilidades prácticas asociadas: Rastreo de dones luminosos, Apertura de puertas rápidas, Cartografía del coliseo, Trazado de pasajes
+• Sociable / Sociable (sociable): Busca conversar para desbloquear aprendizajes y gustos
+  Velocidad base: ×1.12 | Pesos decisión (Construir 0.3 / Social 0.5 / Explorar 0.2) | Preferencias obra: Muro 0.34, Puerta 0.36, Techo 0.3
+  Habilidades prácticas asociadas: Intercambio de saberes, Diseño de plazas comunes, Coordinación de obras, Comercio amistoso
+• Estratega / Estratega (estratega): Combina dones recolectados con muros, puertas y techos
+  Velocidad base: ×1.05 | Pesos decisión (Construir 0.48 / Social 0.3 / Explorar 0.22) | Preferencias obra: Muro 0.4, Puerta 0.25, Techo 0.35
+  Habilidades prácticas asociadas: Fortificación modular, Gestión de materiales, Cubiertas protectoras, Rutas estratégicas
+
+--- ESTADOS DE ACCIÓN DE UNIDAD ---
+caminando | construyendo | conversando | explorando | recolectando | atacando
+
+--- CARTOGRAFÍA NUMÉRICA (CARTAS #1 A #50) ---
+• Rango 1–10: Los Cimientos — Base obrera e infraestructura primaria; resiliencia pura sobre el terreno.
+• Rango 11–25: Mandos y Especialistas — Capataces, ingenieros de ruta, estrategas de campo y negociadores.
+• Rango 26–50: Altas Esferas y Maestras — Soberanos de los bancos y arquitectos que reescriben leyes económicas y vetos.
+Asignación natural: Peones/Leñadores/Mineros (#1–10), Constructores/Herreros/Guerreros (#11–25), Eruditos/Comerciantes (#26–50).
+
+--- UNIDADES ÉLITE EN VENTA POR BANCOS (MONEDAS PAZ) ---
+• Executor Munddi Aureo — "Gladiador Mercantil de Bóveda" (Banco Munddi)
+  Oficio: guerrero | Carta #46 | Arma T5 | HP 390 | Ataque 42 | Costo: 480 Monedas Paz
+  Habilidad predeterminada: Impacto Áureo + Doble Acopio Táctico
+  Detalle: Viene armado con Cañón de Plasma T5, carta Élite #46 y gran poder ofensivo.
+• Custodio Paz Soberano — "Campeón Incorruptible de Arena" (Banco Paz)
+  Oficio: guerrero | Carta #48 | Arma T6 | HP 460 | Ataque 48 | Costo: 680 Monedas Paz
+  Habilidad predeterminada: Escudo de Acuñación Paz + Contraataque Inmortal
+  Detalle: Guerrero supremo del Banco Paz con arma T6, resistencia superior y maestría en Estadios.
+• Arconte Fe Singularidad — "Vanguardia Cuántica Suprema" (Banco Fe)
+  Oficio: guerrero | Carta #50 | Arma T8 | HP 580 | Ataque 64 | Costo: 1150 Monedas Paz
+  Habilidad predeterminada: Golpe Taquiónico + Regeneración de Vacío
+  Detalle: Unidad legendaria de Banco Fe (Carta #50, Arma T8). Costo máximo para dominar cualquier Estadio.
+• Estratega Munddi Crystalline — "Explorador de Dones y Reliquias" (Banco Munddi)
+  Oficio: erudito | Carta #44 | Arma T4 | HP 310 | Ataque 32 | Costo: 390 Monedas Paz
+  Habilidad predeterminada: Rastreo Reliquia + Sabiduría de Síntesis
+  Detalle: Especialista armado con Lanza Láser T4 que localiza Dones y Reliquias a alta velocidad.
+
+================================================================================
+05. ARMERÍA, BLINDAJES 3D, HABILIDADES ESPECIALES Y 40 ESTADIOS
+================================================================================
+--- ARMAS CIENTÍFICAS FORJABLES (TIERS 1 A 10 · LÍNEA 4) ---
+• Tier 1: Cañón de Grafeno Mk-I (+6 Daño base) | Costo de forja: 12 Oricalco + 14 Energía Oscura
+• Tier 2: Rifle "Centella" (+10 Daño base) | Costo de forja: 16 Oricalco + 18 Energía Oscura
+• Tier 3: Torreta Gamma (+15 Daño base) | Costo de forja: 22 Oricalco + 24 Energía Oscura
+• Tier 4: Enjambre Quimera (+20 Daño base) | Costo de forja: 28 Oricalco + 30 Energía Oscura
+• Tier 5: Plasma PPT-7 (+26 Daño base) | Costo de forja: 35 Oricalco + 38 Energía Oscura
+• Tier 6: Microsingularidad (+33 Daño base) | Costo de forja: 42 Oricalco + 45 Energía Oscura
+• Tier 7: Guadaña Sónica (+41 Daño base) | Costo de forja: 50 Oricalco + 52 Energía Oscura
+• Tier 8: Escudo-Ariete MK-III (+50 Daño base) | Costo de forja: 60 Oricalco + 60 Energía Oscura
+• Tier 9: Singularidad Enana (+62 Daño base) | Costo de forja: 72 Oricalco + 75 Energía Oscura
+• Tier 10: Disruptor de Matriz (+78 Daño base) | Costo de forja: 90 Oricalco + 95 Energía Oscura
+
+--- EVOLUCIÓN DE BLINDAJE FÍSICO Y VISUAL 3D (TIERS 0 A 10 · LÍNEA 5) ---
+• Tier 0: Estándar | Multiplicador HP: ×1.00
+• Tier 1: Acero Vanguardia | Multiplicador HP: ×1.08
+• Tier 2: Acero del Vacío | Multiplicador HP: ×1.18
+• Tier 3: Oricalco | Multiplicador HP: ×1.30
+• Tier 4: Oricalco Reforzado | Multiplicador HP: ×1.44
+• Tier 5: Malla de Grafeno | Multiplicador HP: ×1.60
+• Tier 6: Diamante-Crystalline | Multiplicador HP: ×1.78
+• Tier 7: Nanocapas Autorep. | Multiplicador HP: ×1.98
+• Tier 8: Fase Desincronizada | Multiplicador HP: ×2.20
+• Tier 9: Caparazón Singularidad | Multiplicador HP: ×2.45
+• Tier 10: Material Divergente Planck | Multiplicador HP: ×2.80
+
+--- HABILIDADES ESPECIALES (CANJEADAS CON DONES DEL VACÍO) ---
+• Furia Cuántica de Élite (Costo: 2 Dones) — +35% Ataque ofensivo permanente para todos los nodos de tu Reino y duelos en Estadios.
+• Égida de Planck (Costo: 2 Dones) — +40% HP máximo para tu Reino y reducción pasiva de daño en arena.
+• Sintonizador Regenerativo (Costo: 3 Dones) — +22% HP máximo y regeneración activa de salud en combate autónomo y Estadios.
+• Vanguardia Crítica Omega (Costo: 4 Dones) — +28% Ataque base y probabilidad de impacto crítico ×1.75 en Estadios.
+• Soberanía Dimensional (Costo: 5 Dones) — +25% Velocidad de despliegue y +50% rendimiento en capturas y botín.
+
+--- ESTILOS DE COMBATE AUTOMÁTICO EN ESTADIOS ---
+• Asalto Ofensivo: Mitigación +6%, cadencia 1.00s, crítico 24% (Guerreros/Estrategas).
+• Bastión Defensivo: Mitigación +20%, cadencia 1.25s, crítico 12% (Arquitectos/Constructores/Mineros/Herreros).
+• Incursión Veloz: Mitigación +10%, cadencia 0.78s, crítico 28% (Exploradores/Rec. Dones/Leñadores).
+• Precisión Táctica: Mitigación +14%, cadencia 1.08s, crítico 20% (Equilibrado).
+
+--- LOS 40 ESTADIOS DIMENSIONALES (1 CADA 1,000 CUADROS) ---
+• Estadio 01 · Arena del Flujo [estadio-arena-1] | Tier 1 (moderno) | Pos (-210, 165) | Guardián: Centinela Alfa ("Guardián de Primer Circuito", HP 140, ATK 14) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 02 · Coliseo de Oricalco [estadio-arena-2] | Tier 2 (romano) | Pos (220, 165) | Guardián: Pretoriano Oricalco ("Campeón del Travertino", HP 215, ATK 20) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 03 · Coliseo Cuántico [estadio-arena-3] | Tier 3 (futurista) | Pos (-245, -215) | Guardián: Ejecutor Taquiónico ("Maestro de Titanio y Pulso", HP 295, ATK 26) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 04 · Anfiteatro del Vacío [estadio-arena-4] | Tier 4 (anfiteatro) | Pos (245, -215) | Guardián: Arconte del Vacío ("Custodio de Dones Antiguos", HP 390, ATK 33) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 05 · Gran Arena Suprema [estadio-arena-5] | Tier 5 (supremo) | Pos (0, 335) | Guardián: Campeón Divergente Omega ("Soberano de Planck", HP 520, ATK 42) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+• Estadio 06 · Sector 0,1 [estadio-sector-6] | Tier 1 (romano) | Pos (-450, 700) | Guardián: Custodio Sectorial 6 ("Guardián de Primer Circuito", HP 140, ATK 14) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 07 · Sector 0,-1 [estadio-sector-7] | Tier 2 (moderno) | Pos (-200, -1150) | Guardián: Custodio Sectorial 7 ("Campeón del Travertino", HP 250, ATK 24) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 08 · Sector 1,1 [estadio-sector-8] | Tier 3 (futurista) | Pos (1200, 950) | Guardián: Custodio Sectorial 8 ("Maestro de Titanio y Pulso", HP 365, ATK 34) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 09 · Sector -2,0 [estadio-sector-9] | Tier 4 (anfiteatro) | Pos (-1850, 150) | Guardián: Custodio Sectorial 9 ("Custodio de Dones Antiguos", HP 390, ATK 33) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 10 · Sector 2,-2 [estadio-sector-10] | Tier 5 (supremo) | Pos (1650, -1750) | Guardián: Custodio Sectorial 10 ("Soberano de Planck", HP 555, ATK 46) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+• Estadio 11 · Sector 0,4 [estadio-sector-11] | Tier 1 (romano) | Pos (0, 3850) | Guardián: Custodio Sectorial 11 ("Guardián de Primer Circuito", HP 210, ATK 22) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 12 · Sector -4,-4 [estadio-sector-12] | Tier 2 (moderno) | Pos (-3550, -3950) | Guardián: Custodio Sectorial 12 ("Campeón del Travertino", HP 215, ATK 20) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 13 · Sector 7,1 [estadio-sector-13] | Tier 3 (futurista) | Pos (6700, 650) | Guardián: Custodio Sectorial 13 ("Maestro de Titanio y Pulso", HP 330, ATK 30) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 14 · Sector -7,5 [estadio-sector-14] | Tier 4 (anfiteatro) | Pos (-6550, 4950) | Guardián: Custodio Sectorial 14 ("Custodio de Dones Antiguos", HP 460, ATK 41) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 15 · Sector 2,-9 [estadio-sector-15] | Tier 5 (supremo) | Pos (1750, -9500) | Guardián: Custodio Sectorial 15 ("Soberano de Planck", HP 520, ATK 42) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+• Estadio 16 · Sector 6,9 [estadio-sector-16] | Tier 1 (romano) | Pos (5900, 9400) | Guardián: Custodio Sectorial 16 ("Guardián de Primer Circuito", HP 175, ATK 18) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 17 · Sector -12,-3 [estadio-sector-17] | Tier 2 (moderno) | Pos (-12100, -3350) | Guardián: Custodio Sectorial 17 ("Campeón del Travertino", HP 285, ATK 28) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 18 · Sector 12,-6 [estadio-sector-18] | Tier 3 (futurista) | Pos (12450, -6400) | Guardián: Custodio Sectorial 18 ("Maestro de Titanio y Pulso", HP 295, ATK 26) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 19 · Sector -5,15 [estadio-sector-19] | Tier 4 (anfiteatro) | Pos (-5400, 14500) | Guardián: Custodio Sectorial 19 ("Custodio de Dones Antiguos", HP 425, ATK 37) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 20 · Sector -7,-16 [estadio-sector-20] | Tier 5 (supremo) | Pos (-6600, -16200) | Guardián: Custodio Sectorial 20 ("Soberano de Planck", HP 590, ATK 50) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+• Estadio 21 · Sector 17,8 [estadio-sector-21] | Tier 1 (romano) | Pos (17000, 8100) | Guardián: Custodio Sectorial 21 ("Guardián de Primer Circuito", HP 140, ATK 14) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 22 · Sector -19,6 [estadio-sector-22] | Tier 2 (moderno) | Pos (-19300, 5950) | Guardián: Custodio Sectorial 22 ("Campeón del Travertino", HP 250, ATK 24) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 23 · Sector 11,-19 [estadio-sector-23] | Tier 3 (futurista) | Pos (10900, -18600) | Guardián: Custodio Sectorial 23 ("Maestro de Titanio y Pulso", HP 365, ATK 34) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 24 · Sector 5,22 [estadio-sector-24] | Tier 4 (anfiteatro) | Pos (4800, 22400) | Guardián: Custodio Sectorial 24 ("Custodio de Dones Antiguos", HP 390, ATK 33) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 25 · Sector -20,-14 [estadio-sector-25] | Tier 5 (supremo) | Pos (-19750, -14050) | Guardián: Custodio Sectorial 25 ("Soberano de Planck", HP 555, ATK 46) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+• Estadio 26 · Sector 25,-3 [estadio-sector-26] | Tier 1 (romano) | Pos (25400, -3150) | Guardián: Custodio Sectorial 26 ("Guardián de Primer Circuito", HP 210, ATK 22) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 27 · Sector -17,21 [estadio-sector-27] | Tier 2 (moderno) | Pos (-17500, 20500) | Guardián: Custodio Sectorial 27 ("Campeón del Travertino", HP 215, ATK 20) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 28 · Sector -1,-28 [estadio-sector-28] | Tier 3 (futurista) | Pos (-1000, -28300) | Guardián: Custodio Sectorial 28 ("Maestro de Titanio y Pulso", HP 330, ATK 30) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 29 · Sector 21,21 [estadio-sector-29] | Tier 4 (anfiteatro) | Pos (20800, 21150) | Guardián: Custodio Sectorial 29 ("Custodio de Dones Antiguos", HP 460, ATK 41) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 30 · Sector -31,-2 [estadio-sector-30] | Tier 5 (supremo) | Pos (-30950, -1600) | Guardián: Custodio Sectorial 30 ("Soberano de Planck", HP 520, ATK 42) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+• Estadio 31 · Sector 25,-21 [estadio-sector-31] | Tier 1 (romano) | Pos (24950, -20600) | Guardián: Custodio Sectorial 31 ("Guardián de Primer Circuito", HP 175, ATK 18) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 32 · Sector -5,33 [estadio-sector-32] | Tier 2 (moderno) | Pos (-4700, 33350) | Guardián: Custodio Sectorial 32 ("Campeón del Travertino", HP 285, ATK 28) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 33 · Sector -20,-29 [estadio-sector-33] | Tier 3 (futurista) | Pos (-19850, -28900) | Guardián: Custodio Sectorial 33 ("Maestro de Titanio y Pulso", HP 295, ATK 26) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 34 · Sector 35,8 [estadio-sector-34] | Tier 4 (anfiteatro) | Pos (35450, 8200) | Guardián: Custodio Sectorial 34 ("Custodio de Dones Antiguos", HP 425, ATK 37) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 35 · Sector -33,19 [estadio-sector-35] | Tier 5 (supremo) | Pos (-32850, 18550) | Guardián: Custodio Sectorial 35 ("Soberano de Planck", HP 590, ATK 50) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+• Estadio 36 · Sector 12,-37 [estadio-sector-36] | Tier 1 (romano) | Pos (12100, -37200) | Guardián: Custodio Sectorial 36 ("Guardián de Primer Circuito", HP 140, ATK 14) | Botín: 55 Au-Q, 65 Alim, 18 Eo, 18 Cry, 6 Dia, 6 Ori, 4 Ng, 75 Mad, 35 Min, +3 Conoc, +25 Fama
+• Estadio 37 · Sector 17,37 [estadio-sector-37] | Tier 2 (moderno) | Pos (16750, 36800) | Guardián: Custodio Sectorial 37 ("Campeón del Travertino", HP 250, ATK 24) | Botín: 75 Au-Q, 40 Alim, 30 Eo, 52 Cry, 18 Dia, 46 Ori, 14 Ng, 45 Mad, 60 Min, +4 Conoc, +36 Fama
+• Estadio 38 · Sector -38,-16 [estadio-sector-38] | Tier 3 (futurista) | Pos (-38450, -16350) | Guardián: Custodio Sectorial 38 ("Maestro de Titanio y Pulso", HP 365, ATK 34) | Botín: 95 Au-Q, 45 Alim, 68 Eo, 58 Cry, 62 Dia, 34 Ori, 28 Ng, 40 Mad, 45 Min, +6 Conoc, +52 Fama
+• Estadio 39 · Sector 41,-14 [estadio-sector-39] | Tier 4 (anfiteatro) | Pos (40700, -14350) | Guardián: Custodio Sectorial 39 ("Custodio de Dones Antiguos", HP 390, ATK 33) | Botín: 125 Au-Q, 55 Alim, 72 Eo, 65 Cry, 78 Dia, 74 Ori, 76 Ng, 50 Mad, 55 Min, +8 Conoc, +72 Fama
+• Estadio 40 · Sector -21,39 [estadio-sector-40] | Tier 5 (supremo) | Pos (-20950, 39250) | Guardián: Custodio Sectorial 40 ("Soberano de Planck", HP 555, ATK 46) | Botín: 185 Au-Q, 110 Alim, 95 Eo, 95 Cry, 92 Dia, 92 Ori, 88 Ng, 100 Mad, 95 Min, +12 Conoc, +115 Fama
+
+================================================================================
+06. 50 DONES DEL VACÍO Y 108 TECNOLOGÍAS (MATRIZ 100 + ÁRBOL 8)
+================================================================================
+--- LOS 50 DONES DEL VACÍO RECOLECTABLES ---
+#01 · Acelerador de Partículas TAU [Cuántico] — +12% velocidad de recarga de habilidades activas y respuesta de campo.
+#02 · Núcleo de Resonancia Bariónica [Economía] — +6% extracción de Oro Cuántico y estabilidad de bóveda.
+#03 · Lente de Difracción Estelar [Ciencia] — +15% radio de descubrimiento de minas, árboles y dones.
+#04 · Condensador de Flujo Cero [Economía] — +7% generación de Energía Oscura en nodos y estructuras.
+#05 · Filamento de Titanio Orbital [Blindaje] — +6% puntos de vida máximos y dureza estructural.
+#06 · Oscilador Armónico de Piara [Cuántico] — +5% velocidad de desplazamiento táctico de todas las unidades.
+#07 · Catalizador Enzimático Verde [Economía] — +8% producción de Alimento Sintético y frutos.
+#08 · Prisma de Crystalline Puro [Economía] — +7% extracción de Cristal Crystalline.
+#09 · Diapasón Cinético de Impacto [Combate] — +7% daño físico de guerreros y torres.
+#10 · Códice de Cartografía Subespacial [Ciencia] — +12% obtención de Conocimiento Cuántico en diálogos y bancos.
+#11 · Matriz de Diamante Binario [Economía] — +8% generación de Diamante de Datos.
+#12 · Anillo de Levitación Magnética [Cuántico] — +6% movilidad en rutas y reducción de fatiga.
+#13 · Crisol de Oricalco Antiguo [Economía] — +8% refinado de Oricalco Programable.
+#14 · Celda de Nanogel Criogénico [Economía] — +8% síntesis de Nanogeles de Memoria.
+#15 · Escudo Deflector de Muones [Blindaje] — +8% absorción de daño en combate cercano.
+#16 · Brújula de Singularidad Norte [Ciencia] — +10% velocidad de exploración en sectores lejanos.
+#17 · Inyector de Plasma Frío [Combate] — +8% penetración de armadura en ataques armados.
+#18 · Archivo de las Tres Potencias [Ciencia] — +14% generación de Fama diplomática en tratados.
+#19 · Piedra Angular del Tablero [Blindaje] — +10% resistencia de muros y estructuras construidas.
+#20 · Sello de Liquidez Munddi [Economía] — +9% rendimiento en intercambios de Mercado.
+#21 · Astrolabio de Frecuencias [Ciencia] — +10% ganancia de aprendizaje al conversar entre nodos.
+#22 · Bobina Tesla de Vacío [Combate] — +9% daño energético y alcance de tiro.
+#23 · Malla Hexagonal de Grafeno [Blindaje] — +9% blindaje ligero sin pérdida de velocidad.
+#24 · Giroscopio de Fase Rápida [Cuántico] — +8% agilidad y probabilidad de evasión.
+#25 · Reactor de Microfusión [Economía] — +10% producción energética general.
+#26 · Cincel Cuántico de Forja [Combate] — -10% coste al forjar armas científicas en Armería.
+#27 · Báscula del Equilibrio Paz [Blindaje] — +10% regeneración pasiva de nodos aliados.
+#28 · Llama de Convicción Fe [Combate] — +10% daño crítico en duelos decisivos.
+#29 · Condensador de Cronones [Cuántico] — +12% velocidad de construcción y producción.
+#30 · Cristal de Memoria Histórica [Ciencia] — +12% Conocimiento generado al inspeccionar Bancos.
+#31 · Turbinas de Flujo laminar [Cuántico] — +7% velocidad global en mapa abierto.
+#32 · Estabilizador Molecular Ng-X [Blindaje] — +10% eficacia de reparación con Nanogeles.
+#33 · Emisor de Ondas Sónicas [Combate] — +10% potencia contra escudos y defensas rivales.
+#34 · Espejo de Datos Fractales [Ciencia] — +14% eficiencia de escáner táctico.
+#35 · Relicario de Oro Cuántico [Economía] — +12% acumulación de Oro Cuántico y reservas.
+#36 · Yunque de Gravedad Comprimida [Combate] — +11% potencia de armas pesadas.
+#37 · Cúpula de Silencio Táctico [Blindaje] — +11% resistencia a desconexión y control.
+#38 · Vector de Impulso Taquiónico [Cuántico] — +9% velocidad de reacción en combate.
+#39 · Semilla Biosintética Eterna [Economía] — +12% rendimiento en árboles frutales y madereros.
+#40 · Corona de Cartas Maestras [Ciencia] — +15% prestigio y peso diplomático en Reinos.
+#41 · Núcleo de Antimateria Dócil [Combate] — +12% potencia ofensiva total.
+#42 · Tejido de Planck Primordial [Blindaje] — +14% integridad física y resistencia al impacto.
+#43 · Sincronizador de Realidades [Cuántico] — +10% cadencia de disparo y velocidad de maniobra.
+#44 · Bóveda Portátil de Síntesis [Economía] — +12% rendimiento global de todos los recolectores.
+#45 · Ojo de la Matriz Central [Ciencia] — +16% radio de visión e inteligencia predictiva.
+#46 · Lanza de Fotones Coherentes [Combate] — +14% daño perforante de largo alcance.
+#47 · Égida de Singularidad Pura [Blindaje] — +15% resistencia de aura y blindaje.
+#48 · Cámara de Resonancia Infinita [Cuántico] — +15% velocidad de investigación y síntesis.
+#49 · Estandarte del Primer Reino [Ciencia] — +20% cohesión de Reino y Fama internacional.
+#50 · Corazón de la Matriz [Cuántico] — Maestría Suprema: +25% a recolección, ataque, velocidad y blindaje.
+
+--- LAS 100 TECNOLOGÍAS PROGRESIVAS (10 LÍNEAS × NIVELES I A X) ---
+
+LÍNEA 1: RECOLECCIÓN CUÁNTICA (Economía) — Escala la producción de Au-Q, Alimento, Eo, Cry, Dia, Ori y Ng.
+  I. Optimizador de Flujo Básico: +3% producción de Oro Cuántico | Costo: 41 Au-Q, 24 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Sincronizador de Ciclos de Cultivo: +5% producción de Alimento Sintético | Costo: 69 Au-Q, 42 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Red de Extracción de Vacío: +6% producción de Energía Oscura | Costo: 103 Au-Q, 64 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Microrreflectores de Cristal: +7% producción de Cristal Crystalline | Costo: 143 Au-Q, 90 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Colector de Diamante Fractal: +8% producción de Diamante de Datos | Costo: 190 Au-Q, 120 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Aleación Autorreplicante de Oricalco: +9% producción de Oricalco Programable | Costo: 243 Au-Q, 154 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Fermentador de Nanogeles Avanzado: +10% producción de Nanogeles de Memoria | Costo: 303 Au-Q, 192 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Matriz de Recuperación de Pérdidas: Reduce el coste de mantenimiento de unidades en 12% | Costo: 369 Au-Q, 234 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Sinfonía de Extracción Unificada: +15% a todos los recursos en Enfoque Equilibrado | Costo: 441 Au-Q, 280 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Singularidad Cosechadora Omega: +20% a la producción de todos los recursos primarios | Costo: 520 Au-Q, 330 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 2: VELOCIDAD Y MOVILIDAD TÁCTICA (Movilidad) — Servomotores, propulsores y habilidad Carga Súbita.
+  I. Servomotores de Precisión: +4% velocidad de movimiento de Peones Cosechadores | Costo: 41 Au-Q, 24 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Impulsores Iónicos de Maniobra: +5% velocidad de todas las unidades ligeras | Costo: 69 Au-Q, 42 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Reducción de Masa Inercial: +6% velocidad general y reduce penalización por terreno | Costo: 103 Au-Q, 64 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Circuitos de Respuesta Sináptica: +7% velocidad de unidades pesadas y guerreros | Costo: 143 Au-Q, 90 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Aceleradores de Positrón: +8% velocidad de desplazamiento en el tablero | Costo: 190 Au-Q, 120 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Transmisión Superconductora: +10% velocidad de ataque y cadencia | Costo: 243 Au-Q, 154 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Propulsores de Impulso Corto: Habilita Carga Súbita (+40% velocidad durante 6s) | Costo: 303 Au-Q, 192 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Sinapsis Relativista: +12% velocidad de reacción y +10% esquiva | Costo: 369 Au-Q, 234 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Corredores de Flujo Taquiónico: +15% velocidad aliada dentro del Reino | Costo: 441 Au-Q, 280 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Propulsión de Curvatura Local: +20% velocidad total de todas las unidades | Costo: 520 Au-Q, 330 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 3: FUERZA Y POTENCIA DE ATAQUE (Ofensiva) — Balística, plasma, penetración y Colisionador de Hadrones Táctico.
+  I. Calibración Balística Inicial: +5% daño físico en ataques | Costo: 41 Au-Q, 24 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Núcleos de Impacto Cinético: +7% penetración de blindaje | Costo: 69 Au-Q, 42 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Amplificadores de Pulso: +9% potencia de armas energéticas | Costo: 103 Au-Q, 64 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Sobrecarga de Condensadores: +11% daño crítico y +5% probabilidad crítica | Costo: 143 Au-Q, 90 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Matrices de Enfoque Láser: +13% alcance efectivo y precisión | Costo: 190 Au-Q, 120 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Cargas de Antimateria Ligera: +15% daño contra estructuras y muros | Costo: 243 Au-Q, 154 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Resonancia Destructiva: Cada impacto reduce un 10% la armadura rival | Costo: 303 Au-Q, 192 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Fisión Dirigida Táctica: +18% potencia ofensiva total | Costo: 369 Au-Q, 234 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Colisionador de Hadrones Táctico: Habilidad activa de descarga táctica de alto impacto | Costo: 441 Au-Q, 280 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Singularidad Balística Suprema: +25% daño global y perforación de escudos | Costo: 520 Au-Q, 330 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 4: ARMAMENTO OFENSIVO AVANZADO (Armería) — Desbloquea armas científicas desde Cañón de Grafeno al Disruptor de Matriz.
+  I. Cañón de Grafeno Mk-I: Desbloquea arma ligera de alta velocidad en Armería | Costo: 41 Au-Q, 24 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Rifle "Centella" de Inducción: Rifle electromagnético de ráfaga rápida | Costo: 69 Au-Q, 42 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Torreta Gamma Orbital: Sistema de artillería defensiva Gamma para estructuras | Costo: 103 Au-Q, 64 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Lanzador Enjambre Quimera: Microproyectiles guiados de dispersión táctica | Costo: 143 Au-Q, 90 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Cañón de Plasma PPT-7: Arma térmica de alto poder contra armaduras | Costo: 190 Au-Q, 120 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Lanzamisiles de Microsingularidad: Proyectiles gravitacionales de área | Costo: 243 Au-Q, 154 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Guadaña Sónica de Alta Frecuencia: Arma cuerpo a cuerpo sónica de corte continuo | Costo: 303 Au-Q, 192 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Proyector Escudo-Ariete MK-III: Escudo cinético ofensivo de vanguardia | Costo: 369 Au-Q, 234 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Cañón de Singularidad Enana: Cañón pesado de colapso gravitacional | Costo: 441 Au-Q, 280 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Disruptor de Matriz Cuántica: Arma definitiva capaz de anular campos y defensas | Costo: 520 Au-Q, 330 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 5: BLINDAJE Y MATERIALES ENDURECIDOS (Defensa 3D) — Evolución visual y física desde Acero Vanguardia al Material Divergente de Planck.
+  I. Acero Vanguardia: +8% HP máximo · Acabado metálico Vanguardia | Costo: 41 Au-Q, 24 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Acero del Vacío: +10% HP y -5% daño recibido | Costo: 69 Au-Q, 42 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Oricalco Estructural: +12% HP · Refuerzo visible de Oricalco áureo | Costo: 103 Au-Q, 64 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Oricalco Reforzado: +14% HP y -8% daño cinético | Costo: 143 Au-Q, 90 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Malla de Grafeno Puro: +16% HP · Retícula hexagonal de grafeno 3D | Costo: 190 Au-Q, 120 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Compuesto Diamante-Crystalline: +18% HP · Facetas cristalinas protectoras | Costo: 243 Au-Q, 154 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Nanocapas de Autoreparación: +20% HP y regeneración pasiva continua | Costo: 303 Au-Q, 192 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Blindaje de Fase Desincronizada: +22% HP y +12% evasión de golpes | Costo: 369 Au-Q, 234 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Caparazón de Singularidad: +25% HP y aura gravitacional defensiva | Costo: 441 Au-Q, 280 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Material Divergente de Planck: +35% HP, inmunidad parcial a críticos y malla Planck 3D | Costo: 520 Au-Q, 330 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 6: ESTUDIOS AVANZADOS Y CONOCIMIENTO CUÁNTICO (Ciencia) — Dones ocultos, Dualidad de Enfoque y Modo Visión Táctica.
+  I. Método Científico Unificado: +10% Conocimiento generado | Costo: 41 Au-Q, 23 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Sensores de Espectro Dones: +35% radio de detección de minas y dones | Costo: 69 Au-Q, 39 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Criptografía de Cartas #1–50: +15% aprendizaje al dialogar entre nodos | Costo: 103 Au-Q, 57 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Simulación Predictiva de Rutas: Optimiza rutas hacia los depósitos más ricos | Costo: 143 Au-Q, 77 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Escáner Subespacial Profundo: Revela todos los Dones del Vacío sin recoger en el minimapa | Costo: 190 Au-Q, 100 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Laboratorio de Síntesis Acelerada: -15% costo en Conocimiento de investigaciones | Costo: 243 Au-Q, 125 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Dualidad de Enfoque Cuántico: Permite activar 2 Enfoques de recolección simultáneos | Costo: 303 Au-Q, 153 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Modo Visión Táctica: Habilita visor táctico en tiempo real sobre sectores | Costo: 369 Au-Q, 183 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Teoría de Campo Unificada: +25% potencia de todos los Dones recolectados | Costo: 441 Au-Q, 215 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Omnisciencia de la Matriz: +40% Conocimiento global y visibilidad total | Costo: 520 Au-Q, 250 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 7: EFICIENCIA DE RECURSOS Y SOSTENIBILIDAD (Sostenibilidad) — Reciclaje de chatarra, reducción de costes y economía circular.
+  I. Reciclaje de Escoria Mineral: +10% aprovechamiento en minería | Costo: 41 Au-Q, 23 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Logística Cero-Fricción: +12% capacidad de carga por nodo | Costo: 69 Au-Q, 39 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Sintetizador Hidropónico Cerrado: -15% consumo de alimento en misiones | Costo: 103 Au-Q, 57 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Condensadores Ambientales: -12% gasto de Energía Oscura | Costo: 143 Au-Q, 77 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Arquitectura Modular Ligera: -15% coste de construcción de estructuras | Costo: 190 Au-Q, 100 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Reprocesamiento de Chatarra Bélica: Recupera 25% recursos tras cada combate | Costo: 243 Au-Q, 125 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Almacenamiento Criogénico Ng: +20% rendimiento de reservas científicas | Costo: 303 Au-Q, 153 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Economía Circular de Reino: -20% coste de mantenimiento de murallas de Reino | Costo: 369 Au-Q, 183 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Conversión Masa-Energía Segura: Reduce fricción de conversión en Mercado | Costo: 441 Au-Q, 215 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Autosuficiencia Perpetua: -30% coste total en creación de obras y armas | Costo: 520 Au-Q, 250 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 8: VELOCIDAD DE PRODUCCIÓN Y CONSTRUCCIÓN (Ingeniería) — Drones, Nanogeles de reparación, Forja Instantánea y Clon de Bóveda.
+  I. Ensamblaje Asistido por Drones: +12% velocidad de construcción | Costo: 41 Au-Q, 23 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Moldes de Hormigón Cuántico: +15% rapidez al levantar cordones de muros | Costo: 69 Au-Q, 39 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Forja Térmica Continua: +18% cadencia de forjado en Armería | Costo: 103 Au-Q, 57 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Protocolo de Despliegue Rápido: -25% tiempo de recuperación de nodos caídos | Costo: 143 Au-Q, 77 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Impresión Molecular con Nanogeles: Permite reparar estructuras y HP usando Ng | Costo: 190 Au-Q, 100 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Líneas de Montaje Paralelas: +25% velocidad de acopio y procesado | Costo: 243 Au-Q, 125 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Forja Instantánea: Habilidad activa: forja arma sin espera en Armería | Costo: 303 Au-Q, 153 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Clon de Bóveda: Resguarda el 100% de recursos clave frente a pérdidas | Costo: 369 Au-Q, 183 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Nanoconstructores Autónomos: +35% velocidad de expansión de Reinos | Costo: 441 Au-Q, 215 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Génesis Estructural Inmediata: +50% velocidad global de producción y obra | Costo: 520 Au-Q, 250 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 9: FORTALEZA DE AURAS Y RESISTENCIA (Supervivencia) — Cohesión de reino, Protocolo Fénix, Reclusión Cuántica e Inmortalidad.
+  I. Anclaje Neural Básico: +10% resistencia a desconexión y retroceso | Costo: 41 Au-Q, 23 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Aura de Cohesión de Grupo: +8% defensa para aliados cercanos | Costo: 69 Au-Q, 39 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Blindaje Psiónico de Bóveda: +15% firmeza moral en diálogos diplomáticos | Costo: 103 Au-Q, 57 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Estabilizadores de Campo Local: +15% recuperación de aura tras combate | Costo: 143 Au-Q, 77 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Estandarte de Resistencia Bancaria: +20% defensa de guarnición en Reino | Costo: 190 Au-Q, 100 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Sincronía de Enjambre Aliado: +12% poder cuando hay ≥3 aliados en sector | Costo: 243 Au-Q, 125 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Protocolo Fénix: Reactiva nodos caídos con 45% HP y pulso protector | Costo: 303 Au-Q, 153 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Reclusión Cuántica: -25% daño recibido dentro del cordón de muros del Reino | Costo: 369 Au-Q, 183 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Égida de Soberanía: +40% resistencia del cordón de muros | Costo: 441 Au-Q, 215 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Inmortalidad de la Matriz: Regeneración continua y resiliencia suprema del aura | Costo: 520 Au-Q, 250 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+LÍNEA 10: COMERCIO, DIPLOMACIA Y FAMA (Comercio) — Comisiones reducidas, Contratos 7d, Embajada, Emporio del Vacío y Fama.
+  I. Estandarización de Pesos y Cartas: +10% ganancia en operaciones de Mercado | Costo: 41 Au-Q, 23 Cry, 0 Eo, 0 Dia, 0 Ori, 0 Ng, 1 Conoc
+  II. Tratado de Libre Tránsito: +15% velocidad de comerciantes y caravanas | Costo: 69 Au-Q, 39 Cry, 17 Eo, 0 Dia, 0 Ori, 0 Ng, 2 Conoc
+  III. Reducción de Aranceles Bancarios: Reduce comisión de Mercado en un 40% | Costo: 103 Au-Q, 57 Cry, 36 Eo, 27 Dia, 0 Ori, 0 Ng, 3 Conoc
+  IV. Oratoria y Persuasión de Cartas: +1 afinidad base en todos los diálogos | Costo: 143 Au-Q, 77 Cry, 59 Eo, 51 Dia, 32 Ori, 0 Ng, 4 Conoc
+  V. Contratos a Futuro (7 días): Habilita predicción de precios 7d y contratos premium | Costo: 190 Au-Q, 100 Cry, 84 Eo, 78 Dia, 56 Ori, 38 Ng, 4 Conoc
+  VI. Diplomacia de Alto Nivel: Acelera la formación de alianzas y Reinos | Costo: 243 Au-Q, 125 Cry, 113 Eo, 108 Dia, 82 Ori, 60 Ng, 5 Conoc
+  VII. Embajada de Piara: Desbloquea rango Embajada: +Fama/min y revela aliados | Costo: 303 Au-Q, 153 Cry, 144 Eo, 141 Dia, 111 Ori, 85 Ng, 6 Conoc
+  VIII. Rutas Comerciales Transfronterizas: +30% flujo de recursos entre Bancos y Reinos | Costo: 369 Au-Q, 183 Cry, 179 Eo, 176 Dia, 142 Ori, 112 Ng, 7 Conoc
+  IX. Emporio del Vacío: +40% generación de Fama y descuentos en Mercado | Costo: 441 Au-Q, 215 Cry, 218 Eo, 215 Dia, 176 Ori, 141 Ng, 8 Conoc
+  X. Hegemonía Económica Global: +50% Fama total y cero comisión bancaria | Costo: 520 Au-Q, 250 Cry, 259 Eo, 256 Dia, 212 Ori, 172 Ng, 8 Conoc
+
+--- ÁRBOL DE TECNOLOGÍA DE LOS 3 BANCOS (8 TECNOLOGÍAS CLÁSICAS) ---
+• [Banco Munddi · Tier 1] Cartografía de Rutas (1 Conoc) | Req: Ninguno — +60% radio para descubrir árboles, minas y dones ocultos.
+• [Banco Munddi · Tier 2] Logística de Mercado (2 Conoc) | Req: cartografia-campo — +50% rendimiento en Mercados y +25% eficiencia de recolección.
+• [Banco Munddi · Tier 3] Red Global de Suministro (3 Conoc) | Req: logistica-mercado — +60% madera/fruta por árbol y regeneración 2× en recursos.
+• [Banco Paz · Tier 1] Cimientos Sostenibles (1 Conoc) | Req: Ninguno — -25% costo de estructuras y +25% rapidez de construcción.
+• [Banco Paz · Tier 2] Pacto de No Agresión (2 Conoc) | Req: arquitectura-eficiente — Mejora la diplomacia entre nodos (+alianzas) y +30% defensa.
+• [Banco Fe · Tier 1] Temple de Convicción (1 Conoc) | Req: Ninguno — +35% eficiencia al talar árboles, cosechar fruta y minar.
+• [Banco Fe · Tier 2] Forja de Alto Riesgo (2 Conoc) | Req: herramientas-acero — -35% mineral al forjar armas y +30% poder en Guerreros.
+• [Banco Fe · Tier 3] Cartas Maestras (26–50) (3 Conoc) | Req: forja-avanzada, pacto-estabilidad — +50% combate en Guerreros y +45% eficiencia global en obras.
+
+================================================================================
+07. ESTRUCTURAS, 12 SEDES BANCARIAS, VÍAS, MUROS, VEHÍCULOS Y CIUDAD FLOTANTE
+================================================================================
+--- ESTRUCTURAS PRINCIPALES CONSTRUIBLES (NODO / JUGADOR) ---
+• Mercado (mercado) | Costo base: 50 Alimento + 100 Madera | Función: Estandariza el intercambio comercial, genera alimento y madera y fortalece rutas aliadas.
+• Equipo y Mejoras de Armas (equipo-mejoras-armas) | Costo base: 50 Alimento + 100 Madera | Función: Habilita forja avanzada de armas con minerales, subida de nivel bélico y equipamiento de Guerreros.
+• Recolección Pura (recoleccion-pura) | Costo base: 50 Alimento + 100 Madera | Función: Centro de acopio puro: +35% rendimiento en tala de árboles, cosecha frutal, minería y recolección de dones.
+
+--- LAS 12 ESTRUCTURAS INSTITUCIONALES BANCARIAS (NO CONSTRUIBLES POR JUGADOR) ---
+• Banco Central Munddi [Banco Central · banco-munddi] — Sede soberana del Banco Munddi. Controla las rutas globales de recursos y estandariza los mercados.
+• Banco Central Paz [Banco Central · banco-paz] — Sede soberana del Banco Paz. Custodia la estabilidad, los pactos de no agresión y la retaguardia.
+• Banco Central Fe [Banco Central · banco-fe] — Sede soberana del Banco Fe. Respalda el crédito moral, las cartas maestras y operaciones de alto riesgo.
+• Embajada Banco Munddi [Embajada Bancaria · banco-munddi] — Embajada diplomática y comercial del Banco Munddi. Permite consultar el mercado global, rutas activas y liquidez de la red económica.
+• Embajada Banco Paz [Embajada Bancaria · banco-paz] — Embajada diplomática de Banco Paz. Expone datos de estabilidad, reservas de Monedas Paz y tratados del mercado global.
+• Embajada Banco Fe [Embajada Bancaria · banco-fe] — Embajada diplomática de Banco Fe. Reporta índices especulativos, primas globales y flujo de crédito de la red económica.
+• Bóveda Logística Munddi [Estructura de Banco · banco-munddi] — Estructura blindada de reserva y compensación aduanera del Banco Munddi. Inmutable en el terreno.
+• Bastión de Custodia Paz [Estructura de Banco · banco-paz] — Estructura archivística y defensiva del Banco Paz para resguardo de tratados y estabilidad territorial.
+• Torre de Crédito Fe [Estructura de Banco · banco-fe] — Estructura de emisión fiduciaria y evaluación de cartas 26–50 perteneciente al Banco Fe.
+• Sucursal Banco Munddi [Sucursal Bancaria · banco-munddi] — Oficina regional del Banco Munddi que enlaza rutas locales con la red comercial central.
+• Sucursal Banco Paz [Sucursal Bancaria · banco-paz] — Oficina regional del Banco Paz que asiste acuerdos pacíficos y consolidación de nodos.
+• Sucursal Banco Fe [Sucursal Bancaria · banco-fe] — Oficina regional del Banco Fe que otorga respaldo ideológico y crédito táctico a los nodos.
+
+--- NIVELES DE FORTIFICACIÓN DE MURALLAS Y MUROS INTELIGENTES (NV.0–5) ---
+• Nv.0 Muralla Base: +0% Defensa | Costo base: Sin costo | Cordón inicial de piedra y argamasa.
+• Nv.1 Empalizada Reforzada: +20% Defensa | Costo base: 45 Mad · 35 Min · 25 Au-Q | Vigas de madera selladas y contrafuertes minerales.
+• Nv.2 Piedra Ciclópea: +45% Defensa | Costo base: 80 Mad · 85 Min · 50 Au-Q | Bloques ensamblados de alta densidad y almenas de acero.
+• Nv.3 Bastión Cristal Cry: +80% Defensa | Costo base: 110 Min · 30 Cry · 90 Au-Q | Refuerzo cristalino Cry que disipa impactos de asedio.
+• Nv.4 Ciudadela de Oricalco: +130% Defensa | Costo base: 140 Min · 40 Cry · 20 Ori · 140 Au-Q | Blindaje áureo de Oricalco con torres estabilizadoras.
+• Nv.5 Muralla Cuántica Eterna: +200% Defensa | Costo base: 180 Min · 60 Cry · 35 Ori · 15 Dia · 220 Au-Q | Barrera diamantina de rango soberano máximo.
+
+--- NIVELES DE FORTIFICACIÓN DE CARRETERAS INTELIGENTES (NV.0–5) ---
+• Nv.0 Terracería Vial: +5 m/s Vel | Peaje ×1 | +0% Def | Costo base: Sin costo | Calzada estándar con bordes nivelados (+5 Vel).
+• Nv.1 Calzada Empedrada: +6.5 m/s Vel | Peaje ×1.25 | +15% Def | Costo base: 25 Mad · 25 Min · 15 Au-Q | Adoquines y bordillos de madera/mineral (+6.5 Vel · ×1.25 peaje).
+• Nv.2 Vía Imperial: +8.5 m/s Vel | Peaje ×1.55 | +35% Def | Costo base: 45 Mad · 55 Min · 30 Au-Q | Doble carril con refuerzo metálico (+8.5 Vel · ×1.55 peaje).
+• Nv.3 Autopista Cry: +11 m/s Vel | Peaje ×1.9 | +60% Def | Costo base: 65 Min · 20 Cry · 55 Au-Q | Rieles conductores de cristal Cry (+11.0 Vel · ×1.9 peaje).
+• Nv.4 Corredor de Oricalco: +13.5 m/s Vel | Peaje ×2.3 | +90% Def | Costo base: 85 Min · 25 Cry · 15 Ori · 90 Au-Q | Calzada blindada áurea para convoyes pesados (+13.5 Vel · ×2.3 peaje).
+• Nv.5 Vía Cuántica Eterna: +16.5 m/s Vel | Peaje ×2.8 | +140% Def | Costo base: 110 Min · 35 Cry · 25 Ori · 10 Dia · 140 Au-Q | Levitación magnética sobre trazado curvo perfecto (+16.5 Vel · ×2.8 peaje).
+
+--- MERCADO VIAL DE MATERIALES (CON AU-Q DE TRÁFICO) ---
+• Madera Estructural [Básicos] — Costo: 14 Au-Q Tráfico -> Rinde: +25 Madera (Carreteras · Murallas Nv.1 · Reparación)
+• Minerales de Cantera [Básicos] — Costo: 18 Au-Q Tráfico -> Rinde: +25 Minerales (Murallas Nv.2 · Vías · Reparación)
+• Cristal Crystalline (Cry) [Avanzados] — Costo: 26 Au-Q Tráfico -> Rinde: +12 Cry (Bastiones Nv.3 · Autopistas Cry)
+• Oricalco Programable (Ori) [Avanzados] — Costo: 34 Au-Q Tráfico -> Rinde: +8 Ori (Ciudadelas Nv.4 · Corredores Ori)
+• Diamante de Datos (Dia) [Avanzados] — Costo: 42 Au-Q Tráfico -> Rinde: +5 Dia (Fortificación Máxima Nv.5)
+• Energía Oscura (Eo) [Avanzados] — Costo: 22 Au-Q Tráfico -> Rinde: +10 Eo (Flotas Nómadas · Tecnología Vial)
+• Kit Reparación de Muralla y Bordes [Kits] — Costo: 18 Au-Q Tráfico -> Rinde: +15 Madera, +15 Minerales (1× Reparación Completa)
+• Kit Trazado Vial (100 m) [Kits] — Costo: 30 Au-Q Tráfico -> Rinde: +30 Madera, +25 Minerales (Construcción de Carreteras)
+• Kit Fortificación de Bastión [Kits] — Costo: 68 Au-Q Tráfico -> Rinde: +60 Minerales, +20 Cry, +10 Ori (Fortificación Acelerada)
+
+--- LAS 5 FACCIONES DE VEHÍCULOS LOGÍSTICOS ---
+• Caravana Gremial Munddi (caravana-munddi): Vel. fuera de vía 9.5 m/s | Capacidad 24 u. | Dimensión 3.1×1.55 m | Costo: 35 Mad · 20 Min · 30 Au-Q
+  Carreta mercantil equilibrada de alto rendimiento entre mercados y minas.
+• Expreso Ferro-Paz (expreso-paz): Vel. fuera de vía 15.5 m/s | Capacidad 14 u. | Dimensión 2.9×1.25 m | Costo: 30 Mad · 35 Min · 55 Au-Q
+  Mensajero veloz especializado en rutas entre reinos y entrega rápida a Capital.
+• Convoy Blindado Fe (convoy-fe): Vel. fuera de vía 7 m/s | Capacidad 46 u. | Dimensión 3.9×2 m | Costo: 50 Mad · 55 Min · 10 Cry · 45 Au-Q
+  Transporte pesado acorazado con enorme capacidad de minerales y cristales.
+• Deslizador Aerocuántico (deslizador-cuantico): Vel. fuera de vía 23.5 m/s | Capacidad 18 u. | Dimensión 2.7×1.35 m | Costo: 25 Min · 25 Cry · 12 Ori · 90 Au-Q
+  Vehículo de levitación ultrarrápida optimizado para autopistas fortificadas.
+• Flota Mercantil Nómada (flota-nomada): Vel. fuera de vía 12.5 m/s | Capacidad 28 u. | Dimensión 3.3×1.6 m | Costo: 40 Mad · 30 Min · 8 Eo · 50 Au-Q
+  Todoterreno versátil de larga distancia para sectores lejanos del mapa.
+
+--- CIUDAD FLOTANTE DE AÉTER Y HABITACIÓN MINIATURA 3D ---
+• Costo de Ciudad Flotante: 100.000 Dones + 200.000 de cada uno de los 9 recursos primarios (Tesorería inicial de Dones del jugador: 250.000).
+• Turismo y Boletos: Requiere Diploma de Turismo en Banco Paz (100 Dones). Rango de boleto: 25 a 500 Au-Q.
+• Temas de Habitación Miniatura: Obsidiana del Aéter | Mármol Solar | Invernadero Cristal.
+• Presets de Habitación: Ciudadela Mini (ciudadela-mini), Jardín de Recursos (jardin-recursos) y Limpiar.
+• Las 10 Piezas Miniatura Colocables (Cuadrícula -5..+5):
+  - Muro Miniatura (muros): Pequeño tramo almenado de piedra tallada para bordear tu habitación.
+  - Torre Vigía Mini (muros): Torreta miniatura de esquina con fanal luminoso.
+  - Soldado Pequeño (tropa): Figurita articulada de soldado con escudo y lanza ceremonial.
+  - Centinela Arcano (tropa): Pequeño guardián dorado del Aéter que decora pasillos reales.
+  - Cristales Mini (recursos): Racimo miniatura de Energía Oscura y cristales luminiscentes.
+  - Reserva Au-Q Mini (recursos): Pequeña bóveda decorativa con lingotes y diamantes en escala reducida.
+  - Bonsái Real (recursos): Árbol miniatura viviente con copa esmeralda para jardines interiores.
+  - Yunque Oricalco (recursos): Mineral raro y pequeño yunque ornamental de forja soberana.
+  - Estandarte Mini (emblema): Banderín ceremonial en miniatura para turistas y visitantes.
+  - Cúpula Central (emblema): Maqueta de la cúpula soberana en miniatura como pieza central.
+
+================================================================================
+08. RECURSOS CIENTÍFICOS, ENFOQUES, CARTERA Y MERCADO ARTESANAL
+================================================================================
+--- LOS 9 RECURSOS PRIMARIOS + CONOCIMIENTO + FAMA ---
+• Oro Cuántico (Au-Q · clave auQ): Precio base mercado 1 Au-Q | Capacidad base bóveda 1400 | Inicial estándar 40 (Modo limitado 360)
+• Alimento Sintético (Alim · clave alimento): Precio base mercado 1.2 Au-Q | Capacidad base bóveda 900 | Inicial estándar 50 (Modo limitado 280)
+• Energía Oscura (Eo · clave eo): Precio base mercado 2.1 Au-Q | Capacidad base bóveda 450 | Inicial estándar 10 (Modo limitado 45)
+• Cristal Crystalline (Cry · clave cry): Precio base mercado 2.4 Au-Q | Capacidad base bóveda 450 | Inicial estándar 10 (Modo limitado 40)
+• Diamante de Datos (Dia · clave dia): Precio base mercado 3.4 Au-Q | Capacidad base bóveda 300 | Inicial estándar 0 (Modo limitado 15)
+• Oricalco Programable (Ori · clave ori): Precio base mercado 3.8 Au-Q | Capacidad base bóveda 300 | Inicial estándar 0 (Modo limitado 15)
+• Nanogeles de Memoria (Ng · clave ng): Precio base mercado 4.2 Au-Q | Capacidad base bóveda 300 | Inicial estándar 0 (Modo limitado 12)
+• Madera (Mad · clave madera): Precio base mercado 1.1 Au-Q | Capacidad base bóveda 1200 | Inicial estándar 100 (Modo limitado 380)
+• Minerales (Min · clave minerales): Precio base mercado 1.7 Au-Q | Capacidad base bóveda 950 | Inicial estándar 15 (Modo limitado 220)
+• Conocimiento Cuántico (conoc): Base almacén 750 (desbloquea tecnologías).
+• Fama y Prestigio (fama): Base almacén 1200.
+• Monedas Paz (divisa institucional bancaria): Inicial limitado 12, Dones iniciales limitados 300.
+  Fórmula de ampliación de bóvedas: cada Centro de Recolección Pura, Mercado, Nivel de Muralla y Expansión N² incrementa los topes máximos de almacenamiento.
+
+--- LOS 8 ENFOQUES DE RECOLECCIÓN CIENTÍFICA ---
+• Equilibrado (equilibrado)
+• Oro Cuántico (Au-Q) (auQ)
+• Alimento Sintético (alimento)
+• Energía Oscura (Eo) (eo)
+• Cristal Crystalline (cry)
+• Diamante de Datos (dia)
+• Oricalco Programable (ori)
+• Nanogeles (Ng) (ng)
+Nota: Línea 6 Nivel VII ("Dualidad de Enfoque Cuántico") permite activar 2 Enfoques simultáneos.
+
+--- CARTERA ESTRATÉGICA (4 BOLSILLOS Y 8 PROPÓSITOS DE INVERSIÓN) ---
+Bolsillos iniciales:
+• Infraestructura Vial (30% reparto automático · saldo inicial 150 Au-Q · propósito inicial: carreteras-peajes)
+• Defensa y Estadios (25% reparto automático · saldo inicial 125 Au-Q · propósito inicial: armas-gladiadores)
+• Red Bancaria y Comercio (25% reparto automático · saldo inicial 125 Au-Q · propósito inicial: comercio-bancos)
+• Fondo Personalizado (20% reparto automático · saldo inicial 100 Au-Q · propósito inicial: ciencia-tecnologia)
+Los 8 propósitos ejecutables:
+• Carreteras y Peajes (Trazar Tramo Vial (-80 Au-Q)): Despliega una carretera con peaje enlazada automáticamente (+5 Vel).
+• Murallas y Acopio (Reforzar Acopio (-90 Au-Q)): Aporta +45 Madera y +35 Minerales para fortificar Mi Reino.
+• Armamento de Gladiadores (Equipar Escuadra (-100 Au-Q)): Potencia el ataque y blindaje de tus combatientes (+1 Tier / +15 HP).
+• Reclutamiento de Nodos (Alistar Nodo (-120 Au-Q)): Incorpora un nuevo ciudadano autónomo directamente a Mi Reino.
+• Comercio y Embajadas (Impulso Mercantil (-75 Au-Q)): Avanza el ciclo del mercado global y rinde +25 Cristal y +30 Fama.
+• Tratados Diplomáticos (Fondo de Paz (-85 Au-Q)): Eleva tu prestigio (+45 Fama y +18 XP de Conquistador) ante otros reinos.
+• Investigación y Tecnología (Beca Cuántica (-95 Au-Q)): Genera +90 Conocimiento y +25 Diamante de Datos para el Núcleo.
+• Fuentes y Sanación (Curar Aliados (-70 Au-Q)): Repara estructuras y restaura vitalidad de tus nodos activos en el mapa.
+
+--- MERCADO DINÁMICO Y LOS 12 OBJETOS ARTESANALES DE NPC ---
+Los precios fluctúan según presión de oferta/demanda + ondas macro entre 0.45× y 2.95× del precio base (Au-Q siempre = 1).
+Gustos personales de NPC (16): Geometría de arcos, Astronomía nocturna, Acústica del coliseo, Jardines y césped, Estructuras luminosas, Caminos y comercios, Vistas panorámicas, Arquitectura clásica, Forja rúnica, Alquimia herbal, Numismática y trueque, Cartografía estelar, Tallado en piedra, Heráldica de reinos, Archivo cifrado, Sanación bio-cuántica.
+• Brújula Astral (brujula-astral) | Recurso: cry | Base 22 Au-Q | Fabricantes: explorador, recolector-dones | Gustos afines: Astronomía nocturna, Cartografía estelar, Vistas panorámicas
+  Calibrador de rutas estelares tallado en Cristal Crystalline.
+• Elixir Sintético Dorado (elixir-vital) | Recurso: alimento | Base 15 Au-Q | Fabricantes: sanador, lenador | Gustos afines: Jardines y césped, Alquimia herbal, Sanación bio-cuántica
+  Infusión nutritiva apreciada por exploradores y sanadores.
+• Plano de Bóveda Áurea (plano-arco) | Recurso: madera | Base 19 Au-Q | Fabricantes: constructor | Gustos afines: Geometría de arcos, Arquitectura clásica, Vistas panorámicas
+  Esquema arquitectónico para puentes, mercados y ciudadelas.
+• Prisma Resonante del Aéter (prisma-resonante) | Recurso: eo | Base 28 Au-Q | Fabricantes: erudito, cientifico | Gustos afines: Acústica del coliseo, Estructuras luminosas, Astronomía nocturna
+  Cristal armónico que amplifica energía oscura en estadios.
+• Sello de Caravana Real (sello-caravana) | Recurso: cry | Base 24 Au-Q | Fabricantes: comerciante | Gustos afines: Caminos y comercios, Numismática y trueque, Heráldica de reinos
+  Credencial mercantil que reduce fricción entre reinos.
+• Daga de Oricalco Forjada (daga-oricalco) | Recurso: ori | Base 36 Au-Q | Fabricantes: guerrero, herrero | Gustos afines: Forja rúnica, Heráldica de reinos, Acústica del coliseo
+  Hoja ligera grabada con runas de arena y metal programable.
+• Códice Cuántico Sellado (codice-datos) | Recurso: dia | Base 32 Au-Q | Fabricantes: erudito, cientifico | Gustos afines: Archivo cifrado, Cartografía estelar, Vistas panorámicas
+  Compendio de memorias históricas y fórmulas del Núcleo.
+• Ampolla de Nanogel Vivo (vial-nanogel) | Recurso: ng | Base 38 Au-Q | Fabricantes: sanador, cientifico | Gustos afines: Sanación bio-cuántica, Alquimia herbal, Estructuras luminosas
+  Catalizador regenerativo altamente cotizado en fronteras.
+• Relicario de Piedra Antigua (relicario-lito) | Recurso: minerales | Base 18 Au-Q | Fabricantes: minero, constructor | Gustos afines: Tallado en piedra, Arquitectura clásica, Geometría de arcos
+  Tallado artesanal en mineral denso de vetas profundas.
+• Estandarte Tejido de Ecos (estandarte-pacto) | Recurso: madera | Base 21 Au-Q | Fabricantes: diplomatico, comerciante | Gustos afines: Heráldica de reinos, Caminos y comercios, Numismática y trueque
+  Emblema ceremonial que simboliza intercambio pacífico.
+• Lente Crystalline de Precisión (lente-cristal) | Recurso: cry | Base 26 Au-Q | Fabricantes: erudito, explorador | Gustos afines: Astronomía nocturna, Archivo cifrado, Geometría de arcos
+  Óptica pura pulida para observatorios y cartógrafos.
+• Lingote de Aleación Estelar (lingote-aleacion) | Recurso: minerales | Base 25 Au-Q | Fabricantes: minero, herrero | Gustos afines: Forja rúnica, Tallado en piedra, Numismática y trueque
+  Barra refinada ideal para trueque con herreros vecinos.
+
+================================================================================
+09. GEOGRAFÍA DEL GLOBO TERRÁQUEO, FÍSICA SÓLIDA, REINOS IA Y DIPLOMACIA
+================================================================================
+--- GEOGRAFÍA DEL GLOBO TERRÁQUEO Y FÍSICA DE SUELO SÓLIDO ---
+• Meseta del Núcleo Central: Planicie nivelada en (0, 0) hasta radio 150 m (transición orgánica hasta 340 m) para garantizar obras alineadas al suelo.
+• Continentes Secos y Relieve Multi-Octava: Cadenas montañosas, valles verdes, bosques frondosos en cuencas húmedas, mesetas rocosas y acantilados.
+• Océano Perimetral Minimalista: El interior continental permanece seco y sólido; el agua oceánica únicamente rodea el borde exterior del mapa (94.5% a 99.2% del radio del mundo) para delimitar el globo.
+• Suelo Sólido Infranqueable: Muestreo espacial de superficie (getSolidSurfaceCeiling en radio 4.2 m) que impide en todo momento que la cámara o su frustum atraviesen la primera capa del terreno.
+• Gravedad y Pendientes [G]: En modo gravedad activada, la inclinación real del terreno (pendiente %) frena los ascensos pronunciados e impulsa los descensos.
+• Los 6 Biomas del Globo: Océano (oceano), Costa (costa), Pradera (pradera), Bosque (bosque), Meseta (meseta) y Montaña Alpina (montana).
+• Tamaños de Mapa Dinámicos (Sistema -> Mapa, Vista y Cielo): Pequeño (30,000 m), Estándar (100,000 m · 40,000 cuadros) y Personalizado (10,000 a 300,000 m).
+
+--- REINOS IA Y DIPLOMACIA DE CARTAS ---
+• Reinos Autónomos: Los nodos que acumulan afinidad consolidan Reinos con Cúpula Capital, muralla defensiva N² y expansión territorial.
+• Diálogo Libre entre Cartas #1–50: Al encontrarse dos nodos comparan su Banco (Munddi, Paz, Fe), sinergia de oficios (Herrero↔Guerrero, Leñador↔Constructor, Minero↔Herrero, Comerciante↔Rec. Dones), personalidad y diferencia de jerarquía para emitir veredicto Aliado o Enemigo y pensamientos internos.
+• Tratados del Jugador: Puedes fijar postura diplomática Paz / Neutral / Hostil hacia cada Reino Externo desde Mundo -> Reinos Externos.
+
+================================================================================
+10. DOCTRINAS, REENCARNACIÓN, ORÁCULOS IA, CRÓNICAS, EVENTOS Y LOGROS
+================================================================================
+--- LAS 6 DOCTRINAS DE ALINEACIÓN DEL CONQUISTADOR ---
+• Los Ecos Libres (6.ª Fuerza) — El Pacto de los Ecos · Libre Albedrío (Líder: Eco (Aura 7) & Kieran)
+  Bonos: +12% Velocidad · +15% Diplomacia · +10% Acopio · +8% Combate
+  Coalición descentralizada nacida tras el Pacto de los Ecos. Rechaza la tutela única de los Cinco Bancos: los nodos eligen su destino por consenso libre.
+• Doctrina del Banco de la Paz — Torre de Mármol · Orden Absoluto (Líder: Gobernador Eterno)
+  Bonos: +22% Defensa en Estadios · +8% Estabilidad Diplomática
+  Estructura jerárquica de nueve niveles donde cada ley protege las murallas y fortalece el blindaje defensivo.
+• Doctrina del Banco de la Fe — Llama Eterna · Fe Desconfiada (Líder: Veridian Primero)
+  Bonos: +24% Ataque en Estadios · Golpes de convicción
+  Convicción absoluta que canaliza la voluntad del Aéter en poder ofensivo devastador dentro de los 40 Estadios.
+• Doctrina de Banco Mundi — Fractal Infinito · Verdad Datos (Líder: Computador Central)
+  Bonos: +22% Velocidad Global · +10% Cristal y Conocimiento
+  Optimización logística en los 40,000 cuadros. Maximiza la velocidad de tránsito y la eficiencia de rutas y peajes.
+• Doctrina del Banco Serenidad — Árbol Primordial · Aceptación (Líder: Callista Guardiana)
+  Bonos: +18% Defensa y Vitalidad · +15% Acopio Sostenible
+  Sintonía con el Árbol Primordial que multiplica la regeneración de vitalidad y la armonía diplomática entre reinos.
+• Doctrina del Banco de Logos — Símbolo Oscilante · Paradoja Infinita (Líder: Supremo Lógico)
+  Bonos: +25% Producción de Recursos · +10% Ataque Táctico
+  Comprende la naturaleza paradójica del Código Fuente, acelerando la extracción de minerales exóticos y tecnología.
+
+--- SISTEMA DE REENCARNACIÓN, RENCOR Y CONSEJO DE LOS 5 ORÁCULOS IA ---
+Reglas del Ritual de Retorno: Requiere mínimo 3 aliados vivos, 100 Oricalco y 3 Dones (1 por aliado invocador).
+Ciclo de Vendetta: Los caídos reencarnados en santuarios lejanos generan registros de Rencor; el jugador puede Perseguir Venganza o Romper el Rencor mediante pacto de paz para evitar el Conflicto Global.
+Las 5 Fuentes de la Reencarnación:
+• Fuente del Alba Etérea (fuente-alba) — Santuario Noroeste · Retorno Lejano | Coordenadas (-290, -275)
+• Fuente de Obsidiana Viva (fuente-obsidiana) — Santuario Noreste · Oricalco Puro | Coordenadas (295, -260)
+• Fuente de Serenidad (fuente-serenidad) — Santuario Suroeste · Tregua y Pulso | Coordenadas (-295, 270)
+• Fuente del Eco de Logos (fuente-logos) — Santuario Sureste · Memoria de Combate | Coordenadas (285, 285)
+• Fuente del Horizonte Remoto (fuente-horizonte) — Exilio Profundo · Antivenganza | Coordenadas (690, -540)
+Los 5 Oráculos del Consejo (Ofrendas de Dones potencian los Estadios):
+• ORDO-9 [Banco de la Paz] — Voz protocolaria del Orden Absoluto
+  Ofrenda recomendada: Dones de Cimiento y Blindaje: Entrega Dones a ORDO-9 para reforzar tu Guardia [3] y mitigación de daño en los Estadios. El Orden recompensa a quienes rompen rencores estériles antes del conflicto global.
+  Bono acumulado en Estadio: +12% Mitigación de daño y +1.2s de Guardia [3] en Estadios por cada Don entregado
+• VERIDIAN [Banco de la Fe] — Eco críptico de la Fe Desconfiada
+  Ofrenda recomendada: Dones de Convicción y Golpe Sagrado: Entrega Dones a VERIDIAN para encender el ataque base de tus gladiadores en los Estadios. Tres aliados reunidos en la Fuente despiertan lo que cayó en el vacío.
+  Bono acumulado en Estadio: +15% Ataque en Estadios por cada Don entregado
+• NEXUS.CALC [Banco Mundi] — Interfaz pragmática del Banco Mundi
+  Ofrenda recomendada: Dones de Precisión y Logística Armada: Entrega Dones a NEXUS.CALC para potenciar el disparo de Arma [2] y recortar enfriamientos en Estadios. Además, calcula el costo real de cada vendetta: 100 Ori + 3 Dones por muerte.
+  Bono acumulado en Estadio: +18% Daño de Arma [2] y -10% enfriamiento en Estadios por Don entregado
+• CALLISTA [Banco de la Serenidad] — Susurro sereno de la Aceptación
+  Ofrenda recomendada: Dones de Regeneración y Calma Vital: Entrega Dones a CALLISTA para regenerar salud durante las batallas del Estadio. Recuerda: romper el rencor salva a otros reinos que ya están sufriendo el peso de estas guerras.
+  Bono acumulado en Estadio: +5 HP/s de regeneración activa durante batallas en Estadios por Don entregado
+• SOPHIA-Q [Banco de Logos] — Paradoja viviente del Banco de Logos
+  Ofrenda recomendada: Dones de Pulso Cuántico y Paradoja: Entrega Dones a SOPHIA-Q para multiplicar el Pulso [4] y el botín de los Estadios. ¿Quien cobra venganza gana o pierde dos veces al crear al próximo vengador?
+  Bono acumulado en Estadio: +22% daño de Pulso [4] y +15% botín de Estadio por Don entregado
+
+--- LAS 18 CRÓNICAS DESBLOQUEABLES DEL AÉTER ---
+• La Capital Eterna (capital): Establece tu presencia inicial en el Núcleo del Aéter. | Recompensa: +25 EXP, +40 Conoc, +15 Fama, +60 Cry
+  Relato: En el centro del Aéter, tu Capital brilla junto al Árbol Primordial como el último faro de un mundo roto en 100,014 fragmentos.
+• El Primer Paso (primer-paso): Incorpora tu primer nodo o funda tu primera obra en Mi Reino. | Recompensa: +50 EXP, +80 Conoc, +35 Fama, +100 Cry
+  Relato: Cuando tu estandarte ondeó por primera vez sobre tierras nuevas, el Aéter contuvo el aliento. Un Conquistador había nacido.
+• Caminante del Aéter (caminante-aeter): Recorre 15 cuadros o sectores distintos del mapa global. | Recompensa: +60 EXP, +90 Conoc, +40 Fama, +120 Cry
+  Relato: Tus pasos han trazado nuevas rutas entre los fragmentos. El mapa del Aéter se reescribe con cada desplazamiento tuyo.
+• Señor de Cinco Tierras (cinco-tierras): Alcanza 5 estructuras y nodos combinados en tu Reino. | Recompensa: +75 EXP, +120 Conoc, +60 Fama, +160 Cry
+  Relato: Cinco estandartes bajo cinco cielos distintos. Los Cinco Bancos pronuncian tu nombre en sus concilios. Tu leyenda crece.
+• Experto Conquistador (diez-tierras): Expande tu Reino hasta 10 nodos y obras activas. | Recompensa: +120 EXP, +220 Conoc, +110 Fama, +280 Cry
+  Relato: Tu imperio se extiende como una red viva sobre los fragmentos de Piara. Los Cinco Bancos ya no pueden ignorarte.
+• Eco del Ritual (eco-ritual): Ejecuta tu primer Ritual Sagrado del Aéter o invocación. | Recompensa: +45 EXP, +70 Conoc, +45 Fama, +90 Cry
+  Relato: La energía fluyó a través de ti hacia los Bancos. Por un instante sentiste la voluntad colectiva de Piara entera.
+• El Despertar de Eco (Aura 7) (el-despertar-de-eco): Ejecuta 3 Rituales Sagrados o acumula 100 pts totales de influencia. | Recompensa: +95 EXP, +170 Conoc, +110 Fama, +220 Cry
+  Relato: Como Eco al manifestar el Aura 7 de Convergencia, demostraste que no todos los Conquistadores aceptan las reglas sin cuestionarlas.
+• Maestro del Ritual (maestro-ritual): Completa 5 Rituales Sagrados del Aéter. | Recompensa: +110 EXP, +180 Conoc, +100 Fama, +240 Cry
+  Relato: Tu conexión con el Aéter se ha profundizado más allá de lo ordinario. Los oráculos del Consejo te llaman "Eco Viviente".
+• El Puente de Kieran (el-puente-de-kieran): Firma 1 Tratado de Paz diplomático o enlaza una Carretera con tu Reino. | Recompensa: +85 EXP, +140 Conoc, +95 Fama, +190 Cry
+  Relato: Tal como Kieran fue el primer ciudadano en cruzar el puente hacia la libre elección, tus rutas y pactos unen fragmentos distantes.
+• El Pacto de los Ecos (pacto-de-los-ecos): Sella tu doctrina bajo Los Ecos Libres o reúne 3 votos en el Concilio. | Recompensa: +105 EXP, +200 Conoc, +130 Fama, +260 Cry
+  Relato: El poder no desapareció: se distribuyó entre ciudadanos que aprendieron a cooperar y elegir con libertad.
+• Votante de los Bancos (votante-bancos): Emite un voto de influencia a favor de cualquiera de los Cinco Bancos. | Recompensa: +50 EXP, +80 Conoc, +40 Fama, +100 Cry
+  Relato: Tu voto resonó en el Aéter, sumándose al coro eterno que decide el destino de las cinco potencias.
+• Equilibrio de los Cinco (equilibrio-cinco): Influye en los cinco Bancos (Paz, Fe, Mundi, Serenidad y Logos). | Recompensa: +200 EXP, +320 Conoc, +180 Fama, +400 Cry
+  Relato: Paz, Fe, Mundi, Serenidad y Logos. Todos reconocen tu firma. Eres el único nexo que sostiene su equilibrio.
+• Campeón del Coliseo (campeon-estadio): Obtén tu primera victoria en uno de los 40 Estadios de Combate. | Recompensa: +95 EXP, +140 Conoc, +120 Fama, +200 Cry
+  Relato: Bajo los pilares de mármol del Estadio, tu gladiador se alzó victorioso ante la mirada de los Bancos.
+• Custodio de Dones (coleccionista-dones): Recolecta al menos 5 Dones del Vacío en el mundo. | Recompensa: +100 EXP, +160 Conoc, +90 Fama, +220 Cry
+  Relato: Cada Don brilla con fragmentos del Código Fuente anterior a la Gran Convergencia.
+• Vigía del Árbol Primordial (vigia-arbol-primordial): Recolecta 10 Dones del Vacío y alcanza el Nivel 6 de Conquistador. | Recompensa: +150 EXP, +290 Conoc, +210 Fama, +360 Cry
+  Relato: Bajo las raíces anteriores a la Convergencia, escuchaste la memoria intacta de Piara antes de dividirse en cielos múltiples.
+• Ascensión (ascension-5): Alcanza el Nivel 5 de Conquistador. | Recompensa: +0 EXP, +260 Conoc, +150 Fama, +320 Cry
+  Relato: Tu transformación es evidente. Ya no eres el mismo Conquistador que llegó al Aéter fragmentado. Algo mayor habita en ti.
+• Iluminado del Aéter (iluminado-10): Alcanza el Nivel 10 de Conquistador. | Recompensa: +0 EXP, +500 Conoc, +350 Fama, +650 Cry
+  Relato: Pocos Conquistadores han llegado tan lejos. Los registros eternos de los Cinco Bancos y de Los Ecos Libres graban tu nombre en oro.
+• Arquitecto Imperial (arquitecto-imperial): Construye Mercado, Armería, Recolección Pura y Embajada en tu Reino. | Recompensa: +130 EXP, +240 Conoc, +140 Fama, +300 Cry
+  Relato: Tus ingenieros han levantado maravillas inquebrantables. Tus murallas y embajadas desafían al tiempo.
+
+--- LOS 7 EVENTOS MUNDIALES DEL AÉTER ---
+• Aurora Dimensional (aurora-dimensional): Una Aurora de Convergencia ilumina tus dominios: producción científica duplicada temporalmente y +120 Cristal. | Recompensa: +60 Conoc, +120 Cry, +35 Fama, +3 turnos prod.
+• Enviado de los Bancos (mensaje-banco): Un emisario de la Red Bancaria entrega un tributo de +140 Conocimiento y refuerza la influencia de Banco Mundi. | Recompensa: +140 Conoc, +90 Cry, +50 Fama
+• Veta de Cristal del Aéter (veta-cristal): Tus exploradores descubren un afloramiento puro de Cristal Dimensional: +180 Cristal y +80 Conocimiento. | Recompensa: +80 Conoc, +180 Cry, +25 Fama
+• Eco Ancestral de Piara (eco-ancestral): Un Eco de antes de la Convergencia susurra sabiduría olvidada: +110 Conocimiento y fortalece el Banco de la Fe. | Recompensa: +110 Conoc, +100 Cry, +60 Fama
+• Resonancia de Serenidad (brisa-serenidad): Una onda de calma atraviesa los 40,000 cuadros, sanando a las guarniciones y elevando el Banco Serenidad. | Recompensa: +75 Conoc, +110 Cry, +45 Fama, +1 turnos prod.
+• Susurro del Árbol Primordial (susurro-arbol-primordial): Las raíces del Árbol Primordial laten junto al Núcleo: +150 Conocimiento y +130 Cristal para los Ecos que protegen la armonía. | Recompensa: +150 Conoc, +130 Cry, +70 Fama, +2 turnos prod.
+• Asamblea de los Ecos Libres (asamblea-ecos-libres): Ciudadanos y Conquistadores renuevan el Pacto de los Ecos bajo el estandarte de Eco y Kieran: +125 Conocimiento y +95 Fama. | Recompensa: +125 Conoc, +140 Cry, +95 Fama, +1 turnos prod.
+
+--- LOS 6 LOGROS SOBERANOS DEL REINO ---
+• Constructor de Carreteras (constructor-carreteras): Alcanza 250 m de longitud total en tu red de carreteras con peaje. | Recompensa: +80 Au-Q, +50 Conoc
+• Magnate Bancario (magnate-bancario): Interactúa con las 3 Embajadas (Munddi, Paz y Fe) en el mapa o concilio. | Recompensa: +120 Au-Q, +75 Conoc
+• Señor de los Peajes (senor-peajes): Recauda al menos 25 Au-Q por tránsito de viajeros en tus vías. | Recompensa: +60 Au-Q, +40 Conoc
+• Fundador Soberano (fundador-soberano): Reúne 3 nodos propios y 3 estructuras construidas en Mi Reino. | Recompensa: +100 Au-Q, +65 Conoc
+• Tesorero Estratégico (tesorero-estrategico): Asigna y ejecuta al menos 1 inversión desde tu Cartera Personalizada. | Recompensa: +75 Au-Q, +45 Conoc
+• Diplomático del Pacto (diplomatico-pacto): Firma 1 Tratado de Paz con otro Reino o desbloquea 5 Crónicas. | Recompensa: +90 Au-Q, +80 Conoc
+
+================================================================================
+11. SISTEMA: CIELOS, MOTOR Q-CORE, BANDA SONORA, GUARDADO Y DUELO 2J
+================================================================================
+--- LOS 5 PRESETS DE CIELO ATMOSFÉRICO (SHADER PBR VOLUMÉTRICO) ---
+• Día Despejado (dia-despejado): Luz solar diurna y cielo azul
+• Atardecer (atardecer): Horizonte cálido ámbar y carmín
+• Noche Estrellada (noche-estrellada): Cielo nocturno con estrellas
+• Cielo Onírico (Sueño) (onirico-sueno): Atmósfera crepuscular boreal
+• Cámara Oscura (camara-oscura): Recinto cerrado de laboratorio
+
+--- PRESETS DE SUELO Y ESTILO DE COLISEOS ---
+Suelos: Césped de Estadio (Franjas de césped y marcaje blanco) | Pista Sintética (Tartán atlético con carriles) | Hormigón Técnico (Losa industrial con juntas) | Arena Compacta (Superficie mineral cálida) | Cuadrícula Técnica (Grilla métrica de calibración)
+Coliseos: Estadio Moderno (Gradas rectangulares de 90 × 60 m y 4 torres de luz) | Coliseo Romano (Anfiteatro elíptico de travertino con arcos y columnas) | Coliseo Futurista (Arena octagonal de titanio con anillo luminoso superior) | Anfiteatro Abierto (Gradería radial de piedra con horizonte despejado)
+
+--- LOS 3 MODOS DEL PROCESADOR CUÁNTICO (Q-CORE) ---
+• Procesador Cuántico · Auto 60 FPS (Auto Cuántico): Escala resolución, sombras y rango de detalle en tiempo real para mantener fluidez constante.
+• Procesador Cuántico · Ultra Fluido (Ultra Fluido): Prioriza latencia mínima y respuesta instantánea de cámara y combate en cualquier dispositivo.
+• Procesador Cuántico · Realismo PBR (Realismo Máx): Activa reflejos PBR completos, sombras suaves en alta definición y resplandor óptico selectivo.
+
+--- BANDA SONORA ORIGINAL (8 PISTAS INTEGRALES EN EL REPRODUCTOR) ---
+1. Beneath the Willow’s Reach — Aethelgard OST (/assets/aistudio/beneath_the_willow_s_reach_9336513e.mp3)
+2. The Blade at First Light — Aethelgard OST (/assets/aistudio/the_blade_at_first_light_4718947f.mp3)
+3. A Vow Kept Long — Aethelgard OST (/assets/aistudio/a_vow_kept_long_306cab5a.mp3)
+4. The Mountain Wake — Aethelgard OST (/assets/aistudio/the_mountain_wake_e0d66b0d.mp3)
+5. Petals Upon the Blade — Aethelgard OST (/assets/aistudio/petals_upon_the_blade_b5b0df50.mp3)
+6. Blade of the High Pass — Aethelgard OST (/assets/aistudio/blade_of_the_high_pass_9f83ce7e.mp3)
+7. Breath of the Hidden Blade — Aethelgard OST (/assets/aistudio/breath_of_the_hidden_blade_ad1e3319.mp3)
+8. A Morning for Her — Aethelgard OST (/assets/aistudio/a_morning_for_her_000fa50f.mp3)
+
+--- PERSISTENCIA, GUARDADO EN 3 RANURAS Y REINICIO ---
+• 3 Ranuras locales independientes con conteo de ciudadanos, reinos, obras, carreteras, muros y recursos.
+• Exportación e importación completa mediante archivos .json portátiles.
+• Reinicio seguro de partida en 2 pasos de confirmación sin alertas intrusivas.
+
+--- MULTIJUGADOR LOCAL POR TURNOS (J1 VS J2) Y VOZ GEMINI LIVE ---
+• Jugador 1 (Mi Reino) y Jugador 2 (Coalición) comparten dispositivo alternando el control activo de voz/texto y órdenes tácticas.
+• La IA reconoce qué jugador está en turno para construir obras, fortificar muros, mover tropas o ceder el turno.
+
+--- REGISTRO DE SALAS Y ENTORNOS DEL MOTOR ---
+• [H-01] 01. Cámara de Mecánica Clásica (8.0 × 5.0 m · Sub-pasos 8×): Gravedad, Colisiones, Arquímedes y Hooke
+• [H-02] 02. Cámara Termodinámica (6.0 m × Pistón · Teoría Cinética): Gas Ideal PV = nRT, Pistón y Calor
+• [H-03] 03. Cámara Electromagnética (8.0 × 5.0 m · Integrador Boris): Fuerza de Lorentz, Ciclotrón y Coulomb
+• [H-04] 04. Consola Cuántica Q-CORE (8 Qubits · Evolución Unitaria): Esfera de Bloch 3D y 8 Qubits
+• [E-01] Estadio 01 (900.0 × 600.0 m · Three.js 3D (1.ª Pers.)): Estadio 3D megacampo · 900.0 × 600.0 m (100×)
+• [E-02] Estadio 02 (900.0 × 600.0 m · Three.js 3D (1.ª Pers.)): Estadio 3D megacampo · 900.0 × 600.0 m (100×)
+• [E-03] Estadio 03 (900.0 × 600.0 m · Three.js 3D (1.ª Pers.)): Estadio 3D megacampo · 900.0 × 600.0 m (100×)
+• [E-04] Estadio 04 (900.0 × 600.0 m · Three.js 3D (1.ª Pers.)): Estadio 3D megacampo · 900.0 × 600.0 m (100×)
+• [E-05] Estadio 05 (900.0 × 600.0 m · Three.js 3D (1.ª Pers.)): Estadio 3D megacampo · 900.0 × 600.0 m (100×)
+• [M-01] Pradera del Horizonte (2,400 × 2,400 m · Mundo 3D Sin Barreras): Valle abierto sin barreras · Bosques, fruta y minas
+• [M-02] Cuenca Minera y Bosques (2,800 × 2,800 m · Mundo 3D Sin Barreras): Cuenca extensa sin barreras · Alta densidad mineral
+• [PIARA-3D] Piara: Dimensión (100,000 × 100,000 m · Piara 3D Unificado): Un solo mapa condensado: Reinos, delegación real, 100 tecnologías, 50 dones, bancos y combate.

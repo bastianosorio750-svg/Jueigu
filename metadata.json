@@ -1,0 +1,6 @@
+{
+  "name": "Complejo de Física Real — Experimentación y Estadios",
+  "description": "Laboratorio interactivo de simulación física y cuántica con cuatro cámaras experimentales (Mecánica Clásica, Termodinámica, Electromagnetismo y Consola Cuántica Q-CORE) y cinco estadios arquitectónicos vacíos.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

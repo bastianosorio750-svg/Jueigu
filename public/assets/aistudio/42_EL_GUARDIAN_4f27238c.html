@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta 42 · EL GUARDIÁN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0c0a0e}
+.card{position:relative;width:500px;height:750px;overflow:hidden;border-radius:18px;color:#f4ead6;font-family:'Inter',system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 35%,var(--d) 0%,#0b0908 78%)}
+.frame{position:absolute;inset:0;padding:7px;border-radius:18px;z-index:9;pointer-events:none;background:conic-gradient(from var(--a),var(--c2),var(--g),var(--c1),var(--g),var(--c2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ang 7s linear infinite}
+.inner{position:absolute;inset:12px;border:1px solid var(--g);border-radius:12px;opacity:.45;z-index:8;pointer-events:none}
+.hd{position:absolute;left:22px;top:22px;width:456px;height:74px;background:linear-gradient(180deg,#221d29,#1a1620);border:1.5px solid var(--g);border-radius:8px;z-index:3}
+.med{position:absolute;left:12px;top:11px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c2),var(--c1) 60%,#0a0808);border:2px solid var(--g);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:22px;color:#fff8e7;text-shadow:0 0 8px var(--g);animation:pulse 2.8s ease-in-out infinite}
+.cls{position:absolute;left:80px;top:13px;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--g);white-space:nowrap}
+.sub{position:absolute;left:80px;top:37px;font-size:10.5px;letter-spacing:.06em;color:#c8c0b0;white-space:nowrap}
+.tag{position:absolute;right:12px;top:12px;padding:3px 8px;border:1px solid var(--g);border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.14em;color:var(--g)}
+.arena{position:absolute;left:22px;top:110px;width:456px;height:310px;border:1.5px solid var(--g);border-radius:8px;overflow:hidden;background:#17131c;z-index:2}
+.arena svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--g) 0%,transparent 62%);mix-blend-mode:screen;animation:breathe 6s ease-in-out infinite}
+.pt{position:absolute;bottom:-8px;border-radius:50%;background:var(--c2);box-shadow:0 0 6px 1px var(--g);opacity:0;animation:rise var(--t) linear var(--dl) infinite}
+.sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-110%);animation:sheen 6s ease-in-out infinite;mix-blend-mode:overlay;pointer-events:none}
+.rot{transform-box:view-box;transform-origin:228px 150px;animation:spin 26s linear infinite}
+.rot2{transform-box:view-box;transform-origin:228px 150px;animation:spin 16s linear infinite reverse}
+.rot3{transform-box:view-box;transform-origin:228px 150px;animation:spin 40s linear infinite}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.tw{animation:tw 3s ease-in-out infinite}
+.stats{position:absolute;left:22px;top:432px;width:456px;height:66px;display:flex;gap:6px;z-index:3}
+.st{flex:1;background:#1d1a22;border:1px solid var(--c1);border-radius:6px;text-align:center;padding-top:6px}
+.st b{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;color:#c8c0b0}
+.st i{display:block;font-style:normal;font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:21px;line-height:1.15;color:#fff8e7}
+.st span{display:block;font-size:8.5px;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.band{position:absolute;left:22px;top:508px;width:456px;height:34px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--c1),#3a3346 40%,#3a3346 60%,var(--c1));border:1px solid var(--g);border-radius:4px;font-weight:700;font-size:11px;letter-spacing:.08em;color:#fff8e7;z-index:3;text-align:center;padding:0 8px;white-space:nowrap}
+.panel{position:absolute;left:22px;top:552px;width:456px;height:146px;background:#f4ead6;border:1.5px solid var(--c1);border-radius:6px;color:#1d1a22;z-index:3;overflow:hidden}
+.pt-t{position:absolute;left:0;right:0;top:9px;text-align:center;font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:.02em;white-space:nowrap}
+.pt-r{position:absolute;left:40px;right:40px;top:44px;height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+.ab{position:absolute;left:18px;right:16px;display:flex;gap:10px;align-items:flex-start}
+.ab .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c1);color:#fff8e7;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;box-shadow:0 0 0 2px #f4ead6,0 0 0 3px var(--g)}
+.ab h4{margin:0;font-size:12px;font-weight:700;letter-spacing:.02em}
+.ab p{margin:2px 0 0;font-size:11px;line-height:1.3;color:#3d3428}
+.foot{position:absolute;left:22px;top:710px;width:456px;text-align:center;font-size:9.5px;letter-spacing:.14em;color:var(--g);z-index:3;white-space:nowrap}
+.legend .band{background:linear-gradient(90deg,#8a6d1e,#fff1b5 50%,#8a6d1e);color:#14110f;border-color:#fff1b5}
+.legend .arena{box-shadow:inset 0 0 40px var(--g)}
+.legend .med{box-shadow:0 0 14px var(--g)}
+.legend .sheen{animation-duration:4s}
+.divine .frame{animation-duration:4s}
+.divine .band{background:linear-gradient(90deg,var(--c1),#2b1f4a 50%,var(--c1))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ang{to{--a:360deg}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-330px);opacity:0}}
+@keyframes sheen{0%,55%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--g)}50%{box-shadow:0 0 16px 3px var(--g)}}
+@keyframes breathe{0%,100%{opacity:.18}50%{opacity:.36}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+</style></head>
+<body>
+<div class="card normal" style="--c1:#1e6b3a;--c2:#a9dfbf;--g:#6ee7a0;--d:#071d0e;">
+<div class="frame"></div><div class="inner"></div>
+<header class="hd"><div class="med">42</div><div class="cls">DIMACHAERUS</div><div class="sub">ARCANO 42 · REDUCE A 6 · DOBLE FILO</div></header>
+<section class="arena"><div class="glow"></div><svg viewBox="0 0 456 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<pattern id="gradas" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="4" fill="#5a4a63"/></pattern>
+<pattern id="red" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0 L10 10 M10 0 L0 10" stroke="#d9d3c7" stroke-width=".6"/></pattern>
+<radialGradient id="halo"><stop offset="0" stop-color="#6ee7a0" stop-opacity=".55"/><stop offset="1" stop-color="#6ee7a0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="456" height="96" fill="#241d2a"/>
+<rect x="0" y="0" width="456" height="70" fill="url(#gradas)" opacity=".8"/>
+<path d="M0 96 Q228 40 456 96" stroke="#6e5a1f" stroke-width="2" fill="none"/>
+<rect x="0" y="236" width="456" height="74" fill="#3b2d1b"/>
+<ellipse cx="228" cy="240" rx="230" ry="26" fill="#7a5c31" opacity=".6"/>
+<circle cx="228" cy="150" r="130" fill="url(#halo)"/>
+<g class="rot"><circle cx="228" cy="150" r="118" fill="none" stroke="#a9dfbf" stroke-width="1.2" stroke-dasharray="4 6" opacity=".6"/><rect x="293.4" y="241.5" width="8" height="8" transform="rotate(45 297.4 245.5)" fill="#6ee7a0" opacity=".9"/><rect x="205.5" y="262.5" width="8" height="8" transform="rotate(45 209.5 266.5)" fill="#6ee7a0" opacity=".9"/><rect x="128.5" y="215.4" width="8" height="8" transform="rotate(45 132.5 219.4)" fill="#6ee7a0" opacity=".9"/><rect x="107.5" y="127.5" width="8" height="8" transform="rotate(45 111.5 131.5)" fill="#6ee7a0" opacity=".9"/><rect x="154.6" y="50.5" width="8" height="8" transform="rotate(45 158.6 54.5)" fill="#6ee7a0" opacity=".9"/><rect x="242.5" y="29.5" width="8" height="8" transform="rotate(45 246.5 33.5)" fill="#6ee7a0" opacity=".9"/><rect x="319.5" y="76.6" width="8" height="8" transform="rotate(45 323.5 80.6)" fill="#6ee7a0" opacity=".9"/><rect x="340.5" y="164.5" width="8" height="8" transform="rotate(45 344.5 168.5)" fill="#6ee7a0" opacity=".9"/></g>
+
+<ellipse cx="228" cy="262" rx="44" ry="8" fill="#000" opacity=".45"/>
+<g class="bob"><rect x="214" y="200" width="12" height="58" fill="#c08b5c"/>
+<rect x="230" y="200" width="12" height="58" fill="#c08b5c"/>
+<path d="M206 150 L250 150 L258 214 L198 214 Z" fill="#1e6b3a"/>
+<rect x="200" y="196" width="56" height="6" fill="#d4af37"/>
+<path d="M200 140 Q228 126 256 140 L250 152 L206 152 Z" fill="#c08b5c"/><line x1="204" y1="150" x2="170" y2="126" stroke="#c08b5c" stroke-width="8" stroke-linecap="round"/><line x1="252" y1="150" x2="286" y2="126" stroke="#c08b5c" stroke-width="8" stroke-linecap="round"/><line x1="170" y1="126" x2="150" y2="44" stroke="#d9d3c7" stroke-width="4" stroke-linecap="round"/><line x1="286" y1="126" x2="306" y2="44" stroke="#d9d3c7" stroke-width="4" stroke-linecap="round"/><line x1="164" y1="128" x2="178" y2="124" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/><line x1="280" y1="124" x2="292" y2="128" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/><circle cx="228" cy="114" r="17" fill="#c08b5c"/><path d="M210 112 Q210 90 228 88 Q246 90 246 112 L246 120 L210 120 Z" fill="#8a95a3"/><rect x="214" y="108" width="28" height="4" fill="#14110f"/><path d="M212 98 Q196 86 200 66 Q212 82 218 92 Z" fill="#a9dfbf"/><path d="M244 98 Q260 86 256 66 Q244 82 238 92 Z" fill="#a9dfbf"/></g><circle cx="372.8" cy="287.7" r="2.0" fill="#a9dfbf" class="tw" style="animation-delay:2.25s"/><circle cx="328.8" cy="178.8" r="0.9" fill="#a9dfbf" class="tw" style="animation-delay:2.81s"/><circle cx="356.1" cy="213.1" r="1.3" fill="#a9dfbf" class="tw" style="animation-delay:2.96s"/><circle cx="432.1" cy="298.0" r="2.2" fill="#a9dfbf" class="tw" style="animation-delay:0.73s"/><circle cx="61.6" cy="196.5" r="2.1" fill="#a9dfbf" class="tw" style="animation-delay:0.65s"/><circle cx="201.4" cy="93.7" r="1.6" fill="#a9dfbf" class="tw" style="animation-delay:2.68s"/><circle cx="18.5" cy="163.8" r="2.0" fill="#a9dfbf" class="tw" style="animation-delay:1.73s"/><circle cx="334.8" cy="36.4" r="2.3" fill="#a9dfbf" class="tw" style="animation-delay:1.90s"/><circle cx="80.5" cy="263.3" r="1.1" fill="#a9dfbf" class="tw" style="animation-delay:1.36s"/><circle cx="348.0" cy="85.2" r="0.8" fill="#a9dfbf" class="tw" style="animation-delay:3.92s"/><circle cx="84.4" cy="198.6" r="2.3" fill="#a9dfbf" class="tw" style="animation-delay:1.22s"/><circle cx="297.4" cy="21.7" r="0.9" fill="#a9dfbf" class="tw" style="animation-delay:1.67s"/><circle cx="356.6" cy="262.2" r="1.4" fill="#a9dfbf" class="tw" style="animation-delay:1.96s"/><circle cx="70.5" cy="282.9" r="1.8" fill="#a9dfbf" class="tw" style="animation-delay:1.29s"/><circle cx="244.1" cy="169.1" r="2.1" fill="#a9dfbf" class="tw" style="animation-delay:2.28s"/><circle cx="348.3" cy="294.7" r="1.5" fill="#a9dfbf" class="tw" style="animation-delay:2.51s"/></svg><span class="pt" style="left:19.5%;width:2.6px;height:2.3px;--t:7.8s;--dl:-1.2s"></span><span class="pt" style="left:45.3%;width:4.7px;height:4.0px;--t:7.3s;--dl:-3.6s"></span><span class="pt" style="left:23.9%;width:4.4px;height:2.4px;--t:7.4s;--dl:-6.4s"></span><span class="pt" style="left:62.4%;width:2.3px;height:2.4px;--t:7.6s;--dl:-2.4s"></span><span class="pt" style="left:72.1%;width:3.3px;height:2.2px;--t:10.9s;--dl:-6.0s"></span><span class="pt" style="left:3.5%;width:4.4px;height:2.4px;--t:8.9s;--dl:-1.4s"></span><span class="pt" style="left:49.0%;width:4.7px;height:2.6px;--t:6.3s;--dl:-6.6s"></span><span class="pt" style="left:45.3%;width:2.8px;height:2.6px;--t:7.6s;--dl:-5.1s"></span><span class="pt" style="left:92.3%;width:2.3px;height:2.7px;--t:7.7s;--dl:-3.2s"></span><span class="pt" style="left:83.5%;width:4.0px;height:3.2px;--t:10.6s;--dl:-4.7s"></span><span class="pt" style="left:69.1%;width:3.2px;height:2.4px;--t:10.0s;--dl:-1.7s"></span><span class="pt" style="left:10.1%;width:4.2px;height:3.5px;--t:10.3s;--dl:-2.9s"></span><div class="sheen"></div></section>
+<section class="stats"><div class="st"><b>VIDA</b><i>62</i><span>20 + N</span></div><div class="st"><b>FUERZA</b><i>42</i><span>fuerza base</span></div><div class="st"><b>DEFENSA</b><i>8</i><span>2 + R</span></div><div class="st"><b>TURNOS</b><i>1</i><span>por ronda</span></div><div class="st"><b>FAVOR</b><i>30</i><span>5 × R</span></div></section>
+<div class="band">1 TURNO POR RONDA · DAÑO COMPLETO</div>
+<section class="panel"><div class="pt-t">EL GUARDIÁN</div><div class="pt-r"></div><div class="ab" style="top:48px"><span class="n">I</span><div><h4>DON: DOBLE GUARDIA</h4><p>Defiende con ambas armas: defensa +2 en tu turno.</p></div></div><div class="ab" style="top:98px"><span class="n">II</span><div><h4>PODER: CORTE DOBLE</h4><p>Dos golpes seguidos: el segundo suma +4 de fuerza.</p></div></div></section>
+<div class="foot">ESTADIO DE LOS 50 · DIMACHAERUS · 42 → 6</div>
+</div>
+</body></html>
